@@ -8,7 +8,7 @@ module.exports = async (req, res) => {
     if (req.method === 'POST') {
       const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
       const canal = ['Digital', 'Promotor'].includes(b.canal) ? b.canal : 'Digital';
-      const folio = await st.nextFolio(canal === 'Promotor' ? 'EC-PR' : 'EC-WEB');
+      const folio = await st.nextFolio(canal === 'Promotor' ? 'CM-PR' : 'CM-WEB');
       const rec = await st.addCase({ id: b.id ? LIM(b.id, 24).replace(/\W/g, "") : undefined,
         folio, canal, srv: LIM(b.srv, 30), loc: LIM(b.loc, 80), rol: LIM(b.rol, 20), nec: LIM(b.nec, 240),
         acc: (Array.isArray(b.acc) ? b.acc : []).slice(0, 8).map(x => LIM(x, 40)),

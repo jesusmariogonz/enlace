@@ -28,10 +28,10 @@ const AYUDA = 'Si hay riesgo inmediato, llame al 911.\n\n';
 function step(s, text) {
   const t = text.trim(), tl = norm(t);
   if (s.phase === 'send') s.phase = 'done';
-  if (s.phase === 'done') { if (/^(hola|nuevo|reiniciar|empezar|inicio)/.test(tl)) { Object.assign(s, { phase: 'need', nec: null, cat: null, loc: null }); return 'Hola. Soy el asistente de demostración de Enlace Claro. Cuénteme con sus palabras qué necesita usted o su familia. No escriba nombres completos, domicilios ni teléfonos.'; } return 'Su solicitud ya quedó registrada. Si quiere hacer otra, escriba "nuevo".'; }
+  if (s.phase === 'done') { if (/^(hola|nuevo|reiniciar|empezar|inicio)/.test(tl)) { Object.assign(s, { phase: 'need', nec: null, cat: null, loc: null }); return 'Hola. Soy el asistente de demostración de COMUNIA. Cuénteme con sus palabras qué necesita usted o su familia. No escriba nombres completos, domicilios ni teléfonos.'; } return 'Su solicitud ya quedó registrada. Si quiere hacer otra, escriba "nuevo".'; }
   if (s.phase === 'need') {
     s.risk = RIESGO.test(t);
-    if (t.length < 4 || /^(hola|buenas|buenos dias|buen dia|hey|ayuda)\W*$/.test(tl)) return 'Hola. Soy el asistente de demostración de Enlace Claro. Cuénteme con sus palabras qué necesita usted o su familia. No escriba nombres completos, domicilios ni teléfonos.';
+    if (t.length < 4 || /^(hola|buenas|buenos dias|buen dia|hey|ayuda)\W*$/.test(tl)) return 'Hola. Soy el asistente de demostración de COMUNIA. Cuénteme con sus palabras qué necesita usted o su familia. No escriba nombres completos, domicilios ni teléfonos.';
     s.nec = t.slice(0, 240); s.cat = classify(t); const l = findLoc(t); if (l) s.loc = l;
     const pre = (s.risk ? AYUDA : '') + (s.cat ? `Entendí que se trata de: ${NAME[s.cat]}. Una persona del DIF lo confirmará.\n` : 'Gracias por contármelo. Una persona del DIF revisará de qué se trata.\n');
     if (s.loc) { s.phase = 'confirm'; return pre + resumen(s); }
@@ -66,7 +66,7 @@ async function handle(from, msgId, text) {
   await st.writeJson(`${prefix}${st.pad(Date.now())}-${msgId.slice(-8).replace(/\W/g, '')}.json`, { id: msgId, text: text.slice(0, 500) });
   let reply = step(s, text);
   if (s.phase === 'send') {
-    const folio = await st.nextFolio('EC-WA');
+    const folio = await st.nextFolio('CM-WA');
     await st.addCase({ folio, canal: 'Digital', srv: SRV[s.cat] || 'traslado', loc: s.loc, rol: 'familiar', nec: s.nec, acc: [], ok: [], pend: [], estado: 'Pendiente de revisión', prio: 'Sin definir', hist: [], via: 'whatsapp', creado: new Date().toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Mexico_City' }) });
     s.phase = 'done';
     reply = `Listo. Su número de folio es ${folio}.\n\nQué sigue:\n1. Una persona del DIF revisa lo que usted contó.\n2. Si falta algo, el DIF decide cómo pedírselo.\n3. También puede acudir en persona al DIF: 55 8284 1740.\n\nNo se promete ningún traslado, cita o apoyo. ${NOTA}\nPara hacer otra solicitud, escriba "nuevo".`;
