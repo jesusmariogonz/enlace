@@ -106,6 +106,35 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
 }
 .rail .logo{background:none;width:46px;height:46px;border-radius:0;filter:drop-shadow(0 4px 10px rgba(21,93,252,.45))}
 .brand b{letter-spacing:-.02em}.brand b i{font-style:normal;color:#8FB4FF;font-weight:600}
+
+#prio{display:grid;gap:34px}
+#prio h2{font-size:1.35rem;margin:0 0 4px}
+.pr-lead{margin:0 0 16px;color:var(--muted);max-width:70ch;font-size:.95rem}
+.pr-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.pr-cards{grid-template-columns:minmax(0,1fr)}}
+.pr-card{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--brand);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.pr-top{display:flex;flex-direction:column;gap:8px}
+.pr-rank{font:800 .72rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.pr-card h3{font-size:1.25rem;margin:2px 0 0}
+.pr-big{font:800 2.9rem/1 var(--display);color:var(--brand);letter-spacing:-.03em}
+.pr-big small{display:block;font:500 .78rem var(--body,sans-serif);color:var(--muted);letter-spacing:0;margin-top:4px}
+.pr-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.pr-where{font-size:.9rem;padding:9px 12px;background:var(--tint);border-radius:6px}
+.pr-q{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.88rem;color:var(--ink)}
+.pr-q li{border-left:3px solid var(--line);padding-left:10px}
+.pr-lim{font-size:.8rem;color:var(--warn);background:var(--warnbg);border-radius:6px;padding:7px 10px}
+.pr-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.pr-tbl{width:100%;border-collapse:collapse;min-width:640px}
+.pr-tbl th{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 8px;border-bottom:2px solid var(--ink);text-align:left}
+.pr-tbl td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:.92rem}
+.pr-tbl td b{font-family:var(--display)}
+.pr-up{color:#B3261E;font-weight:700}.pr-dn{color:#17794A;font-weight:700}.pr-fl{color:var(--muted)}
+.pr-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--ink);border-radius:8px}
+.pr-how div{padding:16px 18px;border-right:1px solid var(--ink);font-size:.9rem}.pr-how div:last-child{border-right:0}
+.pr-how b{display:block;font-family:var(--display);margin-bottom:4px}
+@media (max-width:900px){.pr-how{grid-template-columns:1fr}.pr-how div{border-right:0;border-bottom:1px solid var(--ink)}.pr-how div:last-child{border-bottom:0}}
+.prio-ev{border:1px solid var(--line);border-radius:8px;padding:14px 18px;background:var(--surface)}
+.prio-ev summary{cursor:pointer;font:700 1rem var(--display)}
 </style>
 </head>
 <body>
@@ -829,7 +858,7 @@ function comPat(){const base=R.filter(r=>!C.loc||r.loc===C.loc);const rows=NEEDS
 function recList(all){const out=[];GRID.flat().filter(l=>all||!C.loc||l===C.loc).forEach(l=>{const lr=R.filter(r=>r.loc===l),lrec=lr.filter(r=>r.w>=9).length;NEEDS.forEach(n=>{const x=lr.filter(r=>r.need===n.id),c=x.filter(r=>r.w>=9).length,p=x.filter(r=>inW(r,5,8)).length;if(c>=4)out.push({key:l+'|'+n.id,l,n,c,p,share:lrec?Math.round(c/lrec*100):0,score:c*(c+1)/(p+1)})})});return out.sort((a,b)=>b.score-a.score).slice(0,all?99:C.loc?2:3)}
 async function explain(x,box){box.textContent='Redactando…';const s=await getSample();const facts={localidad:x.l,necesidad:x.n.n,reportes_ultimas_4_semanas:x.c,reportes_4_semanas_previas:x.p,porcentaje_de_la_localidad:x.share};
  let t;try{if(!s)throw 0;const o=await s(`Redacta en español claro, máximo 70 palabras y sin formato, un hallazgo para una persona responsable del DIF. Usa SOLO estos datos: ${JSON.stringify(facts)}. No inventes cifras, causas, servicios ni recursos disponibles. Aclara que son datos sintéticos de demostración y que decide una persona.`,{cache:false,modelTier:'quick'});t=(o.text||'').trim().slice(0,600);if(!t)throw 0}
- catch(e){t=`En ${x.l} hubo ${x.c} reportes de "${x.n.n}" en las últimas 4 semanas (antes ${x.p}), el ${x.share}% de los reportes de la localidad. Son datos sintéticos de demostración; decide una persona del DIF. (Recomendación base armada con reglas, sin IA: con la IA conectada, esta redacción la genera el modelo a partir de los datos.)`}
+ catch(e){t=`En ${x.l} hubo ${x.c} reportes de "${x.n.n}" en las últimas 4 semanas (antes ${x.p}), el ${x.share}% de los reportes de la localidad. Son datos sintéticos de demostración; decide una persona del DIF.`}
  box.textContent=t}
 function dec(x,v){C.dec[x.key]={v,t:now()};C.log.unshift(`${now()} · Responsable DIF (simulado): "${v}" · ${shortLoc(x.l)} / ${x.n.short} (${x.c} reportes)`);renderCom()}
 function comLog(){$('#c-log').replaceChildren(...(C.log.length?C.log.map(t=>h('li',null,t)):[h('li',{class:'note'},'Aún no hay decisiones. Cada recomendación aceptada, rechazada o con información pendiente queda aquí con fecha.')]))}
@@ -942,7 +971,7 @@ renderChat=function(){rc();const p=$('#mode');if(p){p.textContent='Respuestas gu
  const d=mk('descubrir'),pr=mk('priorizar'),it=mk('intervenciones');
  const banner=K[0],gcPR=K[5],pat=gcPR.children[0],rec=gcPR.children[1];
  d.append(banner,K[1],K[2],K[3],K[4],K[6]);
- pat.style.marginBottom='16px';pr.append(banner.cloneNode(true),pat,K[7]);
+ pat.hidden=true;const ev=h('details',{class:'prio-ev'},h('summary',null,'Medición de la IA: ¿qué tan bien entiende los mensajes? ',h('span',{class:'note'},'para el equipo y el jurado')));K[7].style.cssText='border:0;padding:12px 0 0;margin:0';ev.append(K[7]);pr.append(banner.cloneNode(true),h('div',{id:'prio'}),pat,ev);
  rec.style.marginBottom='16px';it.append(banner.cloneNode(true),rec,K[8]);
  vc.replaceChildren(d,pr,it);
 })();
@@ -951,7 +980,7 @@ const PAGES={
  persona:['Pilar 1 · Escuchar y comprender','Chat web','El mismo proceso en una página, con letra grande, voz y lectura en voz alta.'],
  promotor:['Pilar 1 · Escuchar y comprender','Promotor comunitario','Comunidad Conectada: el promotor registra durante la visita, aun sin internet, y la solicitud se envía al recuperar la señal.'],
  descubrir:['Pilar 2 · Descubrir','Qué está pasando en Huixquilucan','Los reportes de las localidades se agrupan por significado para ver dónde crece cada necesidad.'],
- priorizar:['Pilar 3 · Priorizar','Patrones y hallazgos','El sistema muestra qué patrones crecen, con su evidencia y sus límites. No hay puntaje automático de urgencia: son señales para que una persona revise.'],
+ priorizar:['Pilar 3 · Priorizar','Patrones y hallazgos','Qué está creciendo, dónde y con qué evidencia. No hay puntaje de urgencia: son señales para que una persona del DIF decida qué atender primero.'],
  panel:['Pilar 4 · Actuar · Panel DIF','Solicitudes y revisión humana','Cada solicitud llega armada y con su fuente. Una persona del DIF revisa, pide información o canaliza.'],
  intervenciones:['Pilar 4 · Actuar · Panel DIF','Recomendaciones y seguimiento','Aquí una persona acepta o descarta cada recomendación, asigna responsable y registra el resultado. Nada se ejecuta solo.']
 };
@@ -1012,6 +1041,27 @@ $('#rosa-skip').onclick=()=>rosaClose(true);
 $('#rosa-play').onclick=e=>{const b=e.currentTarget;if(b.dataset.end){rosaClose(true);return}
  if(rosaOn){rosaOn=false;clearTimeout(rosaTimer);try{speechSynthesis.cancel()}catch(x){}rosaTalk(false);b.textContent='Seguir'}else{rosaOn=true;b.textContent='Pausar';rosaLine()}};
 if(window.speechSynthesis)speechSynthesis.getVoices();
+
+/* ===== Priorizar: señales para revisar ===== */
+function weekly(a){const o=Array(12).fill(0);a.forEach(r=>o[r.w-1]++);return o}
+function spark(v,w=132,hh=36){const mx=Math.max(...v,1),st=(w-4)/11,pts=v.map((x,i)=>[+(2+i*st).toFixed(1),+(hh-4-(x/mx)*(hh-10)).toFixed(1)]);return sv('svg',{viewBox:`0 0 ${w} ${hh}`,width:w,height:hh,role:'img','aria-label':'Reportes por semana en 12 semanas; la franja marca las últimas 4'},sv('rect',{x:2+8*st-2,y:0,width:3*st+6,height:hh,rx:3,fill:'var(--tint)'}),sv('polyline',{points:pts.map(q=>q.join(',')).join(' '),fill:'none',stroke:'var(--brand)','stroke-width':2.4,'stroke-linejoin':'round','stroke-linecap':'round'}),sv('circle',{cx:pts[11][0],cy:pts[11][1],r:3.2,fill:'var(--brand)'}))}
+function prioRows(){return NEEDS.map(n=>{const a=R.filter(r=>r.need===n.id),rc=a.filter(r=>r.w>=9),lc={};rc.forEach(r=>lc[r.loc]=(lc[r.loc]||0)+1);const top=Object.entries(lc).sort((x,y)=>y[1]-x[1])[0]||[null,0];return{n,k:a.length,v:weekly(a),g:growth(a),c:rc.length,top:top[0],tn:top[1],q:[...new Set([...rc].sort((x,y)=>y.w-x.w).map(r=>r.text))].slice(0,2)}})}
+function renderPrio(){const box=$('#prio');if(!box)return;const rows=prioRows(),hero=rows.filter(x=>x.g.pct!==null&&x.c>=8).sort((a,b)=>b.g.pct-a.g.pct).slice(0,3);
+ const pc=g=>g.pct===null?h('span',{class:'pr-fl'},'pocos datos'):h('span',{class:g.pct>=0?'pr-up':'pr-dn'},(g.pct>=0?'▲ +':'▼ ')+g.pct+'%');
+ const where=x=>x.top&&x.tn>=3?`${shortLoc(x.top)} (${x.tn} de ${x.c})`:'repartido en varias localidades';
+ const cards=hero.map((x,i)=>h('article',{class:'pr-card'},
+  h('div',{class:'pr-top'},h('div',null,h('div',{class:'pr-rank'},'Señal '+(i+1)+' de '+hero.length),h('h3',null,x.n.n)),h('div',{class:'pr-big'},'+'+x.g.pct+'%',h('small',null,`de ${x.g.p} a ${x.g.c} reportes en 4 semanas`))),
+  h('div',{class:'pr-row'},spark(x.v),h('span',{class:'note'},'últimas 12 semanas')),
+  h('div',{class:'pr-where'},h('b',null,'Dónde se concentra: '),where(x)),
+  h('div',null,h('div',{class:'note',style:'margin-bottom:6px'},'Lo que dice la gente'),h('ul',{class:'pr-q'},x.q.map(t=>h('li',null,'“'+t+'”')))),
+  h('div',{class:'pr-lim'},x.c<10?`Ojo: son pocos reportes (${x.c}) y podría ser coincidencia. Una persona debe confirmarlo.`:`Con ${x.c} reportes recientes la señal es más firme, pero son datos sintéticos de demostración.`),
+  h('div',{class:'pr-acts'},h('button',{type:'button',class:'btn small',onclick:()=>{C.need=x.n.id;C.loc=x.top&&x.tn>=3?x.top:null;show('intervenciones')}},'Ver qué se recomienda'),h('button',{type:'button',class:'btn ghost small',onclick:()=>{C.need=x.n.id;C.loc=null;show('descubrir')}},'Ver en el mapa'))));
+ const all=[...rows].sort((a,b)=>b.k-a.k);
+ box.replaceChildren(
+  h('section',null,h('h2',null,'Qué conviene revisar primero'),h('p',{class:'pr-lead'},'Son las necesidades que más crecieron en las últimas 4 semanas frente a las 4 anteriores, entre las que tienen suficientes reportes. Es un orden de lectura, no un puntaje de urgencia.'),hero.length?h('div',{class:'pr-cards'},cards):h('p',{class:'note'},'Todavía no hay suficientes reportes para detectar cambios.')),
+  h('section',null,h('h2',null,'Todas las necesidades'),h('p',{class:'pr-lead'},'Para tener el panorama completo: cuántos reportes hay, cómo van y dónde pesan más.'),h('div',{class:'tbl'},h('table',{class:'pr-tbl'},h('thead',null,h('tr',null,['Necesidad','Reportes','Tendencia','Cambio','Dónde pesa más'].map(t=>h('th',null,t)))),h('tbody',null,all.map(x=>h('tr',null,h('td',null,h('b',null,x.n.n)),h('td',null,x.k),h('td',null,spark(x.v,110,30)),h('td',null,pc(x.g)),h('td',null,where(x)))))))),
+  h('section',null,h('div',{class:'pr-how'},h('div',null,h('b',null,'1. El sistema muestra'),'Qué crece, dónde y con qué frases reales de la gente. Siempre con su límite.'),h('div',null,h('b',null,'2. No decide'),'No hay puntaje automático de urgencia ni se asigna nada solo.'),h('div',null,h('b',null,'3. Una persona del DIF elige'),'Revisa la señal, la confirma y pasa a las recomendaciones del Pilar 4.'))))}
+(function(){const rc=renderCom;renderCom=function(){rc();renderPrio()}})();
 $('#demo-go').onclick=$('#home-demo').onclick=()=>rosaOpen(()=>gdShow(0));
 show(location.hash.slice(1)||'inicio');
 </script>
