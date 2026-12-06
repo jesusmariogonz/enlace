@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enlace Claro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: lectura fácil para personas mayores (Atkinson Hyperlegible + Lexend), verde azulado sobrio, ámbar solo para avisos. Cinco vistas: WhatsApp, chat web, promotor, panel DIF e inteligencia comunitaria. */
+:root{--ink:#15302F;--paper:#F2F6F4;--surface:#FFFFFF;--line:#CBD8D3;--brand:#0E6B5C;--on-brand:#FFFFFF;--amber:#E8A317;--muted:#4B6A64;--danger:#B3261E;--ok:#17794A;--warn:#6F4E00;--warnbg:#FFF1C9;--tint:#E4F0EC;--fs:18px;--display:'Lexend',system-ui,sans-serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#E4EEEB;--paper:#0E1B1A;--surface:#152624;--line:#2C4440;--brand:#4CC2A8;--on-brand:#08201B;--muted:#9DB8B2;--danger:#FF9A90;--ok:#79DBA8;--warn:#FFD779;--warnbg:#3A2E0B;--tint:#1B3330;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#E4EEEB;--paper:#0E1B1A;--surface:#152624;--line:#2C4440;--brand:#4CC2A8;--on-brand:#08201B;--muted:#9DB8B2;--danger:#FF9A90;--ok:#79DBA8;--warn:#FFD779;--warnbg:#3A2E0B;--tint:#1B3330;color-scheme:dark}
+html[data-hc="1"]{--line:var(--ink);--muted:var(--ink)}
+html[data-hc="1"] .card,html[data-hc="1"] .btn,html[data-hc="1"] input,html[data-hc="1"] select,html[data-hc="1"] textarea{border-width:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 var(--fs)/1.5 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+</style>
+<style id="skin">
+:root{--paper:#F4F7FB;--surface:#FFFFFF;--ink:#0F1B33;--line:#DCE3EE;--brand:#155DFC;--on-brand:#fff;--tint:#EAF1FF;--amber:#F5A623;--muted:#4A5873;--display:'Lexend',system-ui,sans-serif;--rail:#0B2A6F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0A1224;--surface:#121C33;--ink:#EAF0FB;--line:#26345A;--brand:#6EA0FF;--on-brand:#0A1224;--tint:#17223F;--muted:#A9B7D3;--rail:#060D1C}}
+:root[data-theme="dark"]{--paper:#0A1224;--surface:#121C33;--ink:#EAF0FB;--line:#26345A;--brand:#6EA0FF;--on-brand:#0A1224;--tint:#17223F;--muted:#A9B7D3;--rail:#060D1C}
+body{background:var(--paper)}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
+.demo{background:var(--tint);color:var(--muted);border-bottom:1px solid var(--line);font-size:.78rem;padding:6px 0}
+.demo b{color:var(--brand);letter-spacing:.08em}
+.demo .wrap{max-width:none;padding:0 20px}
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:calc(100vh - 34px)}
+.rail{background:var(--rail);color:#F4F7FF;padding:26px 18px 22px;position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
+.rail a{color:inherit;text-decoration:none}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:40px;height:40px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:0 0 auto}
+.brand b{font-family:var(--display);font-size:1.3rem;display:block;line-height:1.1}
+.brand small{font-size:.75rem;color:#AFC2EE}
+.rail nav{display:flex;flex-direction:column;gap:4px}
+.rail .nl,.rail .sub a{display:block;padding:9px 12px;border-radius:6px;font-size:.92rem;color:#D6E2FF}
+.rail .nl:hover,.rail .sub a:hover{background:#163E94;color:#fff}
+.rail a[aria-current="page"]{background:#fff;color:#0B2A6F;font-weight:700}
+.rail .grp{margin-top:14px;display:grid;grid-template-columns:28px 1fr;column-gap:6px}
+.rail .gn{font-family:var(--display);font-weight:800;color:#7FA8FF;font-size:1.3rem;line-height:1.2;grid-row:1}
+.rail .gt{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:#AFC2EE;font-weight:700;align-self:center}
+.rail .sub{grid-column:2;display:flex;flex-direction:column;margin-top:4px}
+.rail .go{margin-top:auto}.rail .brand[aria-current]{background:none;color:inherit}
+.rail .a11y{color:#AFC2EE;gap:6px;font-size:.78rem}
+.rail .a11y button{background:transparent;color:#F4F7FF;border:1px solid #3A5BB0;border-radius:6px;min-width:36px;min-height:36px;font-size:.8rem}
+.rail .a11y button[aria-pressed="true"]{background:#fff;color:#0B2A6F}
+.stage{padding:40px clamp(18px,4.5vw,64px) 40px;max-width:1240px;width:100%}
+.ph{margin:0 0 30px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.kick{margin:0 0 8px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);font-weight:700}
+.ph h1{font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.08;margin:0 0 10px}
+.lead{margin:0;max-width:64ch;color:var(--muted);font-size:1.02rem}
+.seg{display:flex;gap:0;margin-top:18px;border:1px solid var(--ink);border-radius:6px;width:max-content;max-width:100%;overflow:hidden}
+.seg a{padding:8px 16px;font-size:.88rem;color:var(--ink);text-decoration:none;border-right:1px solid var(--ink);white-space:nowrap}
+.seg a:last-child{border-right:0}
+.seg a[aria-current="page"]{background:var(--ink);color:var(--paper);font-weight:700}
+.pager{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+.pager a{font-family:var(--display);font-weight:700;font-size:1.1rem;color:var(--brand);text-decoration:none}
+.pager a:hover{text-decoration:underline}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:22px;box-shadow:none}
+.card h2{font-size:1.2rem;margin-bottom:12px;border:0;padding:0}
+.btn{border-radius:6px;font-weight:700;box-shadow:none}
+.btn:not(.ghost){background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.tag{border-radius:4px;background:var(--tint);color:var(--muted);border:1px solid var(--line);font-weight:700;letter-spacing:.06em;font-size:.66rem}
+.kpi b,.folio{font-family:var(--display)}
+.kpi b{font-size:2.3rem;line-height:1;color:var(--brand)}
+.kpis>*,.kpi{border-radius:8px}
+.kpi.hero{background:var(--ink);color:var(--paper)}.kpi.hero b{color:var(--amber)}
+.home-hero{padding:18px 0 34px;border-bottom:1px solid var(--line)}
+.home-hero h1{font-size:clamp(2.2rem,5.2vw,4rem);line-height:1.06;max-width:16ch;margin:6px 0 20px;font-weight:700}
+.home-hero em{font-style:normal;color:var(--brand)}
+.home-hero .lead{font-size:1.15rem;max-width:56ch;color:var(--ink)}
+.home-hero .row{margin-top:26px;gap:18px;align-items:center}
+.lnk{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.pillars{list-style:none;margin:0;padding:0}
+.pillars li{border-bottom:1px solid var(--line)}
+.pillars a{display:grid;grid-template-columns:90px minmax(0,1fr) 40px;align-items:center;gap:8px;padding:26px 6px;color:inherit;text-decoration:none}
+.pillars a:hover{background:var(--tint)}
+.pillars .num{font-family:var(--display);font-weight:800;font-size:3rem;color:var(--brand);line-height:1}
+.pillars b{display:block;font-family:var(--display);font-size:1.5rem;margin-bottom:4px}
+.pillars span.d{color:var(--muted);max-width:64ch;display:block}
+.pillars .ar{font-size:1.6rem;color:var(--brand)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:34px;border:1px solid var(--ink);border-radius:8px}
+.rules div{padding:20px 22px;border-right:1px solid var(--ink)}.rules div:last-child{border-right:0}
+.rules b{font-family:var(--display);font-size:1.15rem;display:block;margin-bottom:6px}
+.rules span{color:var(--muted);font-size:.95rem}
+.foot{margin-top:50px;padding-top:18px;border-top:1px solid var(--line)}
+@media (max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .rail{position:static;height:auto;padding:14px 14px 10px;gap:10px}
+ .rail nav{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px}
+ .rail .grp{display:flex;margin:0;gap:4px;align-items:center}
+ .rail .gt,.rail .go{display:none}
+ .rail .gn{font-size:1rem}
+ .rail .sub{flex-direction:row;margin:0}
+ .rail .nl,.rail .sub a{white-space:nowrap;padding:8px 10px;font-size:.85rem}
+ .rail .a11y{display:none}
+ .pillars a{grid-template-columns:54px minmax(0,1fr) 24px}.pillars .num{font-size:2rem}
+ .rules{grid-template-columns:1fr}.rules div{border-right:0;border-bottom:1px solid var(--ink)}.rules div:last-child{border-bottom:0}
+}
+.rail .logo{background:none;width:46px;height:46px;border-radius:0;filter:drop-shadow(0 4px 10px rgba(21,93,252,.45))}
+.brand b{letter-spacing:-.02em}.brand b i{font-style:normal;color:#8FB4FF;font-weight:600}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ec-logo" viewBox="0 0 48 48"><defs><linearGradient id="ecg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8DFF"/><stop offset="1" stop-color="#0B2A6F"/></linearGradient><radialGradient id="ecs" cx=".3" cy=".2" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="48" height="48" rx="13" fill="url(#ecg)"/><rect width="48" height="48" rx="13" fill="url(#ecs)"/><clipPath id="ecl"><circle cx="18.5" cy="24" r="12"/></clipPath><circle cx="18.5" cy="24" r="12" fill="#fff"/><circle cx="29.5" cy="24" r="12" fill="#FFB93B"/><circle cx="29.5" cy="24" r="12" fill="#1646B8" clip-path="url(#ecl)"/><circle cx="24" cy="24" r="2.4" fill="#fff"/></symbol></svg>
+<style>
+.demo{background:var(--warnbg);color:var(--warn);font-size:.85rem;padding:8px 0;border-bottom:1px solid var(--line)}
+.demo .wrap{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center}
+.demo b{font-family:var(--display);letter-spacing:.04em}
+.top{padding:14px 0 0}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--brand);display:grid;place-items:center}
+.brand h1{font-size:1.35rem}
+.brand small{display:block;color:var(--muted);font-size:.8rem}
+.a11y{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.a11y button{min-width:40px;min-height:40px;border:1px solid var(--line);background:var(--surface);border-radius:10px;cursor:pointer}
+.a11y button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.tabs{display:flex;gap:6px;margin:14px 0 18px;overflow-x:auto;padding-bottom:2px}
+.tab{flex:0 0 auto;min-height:48px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-family:var(--display);font-size:.9rem;font-weight:500}
+.tab[aria-selected="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.tab small{display:block;font-family:var(--body);font-size:.72rem;opacity:.85;font-weight:400}
+</style>
+<div class="demo"><div class="wrap"><b>PROTOTIPO DE DEMOSTRACIÓN</b><span>Datos ficticios. No escriba datos personales reales. La IA prepara la solicitud; una persona del DIF la revisa y decide.</span></div></div>
+<div class="app">
+<aside class="rail" aria-label="Navegación principal">
+ <a class="brand" href="#inicio" data-v="inicio"><div class="logo" aria-hidden="true"><svg width="46" height="46" viewBox="0 0 48 48"><use href="#ec-logo"/></svg></div><span><b>Enlace <i>Claro</i></b><small>DIF Huixquilucan</small></span></a>
+ <nav>
+  <a class="nl" href="#inicio" data-v="inicio">Inicio</a>
+  <div class="grp"><span class="gn">1</span><span class="gt">Escuchar y comprender</span><div class="sub"><a href="#whatsapp" data-v="whatsapp">WhatsApp</a><a href="#persona" data-v="persona">Chat web</a><a href="#promotor" data-v="promotor">Promotor comunitario</a></div></div>
+  <div class="grp"><span class="gn">2</span><span class="gt">Descubrir</span><div class="sub"><a href="#descubrir" data-v="descubrir">Mapa y patrones</a></div></div>
+  <div class="grp"><span class="gn">3</span><span class="gt">Priorizar</span><div class="sub"><a href="#priorizar" data-v="priorizar">Patrones y hallazgos</a></div></div>
+  <div class="grp"><span class="gn">4</span><span class="gt">Actuar · Panel DIF</span><div class="sub"><a href="#panel" data-v="panel">Solicitudes</a><a href="#intervenciones" data-v="intervenciones">Recomendaciones y seguimiento</a></div></div>
+ </nav>
+ <button type="button" class="btn go" id="demo-go">▶ Demo guiada</button>
+ <div class="a11y" role="group" aria-label="Accesibilidad">
+    <span>Letra</span>
+    <button type="button" id="fsm" aria-label="Letra más pequeña">A−</button>
+    <button type="button" id="fsn" aria-label="Letra normal">A</button>
+    <button type="button" id="fsp" aria-label="Letra más grande">A+</button>
+    <button type="button" id="hc" aria-pressed="false">Alto contraste</button>
+  </div>
+</aside>
+<main class="stage" id="stage">
+<section id="v-inicio">
+ <div class="home-hero"><p class="kick">Hackatón IA · Reto DIF Huixquilucan</p>
+  <h1>Lo que nadie ha pedido todavía, <em>también cuenta</em>.</h1>
+  <p class="lead">Una sola ruta para que las necesidades de las personas mayores y de quienes las cuidan lleguen a quien puede atenderlas: escuchadas, entendidas y con una persona del DIF decidiendo.</p>
+  <div class="row"><button type="button" class="btn" id="home-demo">▶ Ver la demo de 5 minutos</button><a class="lnk" href="#whatsapp">Empezar por el primer canal</a></div></div>
+ <ol class="pillars">
+  <li><a href="#whatsapp"><span class="num">01</span><span><b>Escuchar y comprender</b><span class="d">WhatsApp, chat web y promotores comunitarios reciben lo que la gente cuenta con sus palabras, aun sin internet. La IA entiende y arma la solicitud.</span></span><span class="ar">→</span></a></li>
+  <li><a href="#descubrir"><span class="num">02</span><span><b>Descubrir</b><span class="d">Los reportes se agrupan por significado para ver qué necesidades crecen y en qué localidades.</span></span><span class="ar">→</span></a></li>
+  <li><a href="#priorizar"><span class="num">03</span><span><b>Priorizar</b><span class="d">El sistema muestra qué patrones crecen, con su evidencia y sus límites. No hay puntaje automático de urgencia.</span></span><span class="ar">→</span></a></li>
+  <li><a href="#panel"><span class="num">04</span><span><b>Actuar</b><span class="d">En el Panel DIF una persona revisa solicitudes, acepta o descarta recomendaciones, asigna responsable y da seguimiento hasta el resultado.</span></span><span class="ar">→</span></a></li>
+ </ol>
+ <div class="rules"><div><b>La IA prepara</b><span>Ordena lo que la persona cuenta y se abstiene si no tiene fuente.</span></div><div><b>Una persona decide</b><span>Nada se aprueba, asigna ni ejecuta solo.</span></div><div><b>Sin promesas</b><span>No ofrece traslados, citas ni plazos que el DIF no haya confirmado.</span></div></div>
+</section>
+
+<style>
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h2{font-size:1.15rem;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.chat{display:flex;flex-direction:column;gap:10px;min-height:300px;max-height:460px;overflow-y:auto;padding:2px 2px 10px}
+.bub{max-width:88%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.bot{background:var(--tint);border-bottom-left-radius:4px;align-self:flex-start}
+.bub.me{background:var(--brand);color:var(--on-brand);border-bottom-right-radius:4px;align-self:flex-end}
+.bub .spk{display:block;margin-top:6px;background:none;border:0;padding:0;color:var(--brand);text-decoration:underline;cursor:pointer;font-size:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px;text-align:left}
+.chip:hover{border-color:var(--brand)}
+.composer{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+.composer textarea{flex:1;min-height:56px;max-height:140px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}
+.btn{min-height:48px;padding:8px 18px;border-radius:12px;border:1px solid var(--brand);background:var(--brand);color:var(--on-brand);cursor:pointer;font-weight:700}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.small{min-height:40px;padding:4px 12px;font-size:.85rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.mic[aria-pressed="true"]{background:var(--danger);border-color:var(--danger);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:700;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:var(--ok)}
+.pill.warn{color:var(--warn);background:var(--warnbg);border-color:var(--warnbg)}
+.pill.bad{color:var(--danger);border-color:var(--danger)}
+.pill.info{color:var(--brand);border-color:var(--brand)}
+.note{font-size:.82rem;color:var(--muted)}
+.alert{border-left:6px solid var(--danger);background:var(--surface);padding:10px 14px;border-radius:8px;margin:0 0 12px;border:1px solid var(--danger);border-left-width:6px}
+.ficha dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px}
+.ficha dt{color:var(--muted);font-size:.85rem}
+.ficha dd{margin:0;overflow-wrap:anywhere}
+.ficha .tbc{color:var(--muted);font-style:italic}
+.ficha ul{margin:0;padding-left:18px}
+.sum{border:2px solid var(--brand);border-radius:14px;padding:14px;margin-top:12px;background:var(--surface)}
+.sum h3{font-size:1rem;margin-bottom:6px}
+.done{text-align:center;padding:10px}
+.folio{font-family:var(--display);font-size:1.6rem;color:var(--brand);font-weight:700;letter-spacing:.03em}
+</style>
+<section id="v-persona" hidden>
+  <div class="grid2">
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>Cuénteme qué necesita</h2><span class="pill info" id="mode">IA conectada</span></div>
+      <div id="emerg" hidden class="alert"><b>Si hay riesgo para la vida, llame al 911 ahora.</b> Este chat no atiende emergencias.</div>
+      <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Conversación"></div>
+      <div class="note" style="margin-top:6px">Pruebe con un ejemplo:</div>
+      <div class="chips" id="chips"></div>
+      <form class="composer" id="form">
+        <label for="msg" class="note" style="position:absolute;left:-9999px">Escriba su mensaje</label>
+        <textarea id="msg" placeholder="Escriba aquí con sus palabras, o toque el micrófono" rows="2"></textarea>
+        <button type="button" class="btn ghost mic" id="mic" aria-pressed="false" hidden>Hablar</button>
+        <button type="submit" class="btn" id="go">Enviar</button>
+      </form>
+    </div>
+    <div>
+      <div class="card ficha" aria-live="polite">
+        <div class="row" style="justify-content:space-between"><h2>Su solicitud</h2><span class="pill warn" id="fstate">Borrador</span></div>
+        <dl id="fdl"></dl>
+        <p class="note" style="margin:12px 0 0">Esta ficha se arma sola mientras usted platica. Nada se envía hasta que usted la confirme.</p>
+      </div>
+      <div id="sumwrap"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.form{display:grid;gap:14px}
+.f label{display:block;font-weight:700;margin-bottom:4px}
+.f input[type=text],.f select,.f textarea{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;gap:8px;align-items:center;font-weight:400;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;margin:0;background:var(--surface)}
+.checks input{width:20px;height:20px}
+.sw{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.sw input{width:22px;height:22px}
+.net{display:flex;gap:8px;align-items:center;font-weight:700}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--ok)}
+.dot.off{background:var(--danger)}
+.q{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.q li{border:1px dashed var(--brand);border-radius:10px;padding:8px 12px;background:var(--surface)}
+</style>
+<section id="v-promotor" hidden>
+  <div class="grid2">
+    <div class="card">
+      <h2>Registrar una visita</h2>
+      <p class="note" style="margin-top:0">Para promotores y brigadistas. Funciona aunque no haya señal: la solicitud se guarda en el teléfono y se envía sola cuando regresa la conexión.</p>
+      <form class="form" id="pform">
+        <div class="f"><label for="p-ref">Referencia de la persona (iniciales o apodo, opcional)</label><input type="text" id="p-ref" maxlength="30" placeholder="Ej. Doña L."></div>
+        <div class="f"><label for="p-srv">¿Qué necesita?</label><select id="p-srv"></select></div>
+        <div class="f"><label for="p-loc">Localidad</label><select id="p-loc"></select></div>
+        <div class="f"><label>Accesibilidad</label><div class="checks" id="p-acc"></div></div>
+        <div class="f" id="p-docs-w"><label>Documentos que ya tiene</label><div class="checks" id="p-docs"></div><div class="note" id="p-docs-note"></div></div>
+        <div class="f"><label for="p-obs">Observaciones</label><textarea id="p-obs" rows="2" maxlength="300" placeholder="Ej. Vive sola, la calle no tiene pavimento"></textarea></div>
+        <label class="sw"><input type="checkbox" id="p-ok"><span>La persona aceptó que se registre su solicitud. <span class="note">(El aviso de privacidad se definirá con el DIF.)</span></span></label>
+        <div class="row"><button type="submit" class="btn">Guardar solicitud</button><span class="note" id="p-msg" role="status"></span></div>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Conexión del teléfono</h2>
+      <label class="sw"><input type="checkbox" id="offsw"><span class="net"><span class="dot" id="dot"></span><span id="nettxt">Con conexión</span></span></label>
+      <p class="note">Active "sin conexión" para simular una zona sin señal. Los borradores se guardan de verdad en este navegador y se envían al reactivar la conexión; el envío al DIF es simulado.</p>
+      <h3 style="font-size:1rem;margin:14px 0 8px">Pendientes de enviar: <span id="qn">0</span></h3>
+      <ul class="q" id="ql"></ul>
+      <div class="row" style="margin-top:12px"><button type="button" class="btn ghost small" id="sync">Enviar ahora</button><button type="button" class="btn ghost small" id="dup">Probar doble envío</button></div>
+      <p class="note" id="sync-msg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile b{display:block;font:700 1.8rem var(--display);color:var(--brand)}
+.tile span{font-size:.82rem;color:var(--muted)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;color:var(--muted);font-weight:700}
+tr.sel td{background:var(--tint)}
+tr[tabindex]{cursor:pointer}
+.hist{margin:8px 0 0;padding-left:18px;font-size:.85rem;color:var(--muted)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(120px,190px) 1fr 70px;gap:10px;align-items:center;font-size:.85rem}
+.bar .tr{height:14px;background:var(--tint);border-radius:7px;overflow:hidden}
+.bar .fl{height:100%;background:var(--brand)}
+.tag{font-size:.7rem;font-weight:700;letter-spacing:.05em;color:var(--warn);background:var(--warnbg);padding:1px 6px;border-radius:5px}
+@media (max-width:560px){.bar{grid-template-columns:1fr 70px}.bar .tr{grid-column:1/-1;order:3}}
+</style>
+<section id="v-panel" hidden>
+  <div class="tiles" id="tiles"></div>
+  <div class="grid2">
+    <div class="card">
+      <h2>Solicitudes recibidas</h2>
+      <div class="tbl"><table><thead><tr><th>Folio</th><th>Canal</th><th>Servicio</th><th>Localidad</th><th>Documentos</th><th>Estado</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </div>
+    <div class="card" id="detail"></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="row" style="justify-content:space-between"><h2>Panel territorial (agregado)</h2><span class="tag">DATOS DE DEMOSTRACIÓN</span></div>
+    <p class="note" style="margin-top:0">Barra: población con limitación en la localidad (INEGI 2020, ficha municipal). Cifra: solicitudes de demostración. Los grupos de menos de 3 no se detallan. La cantidad de solicitudes no equivale a la necesidad real de cada localidad.</p>
+    <div class="bars" id="bars"></div>
+  </div>
+</section>
+<style>
+/* ---- WhatsApp (simulación) ---- */
+.wa-grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.wa-grid{grid-template-columns:minmax(0,1fr)}}
+.phone{width:min(100%,390px);margin:0 auto;border:10px solid #1b1b1b;border-radius:40px;overflow:hidden;background:#efe7dd;display:flex;flex-direction:column;height:660px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.wa-h{background:#0b5e55;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center}
+.wa-av{width:38px;height:38px;border-radius:50%;background:#d9fdd3;display:grid;place-items:center;flex:none}
+.wa-h b{display:block;font-size:.95rem;line-height:1.2}.wa-h small{font-size:.72rem;opacity:.85}
+.wa-chat{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px;background:#efe7dd radial-gradient(rgba(0,0,0,.045) 1px,transparent 1.4px) 0 0/14px 14px}
+.wa-day{align-self:center;background:#fff;color:#54656f;font-size:.68rem;padding:3px 10px;border-radius:8px;box-shadow:0 1px 0 rgba(0,0,0,.1)}
+.wa-sys{align-self:center;background:#fff3c4;color:#54460a;font-size:.72rem;padding:6px 10px;border-radius:8px;text-align:center;max-width:92%}
+.wa-b{max-width:84%;padding:6px 9px 3px;border-radius:9px;font-size:.92rem;line-height:1.35;color:#111b21;box-shadow:0 1px 0 rgba(0,0,0,.13);white-space:pre-wrap;overflow-wrap:anywhere}
+.wa-b.bot{background:#fff;align-self:flex-start;border-top-left-radius:0}
+.wa-b.me{background:#d9fdd3;align-self:flex-end;border-top-right-radius:0}
+.wa-t{display:block;text-align:right;font-size:.64rem;color:#667781;margin-top:1px}
+.wa-voz{display:flex;align-items:center;gap:8px;min-width:190px}
+.wa-play{width:30px;height:30px;border-radius:50%;background:#0b5e55;color:#fff;display:grid;place-items:center;font-size:.7rem;flex:none}
+.wa-dur{font-size:.72rem;color:#667781}
+.wa-trans{font-size:.78rem;color:#3b4a54;margin-top:4px;font-style:italic}
+.wa-card{border-left:4px solid #0b5e55;white-space:normal}.wa-card div{margin-top:2px}.wa-note{font-size:.76rem;color:#54656f}
+.wa-q{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px;background:#efe7dd;min-height:8px}
+.wa-q button{flex:1 1 auto;background:#fff;color:#0b5e55;border:0;border-radius:18px;padding:8px 12px;font-weight:700;font-size:.85rem;box-shadow:0 1px 1px rgba(0,0,0,.25);cursor:pointer;min-height:40px}
+.wa-c{display:flex;gap:6px;padding:8px;background:#f0f2f5;align-items:center}
+.wa-c input{flex:1;min-width:0;border:0;border-radius:22px;padding:10px 14px;background:#fff;color:#111b21;min-height:44px}
+.wa-c button{width:44px;height:44px;border-radius:50%;background:#0b5e55;color:#fff;border:0;cursor:pointer;flex:none;font-size:1rem}
+.wa-c button.v{background:#fff;color:#0b5e55;box-shadow:0 1px 1px rgba(0,0,0,.25)}
+.wa-c button:disabled{opacity:.5}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.flow>div{flex:1 1 130px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 10px;font-size:.8rem}
+.flow>div b{display:block;font:700 .85rem var(--display);color:var(--brand)}
+.flow>i{align-self:center;font-style:normal;color:var(--muted)}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.chk li{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:.88rem}
+.chk .who{font-size:.7rem;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px;height:fit-content;white-space:nowrap}
+/* ---- Dashboard comunitario ---- */
+#v-comunidad{--s1:#257de0;--s2:#f47230;--s3:#00b894;--sg:#8a9a96}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #v-comunidad{--s1:#338ced;--s2:#e76624;--s3:#00a888;--sg:#7f948f}}
+:root[data-theme="dark"] #v-comunidad{--s1:#338ced;--s2:#e76624;--s3:#00a888;--sg:#7f948f}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font:700 2.3rem/1.05 var(--display);color:var(--brand)}
+.kpi span{font-size:.82rem;color:var(--muted)}
+.kpi.hero{background:var(--brand);border-color:var(--brand)}.kpi.hero b,.kpi.hero span{color:var(--on-brand)}
+.gc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;margin-bottom:16px;align-items:start}
+@media (max-width:900px){.gc{grid-template-columns:minmax(0,1fr)}}
+.gc>.card h2,.cc h2{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.geo svg{width:100%;height:auto;max-height:520px;display:block}.geo .cp{stroke:var(--surface);stroke-width:.4}.geo .lm{cursor:pointer}.geo .lm:focus{outline:none}.geo .lm:focus circle,.geo .lm.on circle{stroke:var(--ink);stroke-width:1.4}.geo text{font:600 3.6px var(--body,sans-serif);fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:1.1px;pointer-events:none}
+.cyc{display:flex;gap:6px;margin:0 0 14px;padding:0;list-style:none;flex-wrap:wrap}.cyc li{flex:1 1 130px;display:flex}.cyc li.gd{flex:0 0 130px}.cyc button{flex:1;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 10px;cursor:pointer;font:inherit;color:var(--ink)}.cyc button b{display:block;font:700 .88rem var(--display);color:var(--brand)}.cyc button span{font-size:.72rem;color:var(--muted);line-height:1.2;display:block}.cyc button.on{background:var(--brand);border-color:var(--brand)}.cyc button.on b,.cyc button.on span{color:var(--on-brand)}
+#gd{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(660px,calc(100vw - 20px));background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px;z-index:60;box-shadow:0 10px 30px #0006}#gd b{font-family:var(--display)}#gd p{margin:4px 0 10px;font-size:.92rem}#gd .row{gap:8px}#gd .btn{background:var(--amber);color:var(--ink);border-color:var(--amber)}#gd .btn.ghost{background:transparent;color:#fff;border-color:#fff8}
+.eva{width:100%;border-collapse:collapse;font-size:.8rem}.eva th,.eva td{padding:4px 6px;text-align:right;border-bottom:1px solid var(--line)}.eva th:first-child,.eva td:first-child{text-align:left}
+.cm{border-collapse:collapse;font-size:.72rem}.cm td,.cm th{padding:3px 6px;text-align:center;border:1px solid var(--surface)}.cm th:first-child{text-align:left}
+.fun .fr{display:grid;grid-template-columns:160px 1fr 36px;gap:8px;align-items:center;margin:6px 0;font-size:.85rem}.fun .bar{height:14px;border-radius:4px;background:var(--brand)}
+.mng{margin-top:8px;display:grid;gap:6px;grid-template-columns:1fr 1fr}.mng label{font-size:.75rem;color:var(--muted);display:block}.mng select,.mng input{width:100%;font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px}
+dl.ev{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.82rem;margin:6px 0 0}dl.ev dt{color:var(--muted)}dl.ev dd{margin:0}
+.map5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.tile2{min-height:78px;border:2px solid transparent;border-radius:12px;padding:6px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font-size:.68rem;line-height:1.15}
+.tile2 b{font:700 1.35rem var(--display)}
+.tile2.on{border-color:var(--ink);outline:2px solid var(--amber)}
+@media (max-width:560px){.tile2{min-height:70px;font-size:.62rem}.map5{gap:4px}}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.fchips button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:40px;font-size:.82rem}
+.fchips button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.heat{border-collapse:separate;border-spacing:2px;min-width:640px;width:100%;font-size:.78rem}
+.heat th{font-size:.7rem;font-weight:700;color:var(--muted);padding:2px 3px;text-align:center;border:0;vertical-align:bottom}
+.heat th.rl{text-align:left;white-space:nowrap;padding-right:8px;color:var(--ink);font-weight:400}
+.heat td{padding:0;border:0}
+.hc{display:block;width:100%;min-height:30px;border:0;border-radius:5px;font:700 .78rem var(--body);cursor:pointer}
+.hc.on{outline:2px solid var(--ink);outline-offset:-2px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:2px 0 6px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.tsvg{width:100%;height:auto;display:block}
+.tsvg text{font:12px var(--body);fill:var(--muted)}
+.tsvg .lab{font-weight:700}
+.tsvg .hov{fill:transparent}.tsvg .hov:hover{fill:var(--tint);opacity:.55}
+.pat{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.pat button{display:grid;grid-template-columns:minmax(110px,170px) 1fr 40px 74px;gap:8px;align-items:center;width:100%;text-align:left;border:1px solid transparent;background:none;border-radius:10px;padding:5px 6px;cursor:pointer;font-size:.84rem}
+.pat button[aria-pressed="true"]{border-color:var(--brand);background:var(--tint)}
+.pat .tr{height:12px;background:var(--tint);border-radius:6px;overflow:hidden}.pat .fl{height:100%;background:var(--brand);border-radius:0 6px 6px 0}
+.pat .g{font-size:.74rem;color:var(--muted);text-align:right}
+@media (max-width:560px){.pat button{grid-template-columns:1fr 36px 66px}.pat .tr{grid-column:1/-1;order:3}}
+.ex{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--tint);font-size:.84rem}
+.ex q{display:block;margin:3px 0}
+.rec{border:1px solid var(--line);border-left:6px solid var(--brand);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--surface)}
+.rec h3{font-size:1rem;margin-bottom:4px}
+.rec ul{margin:6px 0;padding-left:18px;font-size:.86rem}
+.rec .ai{font-size:.84rem;background:var(--tint);border-radius:8px;padding:8px 10px;margin-top:8px;white-space:pre-wrap}
+.cc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.log{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.84rem;max-height:240px;overflow:auto}
+.log li{border-left:3px solid var(--brand);padding:2px 10px}
+.prog{height:14px;border-radius:7px;background:var(--tint);overflow:hidden;margin:6px 0}.prog>i{display:block;height:100%;background:var(--brand)}
+.exr{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+.exr div{border:1px solid var(--line);border-radius:12px;padding:8px 10px}.exr b{display:block;font:700 1.5rem var(--display);color:var(--brand)}.exr span{font-size:.76rem;color:var(--muted)}
+#tip{position:fixed;z-index:50;max-width:260px;background:var(--ink);color:var(--paper);font-size:.8rem;padding:6px 10px;border-radius:8px;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#tip[hidden]{display:none}
+.sr{position:absolute;left:-9999px}
+</style>
+
+<section id="v-whatsapp" hidden>
+ <div class="wa-grid">
+  <div>
+   <div class="phone" aria-label="Simulación de conversación por WhatsApp">
+    <div class="wa-h"><div class="wa-av" aria-hidden="true" style="background:none"><svg width="38" height="38" viewBox="0 0 48 48"><use href="#ec-logo"/></svg></div><div><b>Enlace Claro · DIF Huixquilucan</b><small>simulación visual · no es WhatsApp real</small></div></div>
+    <div class="wa-chat" id="wa-chat" role="log" aria-live="polite" aria-label="Conversación"></div>
+    <div class="wa-q" id="wa-quick"></div>
+    <form class="wa-c" id="wa-form"><label class="sr" for="wa-in">Escriba un mensaje</label><input id="wa-in" type="text" autocomplete="off" placeholder="Escribe un mensaje"><button type="button" class="v" id="wa-voz" aria-label="Enviar nota de voz de ejemplo" title="Nota de voz de ejemplo">🎤</button><button type="submit" id="wa-go" aria-label="Enviar">➤</button></form>
+   </div>
+   <p class="note" style="text-align:center;margin-top:10px">Simulación visual del flujo por WhatsApp. No está conectada a un número real.</p>
+  </div>
+  <div style="display:grid;gap:16px">
+   <div class="card ficha" aria-live="polite"><div class="row" style="justify-content:space-between"><h2>Lo que recibe la persona del DIF</h2><span class="pill warn" id="wa-state">Borrador</span></div><dl id="wa-fdl"></dl><p class="note" style="margin:10px 0 0">Mientras la persona platica, la IA arma esta ficha. No promete traslados, citas ni apoyos.</p></div>
+   <div class="card">
+    <h2>Cómo llega un mensaje hasta el panel</h2>
+    <div class="flow"><div><b>1. Persona</b>escribe o manda nota de voz</div><i>→</i><div><b>2. WhatsApp</b>API oficial de Meta</div><i>→</i><div><b>3. Servidor</b>recibe el mensaje (webhook)</div><i>→</i><div><b>4. IA + catálogo</b>solo fuentes verificadas</div><i>→</i><div><b>5. Base de datos</b>ficha y folio</div><i>→</i><div><b>6. Panel DIF</b>una persona revisa y decide</div></div>
+    <p class="note" style="margin:0">El promotor sin señal usa la misma ficha desde el celular y se sincroniza después.</p>
+   </div>
+   <div class="card">
+    <h2>Qué hace falta para llevarlo a WhatsApp real</h2>
+    <ul class="chk">
+     <li><span class="who">DIF</span><span>Cuenta de empresa en Meta y verificación del negocio. Debe hacerla la institución o el municipio, no el equipo.</span></li>
+     <li><span class="who">DIF</span><span>Un número de teléfono dedicado a la API de WhatsApp Business.</span></li>
+     <li><span class="who">Equipo</span><span>Servidor que recibe los mensajes, consulta el catálogo, llama a la IA y guarda la ficha (por ejemplo Vercel y una base de datos).</span></li>
+     <li><span class="who">Equipo</span><span>Para el hackathon: probar con el número de pruebas que Meta ofrece a desarrolladores, sin pedir nada al DIF.</span></li>
+     <li><span class="who">Equipo</span><span>El bot solo hace una tarea acotada (pre-registro con catálogo). Meta restringe los asistentes de IA de uso general en esta API desde enero de 2026; por eso conviene mantener el alcance cerrado.</span></li>
+     <li><span class="who">DIF</span><span>Aviso de privacidad y consentimiento. Los datos de salud y discapacidad son sensibles.</span></li>
+     <li><span class="who">DIF</span><span>Plantillas aprobadas para escribirle primero a una persona, y un horario real de atención humana.</span></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div id="v-comunidad">
+ <div class="demo" style="margin:0 0 14px;border:1px solid var(--line);border-radius:12px"><div class="wrap" style="padding:8px 12px"><b>DATOS SINTÉTICOS</b><span>Los 300 reportes se generaron para la demostración. No son estadísticas de Huixquilucan ni muestran necesidades reales de ninguna localidad. Las barras del Panel DIF con población con limitación sí vienen del INEGI.</span></div></div>
+ <div class="kpis" id="c-kpi"></div>
+ <div class="fchips" id="c-filt" role="group" aria-label="Filtrar por necesidad"></div>
+ <div class="gc">
+  <div class="card"><h2>Mapa de Huixquilucan <span class="note">demanda por localidad</span></h2><p class="note" style="margin-top:0">Contorno municipal real (INEGI, Marco Geoestadístico 2023). Las localidades se ubican de forma aproximada con su código postal (SEPOMEX); no son límites oficiales. Más grande y oscuro, más reportes. Toque una localidad para filtrar todo. Los grupos de menos de 3 se ocultan.</p><div id="c-geo" class="geo"></div><details style="margin-top:8px"><summary class="note" style="cursor:pointer">Vista en cuadrícula (accesible por teclado)</summary><div class="map5" id="c-map" style="margin-top:8px"></div></details></div>
+  <div class="card"><h2>Cómo evolucionan los reportes <span class="note">por semana</span></h2><div class="legend" id="c-leg"></div><div id="c-trend"></div><details style="margin-top:6px"><summary class="note">Ver los datos en tabla</summary><div class="tbl" id="c-trtab"></div></details></div>
+ </div>
+ <div class="card" style="margin-bottom:16px"><h2>Localidad y necesidad <span class="note">reportes por cruce</span></h2><div class="tbl"><div id="c-heat"></div></div></div>
+ <div class="gc">
+  <div class="card"><h2>Patrones que descubre la IA <span class="note">toque uno para filtrar</span></h2><ul class="pat" id="c-pat"></ul><div class="ex" id="c-ex"></div><div class="ex" id="c-rel" style="margin-top:8px"></div></div>
+  <div class="card"><h2>Recomendaciones para revisión <span class="tag">SIMULACIÓN</span></h2><p class="note" style="margin-top:0">Nada se ejecuta solo. Una persona responsable del DIF acepta, rechaza o pide más información, y queda registrado.</p><div id="c-rec"></div></div>
+ </div>
+ <div class="gc">
+  <div class="cc"><h2>Probar: reportar una necesidad</h2><p class="note" style="margin-top:0">Escriba como lo diría un vecino. La IA la clasifica y el tablero se actualiza.</p>
+   <form class="form" id="c-addf"><div class="f"><label for="c-addt">Reporte</label><textarea id="c-addt" rows="2" maxlength="200" placeholder="Ej. Mi vecina de 80 años no tiene cómo ir a su cita médica"></textarea></div><div class="f"><label for="c-addl">Localidad</label><select id="c-addl"></select></div><div class="row"><button class="btn" type="submit" id="c-addb">Clasificar y agregar</button><span class="note" id="c-addm" role="status"></span></div></form></div>
+  <div class="cc"><h2>Reto comunitario <span class="tag">DEMO</span></h2><p style="margin:0 0 8px"><b>Hagamos nuestra comunidad más accesible.</b> Cuéntenos tres cosas de su localidad.</p>
+   <form class="form" id="c-rf"><div class="checks" id="c-rq"></div><div class="f"><label for="c-rl">Localidad</label><select id="c-rl"></select></div><div class="row"><button class="btn ghost" type="submit">Enviar mi aporte</button><span class="note" id="c-rm" role="status"></span></div></form>
+   <div class="prog" role="img" aria-label="Avance del reto"><i id="c-rp" style="width:0%"></i></div><div class="note" id="c-rt"></div><p class="note" style="margin-bottom:0">Se premia participar, no reportar más ni ser más vulnerable. Participar nunca es requisito para recibir atención.</p></div>
+ </div>
+ <div class="card" style="margin-bottom:16px"><h2>Evaluación de calidad de la IA <span class="tag">MEDICIÓN</span></h2><p class="note" style="margin-top:0">120 mensajes sintéticos escritos y etiquetados por el equipo (con faltas de ortografía, lenguaje coloquial, audios transcritos y casos ambiguos). Se compara la clasificación por reglas con la IA. Las etiquetas son del equipo, no de expertos del DIF.</p><div class="ex" style="margin:0 0 12px"><b>Cómo leer esta tabla, en palabras simples</b><br>El sistema intenta adivinar de qué necesidad habla cada mensaje (movilidad, psicológica, etc.). Se prueba con 15 mensajes de cada necesidad. Hay tres números:<br>• <b>Precisión</b>: cuando el sistema dice «esto es Movilidad», ¿cuántas veces tiene razón? Es qué tan confiable es cuando se anima a opinar.<br>• <b>Cobertura (recall)</b>: de todos los mensajes que de verdad eran de Movilidad, ¿cuántos encontró? Es cuántos casos se le escapan.<br>• <b>F1</b>: un solo número que junta los dos anteriores. Cuanto más alto, mejor.<br><b>Ejemplo con Movilidad:</b> las reglas marcaron 9 mensajes como movilidad y acertaron 6 (precisión 67%). Pero había 15 de movilidad, y solo encontraron 6 (cobertura 40%).<br><b>Qué nos dice:</b> las reglas de palabras clave casi nunca se equivocan cuando opinan, pero dejan pasar más de la mitad de los casos, porque la gente escribe con sus propias palabras. Por eso hace falta la IA: la columna «IA» se llena al pulsar el botón y mostrará si entiende mejor. Es una prueba con mensajes inventados y etiquetados por el equipo, no con casos reales.</div><div id="c-exp"></div><div class="row" style="margin-top:8px"><button class="btn small" type="button" id="c-expb">Medir la IA con 120 mensajes</button><span class="note" id="c-expm" role="status"></span></div></div>
+ <div class="gc">
+  <div class="cc"><h2>Del hallazgo a la acción <span class="note">embudo</span></h2><div id="c-fun"></div></div>
+  <div class="cc"><h2>Bitácora de decisiones <span class="note">trazabilidad</span></h2><ul class="log" id="c-log"></ul></div>
+ </div>
+</div>
+<footer class="foot">
+  <p class="note">Contacto del DIF Huixquilucan (dato público): 55 8284 1740, de lunes a jueves de 9:00 a 17:00 y viernes de 9:00 a 15:00. Este prototipo no está conectado al DIF ni asigna traslados, unidades, brigadas o citas. Los requisitos marcados como ejemplo no son oficiales y deben verificarse con el DIF. Hecho por el Equipo 3, HackathonIA UTEL.</p>
+</footer>
+</main></div>
+<style>
+#rosa{position:fixed;inset:0;z-index:100;background:rgba(6,13,28,.92);display:grid;place-items:center;padding:16px}#rosa[hidden]{display:none}
+.rosa-c{background:#fff;color:#0F1B33;border-radius:18px;max-width:880px;width:100%;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);overflow:hidden;box-shadow:0 30px 80px #000a}
+.rosa-art{background:linear-gradient(160deg,#D6E4FF,#8FB4FF);display:flex;align-items:flex-end;justify-content:center;min-height:300px;position:relative}
+.rosa-art svg{width:100%;max-width:300px;height:auto;display:block}
+.rosa-chip{position:absolute;left:10px;top:10px;background:#0B2A6F;color:#fff;font-size:.7rem;padding:4px 9px;border-radius:999px;letter-spacing:.03em}
+.rosa-t{padding:26px 28px;display:flex;flex-direction:column;gap:14px}
+.rosa-t h2{font-size:1.5rem;margin:0;color:#0B2A6F}
+.rosa-sub{font:500 clamp(1.25rem,2.6vw,1.7rem)/1.35 'Atkinson Hyperlegible',system-ui,sans-serif;min-height:7.4em}
+.rosa-dots{display:flex;gap:6px}.rosa-dots i{flex:1;height:5px;border-radius:3px;background:#DCE3EE}.rosa-dots i.on{background:#155DFC}
+.rosa-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.rosa-row .btn{min-height:50px}
+#rosa-eye{transform-origin:center;animation:rblink 4.6s infinite}
+@keyframes rblink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+#rosa-mouth{transform-origin:100px 124px}
+#rosa.talk #rosa-mouth{animation:rtalk .28s infinite alternate}
+@keyframes rtalk{from{transform:scaleY(.25)}to{transform:scaleY(1.25)}}
+#rosa-body{transform-origin:100px 220px}
+#rosa.talk #rosa-body{animation:rsway 2.4s ease-in-out infinite alternate}
+@keyframes rsway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+@media (max-width:720px){.rosa-c{grid-template-columns:1fr}.rosa-art{min-height:200px}.rosa-art svg{max-width:210px}}
+</style>
+<div id="rosa" hidden role="dialog" aria-modal="true" aria-labelledby="rosa-h"><div class="rosa-c">
+<div class="rosa-art"><span class="rosa-chip">Personaje animado de ejemplo · no es una persona real</span>
+<svg viewBox="0 0 200 230" role="img" aria-label="Ilustración de doña Rosa, una abuelita con rebozo y lentes"><g id="rosa-body"><path d="M14 230C14 178 54 154 100 154s86 24 86 76z" fill="#B5365F"/><path d="M30 230c4-40 30-60 70-60M170 230c-4-40-30-60-70-60" fill="none" stroke="#E8708F" stroke-width="5"/><path d="M52 230c6-30 22-44 48-46M148 230c-6-30-22-44-48-46" fill="none" stroke="#F2A3B8" stroke-width="3"/><rect x="84" y="138" width="32" height="26" rx="10" fill="#D79A6E"/><circle cx="100" cy="36" r="21" fill="#D4D4DB"/><ellipse cx="100" cy="82" rx="55" ry="52" fill="#E3E3E9"/><ellipse cx="100" cy="94" rx="43" ry="48" fill="#E8B088"/><path d="M57 82c6-30 28-42 43-42s37 12 43 42c-14-16-30-24-43-24S71 66 57 82z" fill="#E3E3E9"/><circle cx="76" cy="108" r="8" fill="#F29C9C" opacity=".55"/><circle cx="124" cy="108" r="8" fill="#F29C9C" opacity=".55"/><g id="rosa-eye"><ellipse cx="80" cy="90" rx="4.2" ry="5" fill="#2B1A12"/><ellipse cx="120" cy="90" rx="4.2" ry="5" fill="#2B1A12"/></g><path d="M68 78q12-6 22-1M110 77q10-5 22 1" fill="none" stroke="#9A9AA6" stroke-width="3" stroke-linecap="round"/><g fill="none" stroke="#6B3E26" stroke-width="2.6"><circle cx="80" cy="90" r="14"/><circle cx="120" cy="90" r="14"/><path d="M94 90q6-5 12 0M66 88l-8-3M134 88l8-3"/></g><path d="M96 104q4 5 8 0" fill="none" stroke="#B9835C" stroke-width="2.4" stroke-linecap="round"/><path d="M64 100q-3 8 0 14M136 100q3 8 0 14" fill="none" stroke="#C9976E" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><g id="rosa-mouth"><path d="M86 122q14 12 28 0q-14 3-28 0z" fill="#8E2F3F" stroke="#8E2F3F" stroke-width="2.4" stroke-linejoin="round"/></g></g></svg></div>
+<div class="rosa-t"><div class="note" style="margin:0;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#155DFC">Antes de empezar</div><h2 id="rosa-h">Doña Rosa le cuenta qué es Enlace Claro</h2>
+<div class="rosa-sub" id="rosa-sub" aria-live="polite"></div><div class="rosa-dots" id="rosa-dots" aria-hidden="true"></div>
+<div class="rosa-row"><button type="button" class="btn" id="rosa-play">Pausar</button><button type="button" class="btn ghost" id="rosa-skip">Saltar a la demo</button></div></div></div></div>
+<script>
+if(!(window.claude&&window.claude.use)){window.claude={use:async n=>n==='sample'?async prompt=>{const r=await fetch('/api/sample',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt})});if(!r.ok)throw new Error('IA no disponible');return r.json()}:null}}
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+function h(tag,props,...kids){const e=document.createElement(tag);if(props)for(const[k,v]of Object.entries(props)){if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,'');else if(v!==false&&v!=null)e.setAttribute(k,v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c&&c.nodeType?c:document.createTextNode(String(c)))}return e}
+const now=()=>new Date().toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'});
+
+/* ---------- Datos de demostración ---------- */
+const LOCS=['Huixquilucan de Degollado (cabecera)','Santa Cruz Ayotuxco','San Francisco Ayotuxco','El Hielo','San Francisco Dos Ríos','La Magdalena Chichicaspa','Jesús del Monte','San Fernando','Santiago Yancuitlalpan','Zacamulpa','San Cristóbal Texcalucan','San Bartolomé Coatepec','San Juan Yautepec','Hacienda de las Palmas','Palo Solo'];
+const CAT=[
+{id:'apoyo_funcional',nombre:'Ayudas funcionales (silla de ruedas, andadera, bastón)',desc:'El DIF hace el trámite con trabajo social y un estudio socioeconómico. Si se entrega el apoyo y cuándo, lo confirma una persona del DIF.',fuente:'Portal del DIF Huixquilucan: Trámites y servicios (n.º 45) y CRIS',req:null},
+{id:'cris',nombre:'Rehabilitación e integración social (CRIS y URIS)',desc:'Valoración, terapia física, ocupacional y del lenguaje, psicología y trabajo social para personas con discapacidad. CRIS: Carretera Huixquilucan–San Ramón No. 66, San Juan Bautista, tel. 8284 2341 u 8284 2401. URIS: Av. San Fernando s/n, San Fernando. Atención de lunes a jueves de 9:00 a 17:00 y viernes de 9:00 a 15:00.',fuente:'Portal del DIF Huixquilucan: CRIS y Salud',req:['Identificación oficial (copia)','Comprobante de domicilio (copia)','CURP','Acta de nacimiento (copia)'],reqNota:'Para abrir el expediente de una persona adulta en CRIS'},
+{id:'clubes',nombre:'Clubes de personas adultas mayores y casas de día',desc:'Más de 30 clubes en las localidades y casas de día (Loma del Carmen y El Mirador, tel. 55 8288 9888). Horarios y requisitos no publicados.',fuente:'Portal del DIF Huixquilucan: Atención al Adulto Mayor',req:null},
+{id:'sagrado',nombre:'Centro Gerontológico Sagrado Corazón',desc:'Para personas de 60 años o más con al menos 2 años de residencia en Huixquilucan que quieran ingresar por voluntad propia. Estancia permanente, temporal por emergencia familiar o de día. Tel. 55 8284 4754.',fuente:'Portal del DIF Huixquilucan: Sagrado Corazón',req:['Acta de nacimiento','INE','CURP','Comprobante de domicilio'],reqNota:'De la persona candidata y de la persona familiar responsable'},
+{id:'psico',nombre:'Atención psicológica',desc:'Terapia individual, de pareja y familiar, y orientación. Contacto general del DIF: 55 8284 1740 o 8284 1746.',fuente:'Portal del DIF Huixquilucan: Salud',req:null},
+{id:'juridica',nombre:'Asesoría jurídica gratuita',desc:'Orientación y abogados familiaristas: pensión alimenticia, divorcio, custodia, adopción, reconocimiento de paternidad, testamentos y otros asuntos familiares. También en centros comunitarios como Magdalena Chichicaspa, El Hielo y Santiago. Tel. 55 8284 1740.',fuente:'Portal del DIF Huixquilucan: Atención Jurídica',req:null},
+{id:'medica',nombre:'Consultorios médicos y Hospital San Pío',desc:'Consulta médica y dental en varias comunidades. El Hospital San Pío atiende urgencias y cirugía. Dónde y a qué hora, lo confirma una persona del DIF.',fuente:'Portal del DIF Huixquilucan: Salud y Pilares de acción',req:null},
+{id:'maltrato',nombre:'Denuncia de maltrato o violencia familiar',desc:'Atención Ciudadana del DIF recibe denuncias de maltrato y violencia familiar. Si hay riesgo inmediato, 911.',fuente:'Portal del DIF Huixquilucan: Atención Ciudadana',req:null},
+{id:'comedor',nombre:'Comedores comunitarios y apoyo alimentario',desc:'El portal del DIF publica comedores comunitarios infantiles. Para personas adultas mayores no aparece un apoyo alimentario publicado: se registra la solicitud para que una persona del DIF la revise.',fuente:'Portal del DIF Huixquilucan: Comedor Infantil',req:null,noConfirmado:true},
+{id:'traslado',nombre:'Traslado a consulta o terapia',desc:'No aparece un servicio de traslados en el portal del DIF. Se registra como solicitud para que una persona lo revise.',fuente:'No publicado en el portal; pendiente de confirmar con el DIF',req:null,noConfirmado:true}];
+const CATBY=Object.fromEntries(CAT.map(c=>[c.id,c]));
+const ACC=['Silla de ruedas','Movilidad reducida','Baja visión','Baja audición','Vive sola o solo','Necesita acompañante'];
+const INEGI=[['El Hielo',14.63],['Santa Cruz Ayotuxco',13.51],['San Francisco Dos Ríos',12.74],['San Francisco Ayotuxco',12.22],['La Magdalena Chichicaspa',9.94],['San Bartolomé Coatepec',9.88],['Jesús del Monte',9.69],['San Juan Yautepec',9.42],['Zacamulpa',9.06],['Hacienda de las Palmas',6.71],['Santiago Yancuitlalpan',6.15],['San Cristóbal Texcalucan',5.00]];
+const EJEMPLOS=['Mi mamá ya no puede caminar y necesita ir a rehabilitación, vivimos en Santa Cruz Ayotuxco','Quiero una silla de ruedas para mi tío, tengo su INE pero no sé qué más llevar','Vivo sola en El Hielo y me siento muy triste, no sé a quién pedir ayuda','Ocupo ayuda para moverme'];
+
+const S={msgs:[],ficha:blank(),faltan:[],listo:false,emerg:false,confirmed:false,busy:false,mode:'ia',sample:undefined,
+ cases:[
+  {id:'seed1',folio:'EC-DEMO-0001',canal:'Digital',srv:'apoyo_funcional',loc:'Santa Cruz Ayotuxco',rol:'familiar',nec:'Mi papá usa bastón y ya casi no puede caminar.',acc:['Movilidad reducida'],ok:['Identificación oficial'],pend:['Comprobante de domicilio','Valoración o certificado médico'],estado:'Pendiente de revisión',prio:'Sin definir',creado:'05/12/2026, 9:10',orig:['Mi papá usa bastón y ya casi no puede caminar, ¿cómo le hago para pedir algo?'],hist:[],ficticio:true},
+  {id:'seed2',folio:'EC-DEMO-0002',canal:'Promotor',srv:'clubes',loc:'El Hielo',rol:'promotor',nec:'Adulta mayor que vive sola, quiere convivir con más personas.',acc:['Vive sola o solo'],ok:[],pend:[],estado:'En revisión',prio:'Normal',creado:'05/12/2026, 10:45',orig:['Registro en visita: vive sola, camino sin pavimentar.'],hist:[{t:'05/12/2026, 11:20',x:'Marcada en revisión (ejemplo)'}],ficticio:true},
+  {id:'seed3',folio:'EC-DEMO-0003',canal:'Digital',srv:'traslado',loc:'San Francisco Ayotuxco',rol:'cuidador',nec:'Necesita llegar a sus terapias de rehabilitación.',acc:['Silla de ruedas','Necesita acompañante'],ok:[],pend:[],estado:'Falta información',prio:'Sin definir',creado:'04/12/2026, 18:30',orig:['Cuido a una señora en silla de ruedas y no tiene cómo llegar a sus terapias.'],hist:[{t:'05/12/2026, 8:05',x:'Se pidió confirmar días y horario de terapias (ejemplo)'}],ficticio:true}
+ ],
+ seq:4,sel:'seed1',online:true,queue:[],synced:new Set(),last:null};
+function blank(){return{rol:'por confirmar',necesidad:'por confirmar',servicio_id:null,localidad:'por confirmar',accesibilidad:[],requisitos_confirmados:[],requisitos_pendientes:[],cita_o_fecha:null}}
+
+/* ---------- Accesibilidad ---------- */
+const root=document.documentElement;let fs=18;
+const setFs=n=>{fs=Math.max(15,Math.min(24,n));root.style.setProperty('--fs',fs+'px')};
+$('#fsm').onclick=()=>setFs(fs-2);$('#fsn').onclick=()=>setFs(18);$('#fsp').onclick=()=>setFs(fs+2);
+$('#hc').onclick=e=>{const on=root.dataset.hc!=='1';root.dataset.hc=on?'1':'0';e.currentTarget.setAttribute('aria-pressed',String(on))};
+
+/* ---------- Pestañas ---------- */
+const VIEWS=['whatsapp','persona','promotor','panel','comunidad'];
+function show(v){if(!VIEWS.includes(v))v='whatsapp';
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.v===v)));
+ VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});
+ if(v==='panel')renderPanel();if(v==='comunidad')renderCom();if(v==='whatsapp')renderWA();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.v));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ---------- IA ---------- */
+const SYS=`Eres "Enlace Claro", asistente de orientación y pre-registro para personas mayores, personas con discapacidad y sus cuidadores en Huixquilucan (DIF). Esto es una DEMOSTRACIÓN con datos ficticios.
+REGLAS:
+1. Español sencillo, frases cortas, trato respetuoso de usted. Respuesta de máximo 60 palabras.
+2. Máximo 2 preguntas por turno. Si el mensaje es ambiguo, haz UNA pregunta simple.
+3. NUNCA inventes requisitos, costos, fechas, horarios ni disponibilidad. Usa solo el CATÁLOGO. Si algo no está en el catálogo, di que lo confirma una persona del DIF.
+4. Si el catálogo marca requisitos como ejemplo, di claramente que son "de ejemplo y no oficiales".
+5. No diagnostiques ni recomiendes medicamentos. Si hay urgencia médica, violencia o riesgo de vida, indica llamar al 911 y pon emergencia=true.
+6. No apruebas ni prometes nada. Solo preparas una solicitud para revisión humana.
+7. No pidas datos innecesarios: no nombre completo, CURP, tarjetas ni contraseñas. Basta con quién escribe, qué necesita, localidad y accesibilidad.
+8. Marca como requisito confirmado SOLO lo que la persona dijo que tiene. El resto va en requisitos_pendientes.
+9. "listo" es true solo cuando ya se conocen la necesidad y la localidad.
+Devuelve SOLO un JSON válido, sin texto adicional ni comillas de bloque, con esta forma:
+{"respuesta":"texto para la persona","ficha":{"rol":"persona|familiar|cuidador|promotor|por confirmar","necesidad":"resumen breve o por confirmar","servicio_id":"id del catálogo o null","localidad":"una de las localidades válidas o por confirmar","accesibilidad":["..."],"requisitos_confirmados":["..."],"requisitos_pendientes":["..."],"cita_o_fecha":"texto o null"},"faltan":["..."],"listo":false,"emergencia":false}`;
+async function getSample(){if(S.sample!==undefined)return S.sample;try{S.sample=(window.claude&&claude.use)?await claude.use('sample'):null}catch(e){S.sample=null}return S.sample}
+function buildPrompt(){const hist=S.msgs.map(m=>(m.who==='me'?'PERSONA: ':'ASISTENTE: ')+m.text).join('\n');
+ const cat=CAT.map(c=>({id:c.id,nombre:c.nombre,descripcion:c.desc,fuente:c.fuente,requisitos:c.req?{lista:c.req,tipo:c.reqEjemplo?'EJEMPLO NO OFICIAL':'oficial'}:'sin requisitos verificados: lo confirma una persona del DIF',disponibilidad:c.noConfirmado?'no confirmada':'según fuente'}));
+ return `${SYS}\n\nCATÁLOGO (única fuente permitida):\n${JSON.stringify(cat)}\n\nLOCALIDADES VÁLIDAS: ${LOCS.join('; ')}\n\nFICHA ACTUAL: ${JSON.stringify(S.ficha)}\n\nCONVERSACIÓN:\n${hist}\n\nResponde ahora con el JSON.`}
+const strs=(a,n=6)=>Array.isArray(a)?a.filter(x=>typeof x==='string').map(x=>x.slice(0,120)).slice(0,n):[];
+function clean(r){const f=r.ficha||{};const srv=CATBY[f.servicio_id]?f.servicio_id:null;
+ const loc=LOCS.includes(f.localidad)?f.localidad:'por confirmar';
+ const rol=['persona','familiar','cuidador','promotor'].includes(f.rol)?f.rol:'por confirmar';
+ return{respuesta:String(r.respuesta||'').slice(0,600),ficha:{rol,necesidad:typeof f.necesidad==='string'?f.necesidad.slice(0,200):'por confirmar',servicio_id:srv,localidad:loc,accesibilidad:strs(f.accesibilidad),requisitos_confirmados:strs(f.requisitos_confirmados),requisitos_pendientes:strs(f.requisitos_pendientes),cita_o_fecha:typeof f.cita_o_fecha==='string'?f.cita_o_fecha.slice(0,80):null},faltan:strs(r.faltan),listo:r.listo===true,emergencia:r.emergencia===true}}
+async function askAI(){const sample=await getSample();if(!sample)throw new Error('sin IA');
+ let last;for(let i=0;i<2;i++){try{const out=await sample(buildPrompt(),{cache:false,modelTier:'quick'});const t=out.text||'';const a=t.indexOf('{'),b=t.lastIndexOf('}');
+ const r=clean(JSON.parse(t.slice(a,b+1)));if(!r.respuesta)throw new Error('vacío');S.aiErr='';return r}catch(e){last=e;if(e&&(e.code==='not_granted'||e.code==='rate_limited'))break}}
+ S.aiErr=(last&&(last.code||last.message))||'error';throw last}
+
+/* Reglas simples: sirve de respaldo y de comparación contra la IA */
+function reglas(){const txt=S.msgs.filter(m=>m.who==='me').map(m=>m.text).join(' ').toLowerCase();const f=Object.assign(blank(),S.ficha);
+ const has=re=>re.test(txt);
+ if(has(/maltrat|golpe(a|ó)|abuso|violencia/))f.servicio_id='maltrato';
+ else if(has(/gerontol|asilo|estancia (permanente|temporal)|abandon|sagrado coraz[oó]n|ya no puede vivir sol/))f.servicio_id='sagrado';
+ else if(has(/silla|andadera|andador|bast[oó]n|muleta/))f.servicio_id='apoyo_funcional';
+ else if(has(/rehabilit|terapia|fisioterap/)&&!has(/traslad|llev|llegar/))f.servicio_id='cris';
+ else if(has(/traslad|llevar|llegar|transporte/))f.servicio_id='traslado';
+ else if(has(/triste|ansied|psic[oó]log|deprim/))f.servicio_id='psico';
+ else if(has(/abogad|legal|pensi[oó]n|demanda/))f.servicio_id='juridica';
+ else if(has(/club|convivir|actividad|casa de d[ií]a/))f.servicio_id='clubes';
+ else if(has(/comida|despensa|comedor|alimento/))f.servicio_id='comedor';
+ else if(has(/m[eé]dic|consulta|hospital/))f.servicio_id='medica';
+ const loc=LOCS.find(l=>txt.includes(l.toLowerCase().replace(' (cabecera)','')));if(loc)f.localidad=loc;
+ f.rol=has(/soy promotor|brigadista/)?'promotor':has(/mi (mam[aá]|pap[aá]|madre|padre|t[ií][oa]|abuel|espos|hij)/)?'familiar':has(/cuido a/)?'cuidador':'persona';
+ const acc=new Set();if(has(/silla de ruedas/))acc.add('Silla de ruedas');if(has(/no puede caminar|moverme|bast[oó]n|andadera/))acc.add('Movilidad reducida');if(has(/vivo sol|vive sol/))acc.add('Vive sola o solo');if(has(/no veo|ciego|ver mal/))acc.add('Baja visión');if(has(/sordo|no oigo|o[ií]r mal/))acc.add('Baja audición');f.accesibilidad=[...acc];
+ f.necesidad=f.servicio_id?CATBY[f.servicio_id].nombre:'por confirmar';
+ const c=f.servicio_id?CATBY[f.servicio_id]:null;f.requisitos_confirmados=[];f.requisitos_pendientes=[];
+ if(c&&c.req){const ok=[];[[/\bine\b|identificaci/,/ine\b|identificaci/i],[/comprobante/,/comprobante/i],[/curp/,/curp/i],[/acta/,/acta/i]].forEach(([t,r])=>{if(has(t)){const q=c.req.find(x=>r.test(x));if(q&&!ok.includes(q))ok.push(q)}});f.requisitos_confirmados=ok;f.requisitos_pendientes=c.req.filter(x=>!ok.includes(x))}
+ const emerg=has(/emergencia|no respira|dolor de pecho|me quiero morir|se cay[oó] y no|golpe(a|ó)|violencia/);
+ const falta=[];if(!f.servicio_id)falta.push('qué necesita');if(f.localidad==='por confirmar')falta.push('localidad');
+ let r;if(emerg)r='Si hay riesgo para la vida, llame al 911 ahora. Después podemos seguir con su solicitud.';
+ else if(!f.servicio_id)r='Con gusto le ayudo. ¿Qué necesita: apoyo para moverse, rehabilitación, traslado, atención psicológica u otra cosa?';
+ else if(f.localidad==='por confirmar')r='Gracias. ¿En qué localidad o colonia vive?';
+ else{r='Ya tengo lo necesario. '+(c.req?(c.reqEjemplo?'Como ejemplo de demostración, suelen pedirse: '+c.req.join(', ')+'. No son requisitos oficiales.':''):'Los requisitos los confirma una persona del DIF.')+' Revise el resumen.'}
+ return{respuesta:r,ficha:f,faltan:falta,listo:!emerg&&falta.length===0,emergencia:emerg}}
+
+/* ---------- Chat ---------- */
+const tts={obj:undefined};
+async function getTts(){if(tts.obj!==undefined)return tts.obj;try{tts.obj=(window.claude&&claude.use)?await claude.use('tts'):null}catch(e){tts.obj=null}return tts.obj}
+function renderChat(){const c=$('#chat');c.replaceChildren(...S.msgs.map(m=>{const b=h('div',{class:'bub '+m.who},m.text);
+ if(m.who==='bot'&&tts.obj)b.append(h('button',{type:'button',class:'spk',onclick:()=>tts.obj.speak(m.text,{language:'es'}).catch(()=>{})},'Escuchar'));return b}));
+ if(S.busy)c.append(h('div',{class:'bub bot'},'Escribiendo…'));c.scrollTop=c.scrollHeight;
+ $('#emerg').hidden=!S.emerg;$('#go').disabled=S.busy;
+ const m=$('#mode');m.textContent=S.mode==='ia'?'IA conectada':'Reglas simples (sin IA)'+(S.aiErr?' · '+S.aiErr:'');m.className='pill '+(S.mode==='ia'?'info':'warn')}
+function val(v){return v&&v!=='por confirmar'?v:null}
+function renderFicha(){const f=S.ficha,c=f.servicio_id?CATBY[f.servicio_id]:null;const tbc=h('span',{class:'tbc'},'Por confirmar');
+ const rows=[['Quién escribe',val(f.rol)?({persona:'La propia persona',familiar:'Un familiar',cuidador:'Su cuidador o cuidadora',promotor:'Promotor comunitario'})[f.rol]:null],
+  ['Qué necesita',val(f.necesidad)],['Servicio',c?c.nombre:null],['Localidad',val(f.localidad)],
+  ['Accesibilidad',f.accesibilidad.length?f.accesibilidad.join(', '):null]];
+ const dl=$('#fdl');dl.replaceChildren();
+ for(const[k,v]of rows){dl.append(h('dt',null,k),h('dd',null,v||tbc.cloneNode(true)))}
+ let docs=null;if(c&&c.req){docs=h('div',null,c.reqEjemplo?h('div',{class:'note'},'Requisitos de ejemplo, no oficiales'):null,h('ul',null,[...f.requisitos_confirmados.map(x=>h('li',null,'✓ '+x)),...f.requisitos_pendientes.map(x=>h('li',null,'Falta: '+x))]))}
+ else if(c)docs=h('span',{class:'tbc'},'Los confirma una persona del DIF');
+ dl.append(h('dt',null,'Documentos'),h('dd',null,docs||tbc.cloneNode(true)));
+ if(c)dl.append(h('dt',null,'Fuente'),h('dd',{class:'note'},c.fuente));
+ const st=$('#fstate');st.textContent=S.confirmed?'Enviada a revisión':S.listo?'Lista para confirmar':'Borrador';st.className='pill '+(S.confirmed?'ok':S.listo?'info':'warn')}
+function renderSummary(){const w=$('#sumwrap');w.replaceChildren();if(S.confirmed||!S.listo)return;const f=S.ficha,c=f.servicio_id?CATBY[f.servicio_id]:null;
+ w.append(h('div',{class:'sum'},h('h3',null,'¿Está bien este resumen?'),
+  h('p',{style:'margin:0 0 6px'},`${val(f.necesidad)||'Necesidad por confirmar'}${c?' ('+c.nombre+')':''}. Localidad: ${val(f.localidad)||'por confirmar'}.`),
+  h('p',{class:'note',style:'margin:0 0 10px'},'Una persona real del DIF revisará, corroborará y decidirá. Esto no aprueba ningún trámite, traslado ni cita.'),
+  h('div',{class:'row'},h('button',{type:'button',class:'btn',onclick:confirmCase},'Sí, enviar a revisión'),h('button',{type:'button',class:'btn ghost',onclick:()=>{S.listo=false;botSay('Claro. ¿Qué quiere cambiar?');renderAll()}},'Quiero corregir'))))}
+function botSay(t){S.msgs.push({who:'bot',text:t,t:hm()})}
+function renderAll(){renderChat();renderFicha();renderSummary();renderWA()}
+async function send(text){text=text.trim();if(!text||S.busy||S.confirmed)return;S.msgs.push({who:'me',text,t:hm(),voz:!!S.pendingVoz});S.pendingVoz=false;$('#msg').value='';S.busy=true;renderChat();
+ let r;try{r=await askAI();S.mode='ia'}catch(e){r=reglas();S.mode='reglas'}
+ S.ficha=r.ficha;S.faltan=r.faltan;S.listo=r.listo;S.emerg=S.emerg||r.emergencia;S.busy=false;botSay(r.respuesta);await getTts();renderAll()}
+function confirmCase(){const f=S.ficha;const folio='EC-DEMO-'+String(S.seq++).padStart(4,'0');
+ const k={id:'c'+Date.now(),folio,canal:'Digital',srv:f.servicio_id,loc:val(f.localidad)||'por confirmar',rol:f.rol,nec:val(f.necesidad)||'por confirmar',acc:f.accesibilidad,ok:f.requisitos_confirmados,pend:f.requisitos_pendientes,estado:'Pendiente de revisión',prio:'Sin definir',creado:now(),orig:S.msgs.filter(m=>m.who==='me').map(m=>m.text),hist:[],via:S.mode};
+ S.cases.unshift(k);S.sel=k.id;S.confirmed=true;S.folio=folio;renderAll();
+ const w=$('#sumwrap');w.replaceChildren(h('div',{class:'sum done'},h('div',{class:'note'},'Su número de folio (demostración)'),h('div',{class:'folio'},folio),h('p',null,'Una persona del DIF revisará su solicitud. Esto es una demostración y no se contactará a nadie.'),
+  h('div',{class:'row',style:'justify-content:center'},h('button',{type:'button',class:'btn',onclick:()=>show('panel')},'Verla en el Panel DIF'),h('button',{type:'button',class:'btn ghost',onclick:reset},'Nueva solicitud'))))}
+function reset(){S.msgs=[];S.ficha=blank();S.faltan=[];S.listo=false;S.emerg=false;S.confirmed=false;start();renderAll()}
+function start(){botSay('Hola, soy Enlace Claro. Cuénteme con sus palabras qué necesita. No hace falta saber cómo se llama el trámite. También puede hablarme por voz si el micrófono está disponible.')}
+$('#form').addEventListener('submit',e=>{e.preventDefault();send($('#msg').value)});
+$('#msg').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('#msg').value)}});
+EJEMPLOS.forEach(x=>$('#chips').append(h('button',{type:'button',class:'chip',onclick:()=>send(x)},x)));
+(async()=>{try{const d=(window.claude&&claude.use)?await claude.use('dictation'):null;if(!d)return;const mic=$('#mic');mic.hidden=false;let base='';
+ d.onPartial(({text})=>{$('#msg').value=(base+' '+text).trim()});d.onFinal(({text})=>{base=(base+' '+text).trim();$('#msg').value=base});
+ d.onState(({state})=>{mic.setAttribute('aria-pressed',String(state==='listening'));mic.textContent=state==='listening'?'Detener':'Hablar'});
+ mic.onclick=()=>{if(mic.getAttribute('aria-pressed')==='true'){d.stop().catch(()=>{})}else{base=$('#msg').value;d.start().catch(()=>{})}}}catch(e){}})();
+getTts().then(renderChat);
+
+/* ---------- Promotor sin internet ---------- */
+function initPromotor(){const s=$('#p-srv'),l=$('#p-loc');CAT.forEach(c=>s.append(h('option',{value:c.id},c.nombre)));LOCS.forEach(x=>l.append(h('option',{value:x},x)));
+ ACC.forEach((a,i)=>$('#p-acc').append(h('label',null,h('input',{type:'checkbox',value:a,id:'pa'+i}),a)));s.onchange=docs;docs()}
+function docs(){const c=CATBY[$('#p-srv').value],w=$('#p-docs');w.replaceChildren();
+ if(c.req){c.req.forEach((d,i)=>w.append(h('label',null,h('input',{type:'checkbox',value:d,id:'pd'+i}),d)));$('#p-docs-note').textContent=c.reqEjemplo?'Requisitos de ejemplo, no oficiales.':''}
+ else{$('#p-docs-note').textContent='Los requisitos de este servicio los confirma una persona del DIF.'}}
+function renderQueue(){try{localStorage.setItem("ec_q",JSON.stringify(S.queue))}catch(e){}$('#qn').textContent=S.queue.length;const q=$('#ql');q.replaceChildren(...S.queue.map(k=>h('li',null,h('b',null,CATBY[k.srv].nombre),h('div',{class:'note'},k.loc+' · guardado '+k.creado+' · pendiente de enviar'))));
+ $('#dot').className='dot'+(S.online?'':' off');$('#nettxt').textContent=S.online?'Con conexión':'Sin conexión';$('#offsw').checked=!S.online}
+function deliver(k){if(S.synced.has(k.lid))return false;S.synced.add(k.lid);const{lid,...c}=k;c.id='p'+lid;c.folio='EC-DEMO-'+String(S.seq++).padStart(4,'0');c.estado='Pendiente de revisión';c.prio='Sin definir';c.hist=[];S.cases.unshift(c);S.last=k;return true}
+function flush(){const n=S.queue.length;if(!n){$('#sync-msg').textContent='No hay nada pendiente.';return}
+ if(!S.online){$('#sync-msg').textContent='Sigue sin conexión. Las solicitudes permanecen guardadas en el teléfono.';return}
+ const items=S.queue.splice(0);let ok=0;items.forEach(k=>{if(deliver(k))ok++});$('#sync-msg').textContent=`Enviadas ${ok} de ${n}. El Panel DIF ya las muestra.`;renderQueue()}
+$('#offsw').onchange=e=>{S.online=!e.target.checked;renderQueue();if(S.online)flush()};
+$('#sync').onclick=flush;
+$('#dup').onclick=()=>{if(!S.last){$('#sync-msg').textContent='Primero envíe una solicitud.';return}$('#sync-msg').textContent=deliver(S.last)?'Se recibió.':'Ese envío ya estaba recibido: no se duplicó el registro (se reconoce por su identificador).'};
+$('#pform').addEventListener('submit',e=>{e.preventDefault();const m=$('#p-msg');if(!$('#p-ok').checked){m.textContent='Falta marcar que la persona aceptó el registro.';return}
+ const srv=$('#p-srv').value,c=CATBY[srv],ok=[...document.querySelectorAll('#p-docs input:checked')].map(i=>i.value);
+ const k={lid:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),canal:'Promotor',srv,loc:$('#p-loc').value,rol:'promotor',nec:($('#p-obs').value.trim()||c.nombre).slice(0,200),acc:[...document.querySelectorAll('#p-acc input:checked')].map(i=>i.value),ok,pend:c.req?c.req.filter(x=>!ok.includes(x)):[],creado:now(),orig:['Registro en visita'+($('#p-ref').value?' ('+$('#p-ref').value+')':'')+': '+($('#p-obs').value||'sin observaciones')],via:'formulario'};
+ if(S.online){deliver(k);m.textContent='Enviada al Panel DIF.'}else{S.queue.push(k);m.textContent='Guardada en el teléfono. Se enviará al recuperar la conexión.'}
+ e.target.reset();docs();renderQueue()});
+
+/* ---------- Panel DIF ---------- */
+const ESTADOS=['Pendiente de revisión','En revisión','Falta información','Canalizado'];
+const pillFor=e=>({'Pendiente de revisión':'warn','En revisión':'info','Falta información':'bad','Canalizado':'ok'})[e]||'';
+function renderPanel(){const t=$('#tiles');t.replaceChildren(h('div',{class:'tile'},h('b',null,S.cases.length),h('span',null,'Solicitudes (incluye ejemplos)')),...ESTADOS.map(e=>h('div',{class:'tile'},h('b',null,S.cases.filter(k=>k.estado===e).length),h('span',null,e))));
+ const rows=$('#rows');rows.replaceChildren(...S.cases.map(k=>{const tot=k.ok.length+k.pend.length;
+  const tr=h('tr',{tabindex:'0',class:k.id===S.sel?'sel':'',onclick:()=>{S.sel=k.id;renderPanel()},onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();S.sel=k.id;renderPanel()}}},
+   h('td',null,k.folio,k.ficticio?h('div',{class:'note'},'Ejemplo ficticio'):null),h('td',null,k.canal),h('td',null,CATBY[k.srv]?CATBY[k.srv].nombre.split(' (')[0]:'Por definir'),h('td',null,k.loc),
+   h('td',null,tot?h('span',{class:'pill '+(k.pend.length?'warn':'ok')},k.ok.length+' de '+tot):h('span',{class:'note'},'No aplica')),h('td',null,h('span',{class:'pill '+pillFor(k.estado)},k.estado)));return tr}));
+ renderDetail();renderBars()}
+function renderDetail(){const d=$('#detail');const k=S.cases.find(x=>x.id===S.sel);d.replaceChildren();if(!k){d.append(h('p',{class:'note'},'Seleccione una solicitud.'));return}
+ const c=CATBY[k.srv];const set=(estado,txt)=>{k.estado=estado;k.hist.push({t:now(),x:txt});renderPanel()};
+ d.append(h('div',{class:'row',style:'justify-content:space-between'},h('h2',{style:'margin:0'},k.folio),h('span',{class:'pill '+pillFor(k.estado)},k.estado)),
+  h('p',{class:'note',style:'margin:4px 0 12px'},`${k.canal} · recibida ${k.creado}${k.via?' · armada con '+(k.via==='ia'?'IA':k.via):''}`),
+  h('dl',{style:'display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0'},
+   h('dt',{class:'note'},'Necesidad'),h('dd',{style:'margin:0'},k.nec),h('dt',{class:'note'},'Servicio'),h('dd',{style:'margin:0'},c?c.nombre:'Por definir'),
+   h('dt',{class:'note'},'Localidad'),h('dd',{style:'margin:0'},k.loc),h('dt',{class:'note'},'Accesibilidad'),h('dd',{style:'margin:0'},k.acc.length?k.acc.join(', '):'Sin indicar'),
+   h('dt',{class:'note'},'Documentos'),h('dd',{style:'margin:0'},c&&c.req?[h('div',{class:'note'},c.reqEjemplo?'Requisitos de ejemplo, no oficiales':''),h('ul',{style:'margin:0;padding-left:18px'},[...k.ok.map(x=>h('li',null,'✓ '+x)),...k.pend.map(x=>h('li',null,'Falta: '+x))])]:'Los confirma el personal del DIF'),
+   h('dt',{class:'note'},'Fuente'),h('dd',{class:'note',style:'margin:0'},c?c.fuente:'—')),
+  h('h3',{style:'font-size:.95rem;margin:14px 0 4px'},'Lo que dijo la persona'),h('ul',{class:'hist'},k.orig.map(x=>h('li',null,x))),
+  h('div',{class:'f',style:'margin-top:12px'},h('label',{for:'prio',style:'font-weight:700'},'Prioridad (la define quien revisa)'),
+   h('select',{id:'prio',style:'min-height:44px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--surface)',onchange:e=>{k.prio=e.target.value;k.hist.push({t:now(),x:'Prioridad: '+k.prio});renderPanel()}},['Sin definir','Normal','Preferente'].map(o=>h('option',{value:o,selected:k.prio===o},o)))),
+  h('div',{class:'row',style:'margin-top:12px'},h('button',{class:'btn small',onclick:()=>set('En revisión','Marcada en revisión')},'Marcar en revisión'),h('button',{class:'btn ghost small',onclick:()=>set('Falta información','Se pidió información faltante')},'Pedir información'),h('button',{class:'btn ghost small',onclick:()=>set('Canalizado','Canalizada al servicio correspondiente')},'Canalizar')),
+  k.hist.length?h('ul',{class:'hist'},k.hist.map(x=>h('li',null,x.t+' · '+x.x))):null,
+  h('p',{class:'note',style:'margin-top:12px'},'Este prototipo no asigna unidades, brigadas ni citas. Las acciones solo cambian el estado de la solicitud de demostración.'))}
+function renderBars(){const b=$('#bars');b.replaceChildren(...INEGI.map(([n,p])=>{const cnt=S.cases.filter(k=>k.loc.includes(n)).length;
+ return h('div',{class:'bar'},h('span',null,n),h('div',{class:'tr','aria-hidden':'true'},h('div',{class:'fl',style:'width:'+Math.min(100,p/15*100)+'%'})),h('span',{class:'note'},p.toFixed(2)+'% · '+(cnt===0?'0':cnt<3?'<3':cnt)))}))}
+
+/* ---------- Arranque ---------- */
+
+/* ================= WhatsApp (simulación visual) ================= */
+const NS='http://www.w3.org/2000/svg';
+const sv=(tag,a,...k)=>{const e=document.createElementNS(NS,tag);if(a)for(const[x,y]of Object.entries(a))e.setAttribute(x,y);for(const c of k.flat()){if(c!=null)e.append(c.nodeType?c:document.createTextNode(String(c)))}return e};
+const hm=()=>new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+const VOZ_EJ='Buenas, vivo en El Hielo y mi mamá ya no puede caminar, ocupo una silla de ruedas';
+function waveSvg(){return sv('svg',{viewBox:'0 0 90 20',width:90,height:20,'aria-hidden':'true'},[6,12,8,16,10,18,7,14,9,16,6,12,8,15,10,5].map((v,i)=>sv('rect',{x:i*5.6,y:10-v/2,width:3,height:v,rx:1.5,fill:'#7a8b94'})))}
+function waBubble(m){const b=h('div',{class:'wa-b '+m.who});
+ if(m.voz)b.append(h('div',{class:'wa-voz'},h('span',{class:'wa-play','aria-hidden':'true'},'▶'),waveSvg(),h('span',{class:'wa-dur'},'0:08')),h('div',{class:'wa-trans'},'Transcripción automática: '+m.text));
+ else b.append(m.text);
+ b.append(h('span',{class:'wa-t'},(m.t||'')+(m.who==='me'?' ✓✓':'')));return b}
+function waConfirm(){const folio='EC-DEMO-'+String(S.seq).padStart(4,'0');
+ botSay('Listo. Su folio de demostración es '+folio+'. Una persona del DIF revisará su solicitud. Esto no aprueba ningún trámite ni promete traslado o cita.');confirmCase()}
+function waHuman(){S.msgs.push({who:'me',text:'Prefiero hablar con una persona',t:hm()});
+ botSay('Con gusto. Puede llamar al DIF Huixquilucan: 55 8284 1740 (lunes a jueves de 9:00 a 17:00 y viernes de 9:00 a 15:00). Si hay riesgo para la vida, llame al 911.');renderAll()}
+function renderWA(){const c=$('#wa-chat');if(!c)return;
+ const kids=[h('div',{class:'wa-day'},'HOY'),h('div',{class:'wa-sys'},'Demostración con datos ficticios. El asistente responde con un catálogo verificado y no promete apoyos.')];
+ S.msgs.forEach(m=>kids.push(waBubble(m)));
+ if(S.listo&&!S.confirmed){const f=S.ficha,cv=f.servicio_id?CATBY[f.servicio_id]:null;
+  kids.push(h('div',{class:'wa-b bot wa-card'},h('b',null,'Resumen para confirmar'),h('div',null,'Necesita: '+(val(f.necesidad)||'por confirmar')),cv?h('div',null,'Servicio: '+cv.nombre):null,h('div',null,'Localidad: '+(val(f.localidad)||'por confirmar')),f.accesibilidad.length?h('div',null,'Accesibilidad: '+f.accesibilidad.join(', ')):null,h('div',{class:'wa-note'},'Una persona del DIF lo revisará. No es una aprobación.')))}
+ if(S.busy)kids.push(h('div',{class:'wa-b bot'},'escribiendo…'));
+ c.replaceChildren(...kids);c.scrollTop=c.scrollHeight;
+ const q=$('#wa-quick');q.replaceChildren();const add=(t,fn)=>q.append(h('button',{type:'button',onclick:fn},t));
+ if(!S.busy){
+  if(S.confirmed)add('Nueva solicitud',reset);
+  else if(S.listo){add('Sí, enviar a revisión',waConfirm);add('Quiero corregir',()=>{S.listo=false;botSay('Claro. ¿Qué quiere cambiar?');renderAll()})}
+  else{if(S.msgs.length<=1){add('Apoyo para moverme',()=>send('Necesito apoyo para moverme'));add('Estoy triste y sola',()=>send('Vivo sola y me siento muy triste'));add('Soy cuidador/a',()=>send('Cuido a un familiar y no sé qué apoyos hay'))}
+   add('Hablar con una persona',waHuman)}}
+ $('#wa-go').disabled=S.busy;
+ const d=$('#fdl'),t=$('#wa-fdl');t.replaceChildren(...[...d.children].map(n=>n.cloneNode(true)));const st=$('#fstate'),w=$('#wa-state');w.textContent=st.textContent;w.className=st.className}
+$('#wa-form').addEventListener('submit',e=>{e.preventDefault();const i=$('#wa-in');const t=i.value;i.value='';send(t)});
+$('#wa-voz').onclick=()=>{S.pendingVoz=true;send(VOZ_EJ)};
+
+/* ================= Inteligencia comunitaria ================= */
+const GRID=[['El Hielo','Santa Cruz Ayotuxco','San Francisco Dos Ríos','San Francisco Ayotuxco','Zacamulpa'],['Jesús del Monte','Huixquilucan de Degollado (cabecera)','La Magdalena Chichicaspa','San Juan Yautepec','San Bartolomé Coatepec'],['San Fernando','Santiago Yancuitlalpan','San Cristóbal Texcalucan','Hacienda de las Palmas','Palo Solo']];
+const NEEDS=[
+ {id:'movilidad',n:'Movilidad y traslado',short:'Movilidad',tx:['Mi abuelita no puede ir al doctor','No tenemos vehículo para llevar a mi papá a su consulta','Hay personas mayores que viven solas y no pueden salir','Necesitamos transporte para personas con discapacidad'],act:['Evaluar una jornada de atención o visita en la localidad','Revisar si podría existir un esquema de traslado (hoy no está confirmado)','Coordinar una visita de trabajo social para identificar casos de seguimiento individual']},
+ {id:'psico',n:'Atención psicológica',short:'Psicológica',tx:['Mi hijo adolescente está muy decaído y no sabemos con quién ir','Me siento muy triste desde que falleció mi esposo','Hay varias mamás con mucha ansiedad en la colonia'],act:['Evaluar una jornada de orientación psicológica en la localidad','Dar a conocer la atención psicológica que ya existe (55 8284 1740)','Capacitar a promotores para escuchar y canalizar']},
+ {id:'accesibilidad',n:'Accesibilidad y discapacidad',short:'Accesibilidad',tx:['No hay rampas para llegar al centro comunitario','La calle no tiene pavimento y la silla de ruedas no pasa','No sabemos qué apoyos hay para personas con discapacidad'],act:['Documentar con el promotor los puntos con barreras','Turnar el hallazgo al área responsable','Difundir los servicios de rehabilitación (CRIS y URIS)']},
+ {id:'alimento',n:'Apoyo alimentario',short:'Alimentario',tx:['Varias familias se quedan sin despensa a fin de mes','Quisiera ir a un comedor pero queda lejos','Hay niños que no desayunan antes de la escuela'],act:['Revisar la cobertura de comedores comunitarios cercanos','Orientar sobre los apoyos alimentarios vigentes','Coordinar una visita para identificar hogares con necesidad']},
+ {id:'salud',n:'Consulta médica',short:'Salud',tx:['No hay consulta médica cerca de la comunidad','Mi mamá necesita chequeo y no sabemos dónde ir','El centro de salud queda muy lejos'],act:['Revisar la cobertura de consulta médica cercana','Difundir la consulta médica y el Hospital San Pío','Evaluar una jornada de salud con el área correspondiente']},
+ {id:'soledad',n:'Soledad en personas mayores',short:'Soledad',tx:['Mi vecina vive sola y casi nadie la visita','Los abuelitos ya no salen y se aíslan','Quisiera un lugar para convivir con gente de mi edad'],act:['Invitar a clubes de personas adultas mayores y casas de día','Evaluar visitas de acompañamiento','Identificar a personas que viven solas, con su consentimiento']},
+ {id:'cuidadores',n:'Apoyo a cuidadores',short:'Cuidadores',tx:['Cuido a mi esposo y estoy agotada, no sé cómo moverlo','Quisiera un curso para aprender a cuidar a mi mamá','Cuidadoras sin descanso y sin orientación'],act:['Evaluar un taller breve para personas cuidadoras','Orientar sobre rehabilitación y atención psicológica','Identificar a cuidadores con sobrecarga para seguimiento']},
+ {id:'juridica',n:'Asesoría jurídica',short:'Jurídica',tx:['Necesito orientación para una pensión alimenticia','Un familiar mayor quiere hacer su testamento','Problemas con la escritura de una casa de mi mamá'],act:['Difundir la asesoría jurídica gratuita','Evaluar una jornada de orientación jurídica','Canalizar casos individuales a asesoría']}];
+const NB=Object.fromEntries(NEEDS.map(n=>[n.id,n]));
+const BIAS={'El Hielo':{movilidad:3,accesibilidad:2.5,soledad:2},'Santa Cruz Ayotuxco':{movilidad:3.2,salud:1.5},'San Francisco Dos Ríos':{salud:2.5,alimento:2},'San Francisco Ayotuxco':{movilidad:2,cuidadores:2},'La Magdalena Chichicaspa':{psico:3,juridica:1.5},'San Bartolomé Coatepec':{alimento:3},'Jesús del Monte':{psico:2.2,soledad:1.8},'San Juan Yautepec':{accesibilidad:2.5},'Zacamulpa':{salud:2,movilidad:1.8},'Hacienda de las Palmas':{juridica:2},'Santiago Yancuitlalpan':{cuidadores:2},'San Cristóbal Texcalucan':{alimento:1.5}};
+const weekw=(id,w)=>id==='movilidad'?.5+.17*w:id==='psico'?.8+.06*w:1;
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function genReports(){const R=[],rnd=mulberry(2026),locs=GRID.flat();
+ const lw=locs.map(l=>{const p=INEGI.find(x=>x[0]===l);return p?p[1]+2:6});
+ const pick=w=>{let r=rnd()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++){r-=w[i];if(r<=0)return i}return w.length-1};
+ for(let i=0;i<300;i++){const loc=locs[pick(lw)],w=1+Math.floor(rnd()*12);
+  const need=NEEDS[pick(NEEDS.map(n=>((BIAS[loc]||{})[n.id]||1)*weekw(n.id,w)))];
+  R.push({id:'r'+i,loc,need:need.id,gold:need.id,w,text:need.tx[Math.floor(rnd()*need.tx.length)],via:['Promotor','WhatsApp','Jornada'][pick([45,35,20])]})}
+ return R}
+const R=genReports();
+const C={need:null,loc:null,dec:{},log:[],exp:null,reto:12};
+const RETO_META=40;
+const RETO_Q=['¿Hay rampas en los espacios públicos?','¿Las personas mayores llegan fácil al centro comunitario?','¿Hay transporte para personas con discapacidad?'];
+const mask=n=>n>0&&n<3?'<3':String(n);
+const shortLoc=l=>l.replace('Huixquilucan de Degollado (cabecera)','Cabecera Huixquilucan');
+const inW=(r,a,b)=>r.w>=a&&r.w<=b;
+const growth=(arr)=>{const p=arr.filter(r=>inW(r,5,8)).length,c=arr.filter(r=>inW(r,9,12)).length;return{p,c,pct:p>=5?Math.round((c-p)/p*100):null}};
+const TREND=NEEDS.map(n=>({n,g:growth(R.filter(r=>r.need===n.id))})).sort((a,b)=>(b.g.c-b.g.p)-(a.g.c-a.g.p)).slice(0,3).map(x=>x.n.id);
+const TCOL=['var(--s1)','var(--s2)','var(--s3)'];
+const fl=()=>R.filter(r=>(!C.need||r.need===C.need)&&(!C.loc||r.loc===C.loc));
+const heatBg=(el,t)=>{el.style.background=`color-mix(in oklab,var(--brand) ${Math.round(6+94*t)}%,var(--surface))`;el.style.color=t>.72?'var(--on-brand)':'var(--ink)'};
+
+/* clasificador simple (línea base) */
+const RX={movilidad:/llevar|transporte|veh[ií]culo|traslad|no puede(n)? (ir|salir|caminar)|doctor|cita/,psico:/triste|ansiedad|decaíd|deprim|psic|ánimo/,accesibilidad:/rampa|silla de ruedas|pavimento|discapacidad|apoyos/,alimento:/despensa|comedor|desayun|alimento|comida|hambre/,salud:/consulta|m[eé]dic|chequeo|centro de salud|salud/,soledad:/vive sola|solos|a[ií]sla|convivir|visita|sola\b/,cuidadores:/cuido|cuidar|cuidadora|agotad|curso/,juridica:/pensi[oó]n|testamento|escritura|abogad|legal/};
+function clsBase(t){t=t.toLowerCase();let best=null,bs=0;for(const n of NEEDS){const m=t.match(new RegExp(RX[n.id].source,'g'));const s=m?m.length:0;if(s>bs){bs=s;best=n.id}}return best}
+
+/* tooltip */
+const tip=h('div',{id:'tip',role:'tooltip',hidden:true});document.body.append(tip);
+const vc=$('#v-comunidad');
+function tipAt(t,x,y){tip.textContent=t.dataset.tip;tip.hidden=false;tip.style.left=Math.max(6,Math.min(x+12,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(6,Math.min(y+16,innerHeight-tip.offsetHeight-8))+'px'}
+['mouseover','mousemove'].forEach(ev=>vc.addEventListener(ev,e=>{const t=e.target.closest('[data-tip]');t?tipAt(t,e.clientX,e.clientY):tip.hidden=true}));
+vc.addEventListener('mouseleave',()=>tip.hidden=true);
+vc.addEventListener('focusin',e=>{const t=e.target.closest('[data-tip]');if(t){const r=t.getBoundingClientRect();tipAt(t,r.left,r.bottom-12)}});
+vc.addEventListener('focusout',()=>tip.hidden=true);
+
+function renderCom(){comFun();comRel();comKpi();comFilt();comMap();comTrend();comHeat();comPat();comRecs();comLog();comExp();comReto()}
+function comKpi(){const rs=fl(),k=$('#c-kpi');
+ const top=NEEDS.map(n=>({n,g:growth(R.filter(r=>r.need===n.id&&(!C.loc||r.loc===C.loc)))})).filter(x=>x.g.pct!==null).sort((a,b)=>b.g.pct-a.g.pct)[0];
+ const locs=new Set(rs.map(r=>r.loc)).size,pend=recList().filter(x=>!C.dec[x.key]).length;
+ k.replaceChildren(
+  h('div',{class:'kpi hero'},h('b',null,rs.length),h('span',null,'reportes comunitarios'+(C.need||C.loc?' (filtrados)':''))),
+  h('div',{class:'kpi'},h('b',null,locs),h('span',null,'localidades con reportes')),
+  h('div',{class:'kpi'},h('b',null,top?'▲ +'+top.g.pct+'%':'sin dato'),h('span',null,top?'mayor alza en 4 semanas: '+top.n.short:'pocos datos para comparar')),
+  h('div',{class:'kpi'},h('b',null,pend),h('span',null,'recomendaciones por revisar')),
+  h('div',{class:'kpi'},h('b',null,Object.keys(C.dec).length),h('span',null,'decisiones humanas registradas')))}
+function comFilt(){const f=$('#c-filt');f.replaceChildren(h('button',{type:'button','aria-pressed':String(!C.need&&!C.loc),onclick:()=>{C.need=null;C.loc=null;renderCom()}},'Todo'),...NEEDS.map(n=>h('button',{type:'button','aria-pressed':String(C.need===n.id),onclick:()=>{C.need=C.need===n.id?null:n.id;renderCom()}},n.short)),...(C.loc?[h('button',{type:'button','aria-pressed':'true',onclick:()=>{C.loc=null;renderCom()}},'Localidad: '+shortLoc(C.loc)+' ✕')]:[]))}
+window.GEO={"outline":"M117.2,0.1L123.7,11.1L124.0,10.2L125.0,10.3L125.7,9.3L127.0,9.7L127.2,9.1L128.1,9.2L129.7,7.5L130.8,5.1L132.2,4.1L132.5,7.7L133.4,8.8L134.9,10.0L139.5,11.9L140.0,14.0L143.7,16.1L150.0,14.5L151.1,14.6L153.4,15.9L152.3,16.8L151.1,18.6L151.8,20.4L155.4,26.1L155.3,26.7L152.7,27.6L150.9,28.9L147.1,30.2L144.6,32.4L140.9,34.3L139.8,35.3L139.8,36.3L138.9,38.4L137.7,36.3L138.2,34.0L137.8,34.1L137.1,35.1L136.9,37.4L135.0,39.2L134.4,42.9L129.3,46.8L128.3,46.4L127.1,47.5L127.0,48.5L124.3,49.2L123.1,51.8L117.1,56.6L114.5,57.5L113.6,59.2L112.9,59.1L112.4,59.8L111.8,62.4L109.9,62.2L109.0,63.7L107.1,63.8L106.6,65.4L105.8,65.6L104.7,66.9L104.1,68.7L102.5,69.8L100.3,69.5L99.2,71.3L97.1,69.2L97.4,67.1L96.5,63.1L97.1,61.8L95.0,61.0L93.6,62.0L92.5,65.3L91.0,67.3L89.5,67.3L88.2,68.5L85.9,68.4L83.8,73.0L82.4,72.6L81.7,73.1L81.2,74.7L79.9,75.2L78.8,78.4L81.2,80.7L80.2,81.2L77.3,80.2L76.3,80.5L73.4,85.2L72.4,84.7L71.4,85.8L71.1,88.5L71.6,89.4L71.5,92.0L71.0,93.2L71.6,93.7L70.2,97.2L68.9,99.1L67.8,105.3L66.4,108.3L44.9,132.2L45.1,135.5L38.6,135.5L32.2,131.5L31.0,131.6L30.1,130.7L26.7,129.1L25.9,129.2L21.0,133.1L16.5,120.8L8.8,100.2L4.1,90.9L0.1,85.0L1.1,55.6L7.8,19.4L9.3,20.3L11.7,20.0L11.3,20.7L11.7,21.0L12.7,20.1L20.2,20.4L23.8,19.7L24.2,19.6L25.5,16.3L28.0,16.6L30.0,15.3L32.4,15.4L33.9,12.9L36.1,11.0L38.8,9.7L39.5,7.9L41.0,8.5L44.8,8.2L47.9,9.0L48.3,8.4L51.0,7.0L55.8,6.8L56.2,6.4L57.0,6.7L57.4,6.2L59.1,7.0L60.2,6.8L65.3,4.7L66.9,2.4L68.7,3.2L70.1,1.9L71.4,2.6L72.2,2.4L74.5,3.9L74.9,4.8L77.0,5.3L77.8,6.4L79.4,5.5L80.6,6.8L82.3,6.1L82.3,4.6L83.7,3.4L87.2,4.6L88.4,3.8L89.6,4.4L90.6,5.7L92.5,6.3L93.5,7.4L96.7,6.8L96.6,5.2L98.1,6.5L97.9,5.7L98.5,4.9L99.2,5.9L100.2,5.0L102.4,4.8L103.0,3.8L102.9,3.2L103.9,2.1L105.2,2.4L106.6,5.9L117.2,0.1Z","cps":{"52764":{"d":"M112.4,59.8L110.7,59.1L110.5,60.1L108.7,58.7L108.5,59.3L107.2,59.1L106.8,59.7L105.7,60.0L105.6,59.4L103.4,59.2L102.8,58.8L102.3,60.5L101.1,60.1L100.3,61.4L99.3,61.3L99.2,61.9L99.7,66.3L99.3,68.0L97.9,70.0L99.2,71.3L100.3,69.5L102.5,69.8L104.1,68.7L104.7,66.9L106.4,65.4L107.1,63.8L109.0,63.7L109.9,62.2L111.8,62.4L112.4,59.8Z","c":[104.2,63.7]},"52763":{"d":"M108.6,58.8L109.1,57.5L110.4,57.2L111.3,55.3L111.0,53.4L112.7,49.0L113.0,46.1L113.0,44.9L114.3,44.0L115.2,45.1L116.7,45.1L116.2,43.1L112.2,40.7L110.7,40.6L112.7,37.3L112.9,36.6L111.7,35.9L110.4,35.7L107.9,39.3L104.2,38.2L103.3,40.9L101.6,41.3L102.6,50.7L101.6,56.3L99.3,61.3L100.3,61.4L101.1,60.1L102.3,60.5L102.8,58.8L103.4,59.2L105.6,59.4L105.7,60.0L106.8,59.7L107.2,59.1L108.5,59.3L108.6,58.8Z","c":[107.3,48.3]},"52798":{"d":"M41.6,79.1L44.7,78.3L44.9,77.9L44.4,76.7L46.0,75.8L46.3,75.0L52.7,73.3L53.0,71.9L52.8,71.2L53.3,71.0L52.4,69.5L52.6,68.7L52.2,68.9L50.9,66.3L51.9,66.1L51.6,64.1L48.4,63.1L42.3,68.4L36.9,71.4L33.5,70.7L29.1,70.8L27.1,70.4L26.8,69.9L24.6,69.8L22.4,71.4L20.8,71.2L20.7,72.5L25.1,74.4L26.3,75.9L32.5,79.3L36.3,80.3L41.6,79.1Z","c":[39.2,72.8]},"52795":{"d":"M20.8,71.2L22.4,71.4L24.6,69.8L26.8,69.9L27.1,70.4L29.1,70.8L33.5,70.7L36.9,71.4L42.3,68.4L45.7,65.6L46.2,62.3L46.7,61.2L46.6,60.3L45.7,59.3L43.5,59.6L43.9,56.5L42.8,55.0L41.2,55.2L39.5,53.6L36.0,52.1L36.3,51.3L39.1,49.8L40.4,48.3L44.1,47.3L44.4,46.3L41.8,45.0L39.5,45.6L36.9,43.8L33.7,41.3L32.7,39.7L32.3,37.4L31.5,35.5L30.6,35.0L29.0,35.7L25.5,38.1L20.5,38.1L19.0,38.5L15.9,40.7L14.6,42.6L14.0,46.4L14.7,54.0L14.1,55.5L12.9,56.3L10.6,57.1L9.0,56.6L5.8,53.3L4.4,52.7L1.5,52.9L1.0,56.7L5.3,56.9L6.5,57.2L6.5,57.8L8.2,58.4L11.6,64.2L14.9,65.7L17.4,65.5L18.1,66.1L17.6,66.9L18.5,68.9L20.8,70.8L20.8,71.2Z","c":[27.0,55.3]},"52778":{"d":"M127.8,21.8L128.1,21.5L127.0,21.9L124.7,23.7L124.0,26.0L120.9,28.6L122.6,32.8L123.9,32.4L124.1,31.3L124.9,30.4L124.7,29.8L124.5,28.7L125.3,27.1L126.2,26.6L127.1,27.2L127.8,25.7L129.0,25.6L128.3,24.1L126.9,22.9L127.8,21.8Z","c":[124.7,27.2]},"52765":{"d":"M112.4,59.8L113.2,59.1L114.9,59.5L115.5,57.9L117.2,56.5L116.8,55.9L118.3,51.3L118.0,48.2L116.4,48.7L116.2,47.7L113.7,46.0L113.0,46.1L112.6,46.8L112.7,48.9L111.9,50.9L111.0,53.4L111.3,55.3L110.4,57.2L109.1,57.5L108.6,58.8L110.5,60.1L110.7,59.1L112.4,59.8Z","c":[114.1,53.5]},"52768":{"d":"M55.6,120.2L66.4,108.3L67.3,106.4L68.9,99.1L67.6,98.5L66.5,96.4L67.3,91.8L67.8,91.2L66.1,89.6L65.2,87.2L65.3,85.9L64.1,83.1L63.6,79.4L62.1,80.7L60.4,80.9L56.5,85.3L53.9,86.7L54.3,89.2L53.8,89.0L52.6,90.1L51.9,90.2L50.6,92.8L50.4,94.1L51.7,94.3L51.9,93.9L53.5,93.2L54.4,93.5L54.9,95.5L56.0,95.7L55.2,96.8L57.0,97.5L57.0,99.0L55.2,102.0L52.0,105.1L50.3,107.8L50.8,110.1L50.6,111.2L49.2,114.0L47.2,116.3L49.1,117.4L51.3,117.1L53.1,116.3L54.3,115.2L55.6,120.2Z","c":[59.3,100.4]},"52760":{"d":"M39.6,89.7L40.8,90.8L40.4,88.3L42.2,85.1L43.4,85.4L43.8,86.0L44.9,86.0L45.5,83.1L47.2,82.9L48.3,84.1L47.2,85.2L49.1,87.7L48.7,88.8L50.6,88.4L52.2,89.4L54.3,89.2L53.9,86.7L56.5,85.3L60.4,80.9L62.1,80.7L63.6,79.4L64.8,79.4L66.5,76.5L70.3,74.5L71.8,72.5L71.0,71.0L71.4,70.3L72.8,70.0L73.1,69.3L73.3,66.8L75.7,65.7L76.7,64.2L78.3,62.9L79.5,60.4L84.3,57.1L85.6,57.1L85.7,56.2L85.0,55.5L82.5,54.3L81.9,53.3L80.7,52.5L79.2,52.6L76.3,50.3L75.7,48.4L74.6,47.5L70.4,48.4L68.3,50.1L66.9,53.3L65.5,54.9L65.0,56.6L63.4,57.9L63.2,58.9L59.1,60.3L59.3,62.2L60.9,65.4L60.6,67.2L59.7,67.3L59.7,68.9L59.1,70.0L58.4,70.0L57.5,70.9L56.3,70.9L56.1,71.3L53.2,72.2L52.7,73.3L52.0,73.2L51.7,73.8L46.3,75.0L46.0,75.8L44.4,76.7L44.9,77.9L44.7,78.3L41.6,79.1L43.0,81.0L42.0,83.1L41.2,83.5L40.1,86.1L38.9,86.5L39.6,89.7Z","c":[63.4,68.7]},"52790":{"d":"M53.1,72.6L59.1,70.0L59.7,68.9L59.8,67.2L60.3,67.4L60.9,66.7L60.8,65.2L59.3,62.2L59.1,60.3L63.2,58.9L63.5,57.8L62.4,57.1L57.1,56.8L53.0,54.8L46.4,53.0L44.5,53.5L44.4,54.2L42.8,55.0L43.9,56.5L43.5,59.6L45.7,59.3L46.6,60.3L46.7,61.2L46.2,62.3L45.7,65.6L48.4,63.1L51.6,64.1L51.9,66.1L50.9,66.3L52.2,68.9L52.6,68.7L52.4,69.5L53.3,71.0L52.8,71.2L53.1,72.6Z","c":[53.1,61.4]},"52793":{"d":"M68.3,50.1L70.4,48.4L74.6,47.5L76.0,44.9L75.7,44.4L76.3,43.8L77.4,43.9L77.0,44.8L77.8,45.7L78.5,43.9L79.6,44.1L80.0,43.5L82.2,42.8L82.7,43.0L82.8,45.1L83.6,44.8L83.9,45.1L85.3,44.4L85.1,45.7L86.9,44.1L88.6,44.5L89.2,43.0L88.9,41.4L89.9,41.4L89.9,40.3L90.7,40.0L91.6,38.4L95.4,35.9L96.5,33.0L97.5,33.1L97.0,32.1L95.9,31.2L95.3,31.2L93.8,29.1L93.9,27.2L93.6,26.3L93.3,26.9L91.6,25.3L91.1,25.3L90.8,28.2L90.3,28.8L88.9,27.7L87.4,27.9L86.7,29.6L84.2,29.4L83.3,29.8L83.2,30.5L82.3,30.4L80.8,31.3L79.2,33.1L77.7,32.7L77.0,33.2L73.4,33.2L72.3,33.8L72.0,33.5L71.6,36.6L70.0,36.3L68.2,36.7L68.0,37.4L66.9,37.1L66.7,38.1L65.5,38.6L67.6,39.7L70.3,40.4L67.7,43.4L67.7,44.6L65.9,44.9L63.1,44.4L60.3,45.2L60.3,46.6L62.2,46.6L64.7,47.7L68.5,47.5L68.3,50.1Z","c":[80.7,38.1]},"52773":{"d":"M100.9,5.0L100.2,5.0L99.2,5.9L98.5,4.9L97.9,5.7L98.1,6.5L96.6,5.2L96.7,6.8L93.4,7.4L92.5,6.3L90.6,5.7L88.5,3.8L87.2,4.6L83.7,3.4L82.3,4.6L82.3,6.1L80.6,6.8L79.4,5.5L77.8,6.4L77.0,5.3L74.9,4.8L73.1,2.8L70.1,1.9L68.7,3.2L66.9,2.4L66.4,2.6L66.6,3.2L65.3,4.7L60.5,6.6L61.1,7.4L61.1,9.9L62.0,10.6L60.6,11.1L60.1,12.6L59.0,13.0L57.8,12.9L55.9,14.4L55.0,14.3L55.3,16.0L54.3,15.8L53.3,16.6L52.6,16.4L50.8,17.6L49.2,17.7L49.0,18.4L51.0,18.2L52.1,19.2L50.7,22.1L53.1,22.5L53.8,21.9L55.1,22.6L56.2,22.7L56.9,21.9L58.0,22.2L57.8,22.8L59.0,23.7L64.1,22.4L64.4,24.4L65.9,25.7L64.6,27.2L65.4,30.2L66.9,30.9L68.1,30.8L70.0,28.3L70.9,29.7L70.5,31.6L71.3,31.9L71.2,33.0L71.9,33.6L72.3,33.8L73.4,33.2L77.0,33.2L77.7,32.7L78.8,33.1L82.3,30.4L83.2,30.5L83.3,29.8L84.2,29.4L86.7,29.6L87.4,27.9L88.9,27.7L90.0,28.8L90.7,28.5L90.9,25.5L93.9,21.2L96.9,19.0L97.7,17.7L98.8,18.2L102.4,14.2L103.0,12.7L102.9,11.2L100.9,5.0Z","c":[77.7,16.8]},"52796":{"d":"M44.5,46.9L47.8,46.4L51.6,46.6L53.1,46.1L60.3,46.6L60.3,45.2L63.1,44.4L65.9,44.9L67.7,44.6L67.7,43.4L70.3,40.4L67.6,39.7L65.4,38.5L66.7,38.1L66.9,37.1L68.0,37.4L68.2,36.7L70.0,36.3L71.6,36.6L71.8,34.6L72.0,33.7L71.2,33.0L71.3,31.9L70.5,31.6L70.9,29.7L70.2,28.4L69.5,28.7L68.1,30.8L66.9,30.9L65.4,30.2L64.6,27.2L65.9,25.7L64.4,24.4L64.1,22.4L59.0,23.7L57.8,22.8L58.0,22.2L56.9,21.9L56.2,22.7L55.1,22.6L53.8,21.9L53.1,22.5L50.7,22.1L52.1,19.2L51.0,18.2L49.0,18.4L49.2,17.7L48.1,17.3L40.5,20.2L36.5,20.0L35.1,20.5L33.8,22.0L33.2,24.9L31.5,28.9L30.2,33.7L29.0,35.7L30.6,35.0L31.5,35.5L32.7,39.7L33.7,41.3L36.9,43.8L39.5,45.6L41.8,45.0L44.4,46.3L44.5,46.9Z","c":[49.9,33.3]},"52794":{"d":"M29.0,35.7L30.2,33.7L31.5,28.9L33.2,24.9L33.8,22.0L35.1,20.5L36.5,20.0L40.5,20.2L46.9,17.6L48.1,17.3L50.8,17.6L52.6,16.4L53.9,16.4L54.3,15.8L55.3,16.0L55.0,14.3L55.9,14.4L57.8,12.9L59.7,12.9L60.5,12.2L60.6,11.1L62.0,10.6L61.0,10.2L61.0,7.0L60.5,6.6L59.1,7.0L57.4,6.2L57.0,6.7L56.2,6.4L55.8,6.8L51.0,7.0L48.3,8.4L47.9,9.0L44.8,8.2L41.0,8.5L39.5,7.9L38.8,9.7L36.1,11.0L35.4,12.0L33.9,12.9L32.4,15.4L30.0,15.3L28.0,16.6L25.5,16.4L24.2,19.6L22.9,20.0L20.2,20.4L12.7,20.1L11.7,21.0L11.3,20.7L11.7,20.0L9.3,20.3L7.8,19.4L1.5,52.9L4.4,52.7L5.8,53.3L9.0,56.6L10.6,57.1L12.9,56.3L14.1,55.5L14.7,54.0L14.0,46.4L15.2,41.5L19.0,38.5L20.5,38.1L25.5,38.1L29.0,35.7Z","c":[24.4,28.1]},"52766":{"d":"M99.3,61.3L101.6,56.3L102.6,50.7L101.0,36.4L98.3,36.7L95.4,35.8L94.1,36.5L91.6,38.4L90.7,40.0L89.9,40.3L89.9,41.4L88.9,41.4L89.2,43.0L88.4,44.6L86.9,44.1L85.1,45.7L85.3,44.4L83.9,45.1L83.6,44.8L82.8,45.1L82.7,43.3L82.3,42.8L80.0,43.5L79.6,44.1L78.5,43.9L78.0,45.7L77.0,44.8L77.2,43.8L75.7,44.4L76.0,44.9L74.6,47.5L75.7,48.4L76.3,50.3L79.2,52.6L80.7,52.5L81.9,53.3L82.5,54.3L85.0,55.5L85.7,56.2L85.6,57.1L84.3,57.1L79.5,60.4L78.3,62.9L76.7,64.2L75.7,65.7L73.3,66.8L73.1,69.3L72.8,70.0L71.4,70.3L71.0,71.0L71.8,72.5L70.3,74.5L66.9,76.2L64.8,79.4L63.6,79.4L64.1,83.1L65.3,85.9L65.2,87.2L66.1,89.6L67.8,91.2L67.3,91.8L66.5,96.4L68.0,98.9L69.4,98.8L71.6,93.7L71.0,93.2L71.4,92.0L71.6,89.4L71.1,88.5L71.4,85.8L72.4,84.7L73.4,85.2L76.3,80.5L77.3,80.2L80.2,81.2L81.2,80.7L78.8,78.4L79.9,75.2L81.2,74.7L81.7,73.1L82.4,72.6L83.8,73.0L85.9,68.4L88.2,68.5L89.5,67.3L91.0,67.3L92.5,65.3L93.6,62.0L95.0,61.0L97.1,61.8L96.5,63.1L97.4,67.1L97.1,69.2L97.9,70.0L99.3,68.0L99.7,66.3L99.3,61.3Z","c":[84.8,61.5]}},"w":155.4,"h":135.5};
+const LOCCP={'El Hielo':['52794'],'Santa Cruz Ayotuxco':['52795'],'San Francisco Dos Ríos':['52790'],'San Francisco Ayotuxco':['52798'],'Zacamulpa':['52766',[90,47]],'Jesús del Monte':['52764'],'Huixquilucan de Degollado (cabecera)':['52760'],'La Magdalena Chichicaspa':['52773'],'San Juan Yautepec':['52768'],'San Bartolomé Coatepec':['52793'],'San Fernando':['52765'],'Santiago Yancuitlalpan':['52766',[80,71]],'San Cristóbal Texcalucan':['52796'],'Hacienda de las Palmas':['52763'],'Palo Solo':['52778']};
+function comGeo(by,mx){const NS='http://www.w3.org/2000/svg',g=$('#c-geo'),G=window.GEO;if(!G){g.textContent='';return}
+ const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const[k,v]of Object.entries(a||{}))e.setAttribute(k,v);return e};
+ const svg=el('svg',{viewBox:`-3 -3 ${G.w+6} ${G.h+6}`,role:'img','aria-label':'Mapa de Huixquilucan con la demanda por localidad'});
+ svg.append(el('path',{d:G.outline,fill:'color-mix(in oklab,var(--ink) 5%,var(--surface))',stroke:'var(--ink)','stroke-width':.5,'stroke-linejoin':'round'}));
+ const tint={};Object.entries(LOCCP).forEach(([l,[cp]])=>{tint[cp]=Math.max(tint[cp]||0,(by[l]||0)/mx)});
+ Object.entries(G.cps).forEach(([cp,v])=>{const t=tint[cp]||0;svg.append(el('path',{d:v.d,class:'cp',fill:`color-mix(in oklab,var(--brand) ${Math.round(8+62*t)}%,var(--surface))`}))});
+ Object.entries(LOCCP).forEach(([l,[cp,pos]])=>{const c=pos||G.cps[cp].c,n=by[l]||0,t=n/mx,r=2+4.2*Math.sqrt(t);
+  const a=el('g',{class:'lm'+(C.loc===l?' on':''),tabindex:0,role:'button','aria-pressed':String(C.loc===l),'aria-label':`${l}: ${mask(n)} reportes`,'data-tip':`${l}: ${mask(n)} reportes${C.need?' de '+NB[C.need].short:''}`});
+  const tg=()=>{C.loc=C.loc===l?null:l;renderCom()};a.addEventListener('click',tg);a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}});
+  a.append(el('circle',{cx:c[0],cy:c[1],r:r.toFixed(2),fill:'var(--amber)','fill-opacity':.92,stroke:'var(--surface)','stroke-width':.8}));
+  const tx=el('text',{x:c[0]+r+1,y:c[1]+1.3});tx.textContent=shortLoc(l).replace('Cabecera Huixquilucan','Cabecera').replace('San Francisco','S. Fco.').replace('San Bartolomé','S. Bartolomé').replace('San Cristóbal','S. Cristóbal').replace('Hacienda de las ','H. ');a.append(tx);svg.append(a)});
+ g.replaceChildren(svg)}
+function comMap(){const m=$('#c-map'),by={};R.forEach(r=>{if(!C.need||r.need===C.need)by[r.loc]=(by[r.loc]||0)+1});const mx=Math.max(1,...Object.values(by));
+ m.replaceChildren(...GRID.flat().map(l=>{const n=by[l]||0;const b=h('button',{type:'button',class:'tile2'+(C.loc===l?' on':''),'aria-pressed':String(C.loc===l),'data-tip':`${l}: ${mask(n)} reportes${C.need?' de '+NB[C.need].short:''}`,onclick:()=>{C.loc=C.loc===l?null:l;renderCom()}},h('span',null,shortLoc(l)),h('b',null,mask(n)));heatBg(b,n/mx);return b}));comGeo(by,mx)}
+function comTrend(){const rs=R.filter(r=>!C.loc||r.loc===C.loc);
+ const W=620,H=250,m={l:30,r:118,t:12,b:26};const series=TREND.map((id,i)=>({id,col:TCOL[i],v:Array.from({length:12},(_,w)=>rs.filter(r=>r.need===id&&r.w===w+1).length)}));
+ series.push({id:'otras',col:'var(--sg)',v:Array.from({length:12},(_,w)=>rs.filter(r=>!TREND.includes(r.need)&&r.w===w+1).length)});
+ const mx=Math.max(4,...series.flatMap(s=>s.v)),ymax=Math.ceil(mx/4)*4;const X=i=>m.l+i*(W-m.l-m.r)/11,Y=v=>m.t+(1-v/ymax)*(H-m.t-m.b);
+ const name=id=>id==='otras'?'Otras 5':NB[id].short;
+ const svg=sv('svg',{class:'tsvg',viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Reportes por semana de las tres necesidades con mayor alza y el resto'});
+ for(let g=0;g<=4;g++){const v=ymax/4*g;svg.append(sv('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:'var(--line)','stroke-width':1}),sv('text',{x:m.l-6,y:Y(v)+4,'text-anchor':'end'},Math.round(v)))}
+ for(let i=0;i<12;i+=2)svg.append(sv('text',{x:X(i),y:H-8,'text-anchor':'middle'},'S'+(i+1)));
+ const dim=id=>C.need&&C.need!==id&&id!=='otras';
+ series.forEach(s=>{svg.append(sv('polyline',{points:s.v.map((v,i)=>`${X(i)},${Y(v)}`).join(' '),fill:'none',stroke:s.col,'stroke-width':dim(s.id)?1.5:3,'stroke-linecap':'round','stroke-linejoin':'round',opacity:dim(s.id)?.35:1}));
+  svg.append(sv('circle',{cx:X(11),cy:Y(s.v[11]),r:4.5,fill:s.col,stroke:'var(--surface)','stroke-width':2}));
+  });
+ const ends=series.map(s=>({s,y:Y(s.v[11])+4})).sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<14)ends[i].y=ends[i-1].y+14;
+ ends.forEach(e=>svg.append(sv('text',{x:X(11)+9,y:e.y,class:'lab',style:'fill:var(--ink)'},name(e.s.id)+' '+e.s.v[11])));
+ for(let i=0;i<12;i++)svg.append(sv('rect',{class:'hov',x:X(i)-(W-m.l-m.r)/22,y:m.t,width:(W-m.l-m.r)/11,height:H-m.t-m.b,'data-tip':`Semana ${i+1}: `+series.map(s=>name(s.id)+' '+s.v[i]).join(' · ')}));
+ $('#c-trend').replaceChildren(svg);
+ $('#c-leg').replaceChildren(...series.map(s=>h('span',null,h('i',{style:`background:${s.col}`}),name(s.id))));
+ $('#c-trtab').replaceChildren(h('table',{style:'min-width:420px'},h('thead',null,h('tr',null,h('th',null,'Semana'),...series.map(s=>h('th',null,name(s.id))))),h('tbody',null,...Array.from({length:12},(_,i)=>h('tr',null,h('td',null,i+1),...series.map(s=>h('td',null,s.v[i])))))))}
+function comHeat(){const cnt={};R.forEach(r=>{const k=r.loc+'|'+r.need;cnt[k]=(cnt[k]||0)+1});const mx=Math.max(1,...Object.values(cnt));
+ const t=h('table',{class:'heat'},h('thead',null,h('tr',null,h('th'),...NEEDS.map(n=>h('th',{scope:'col'},n.short)))),
+  h('tbody',null,...GRID.flat().map(l=>h('tr',null,h('th',{class:'rl',scope:'row'},shortLoc(l)),...NEEDS.map(n=>{const v=cnt[l+'|'+n.id]||0;const b=h('button',{type:'button',class:'hc'+((C.loc===l&&C.need===n.id)?' on':''),'data-tip':`${l} · ${n.n}: ${mask(v)} reportes`,onclick:()=>{const same=C.loc===l&&C.need===n.id;C.loc=same?null:l;C.need=same?null:n.id;renderCom()}},v?mask(v):'·');heatBg(b,v/mx);return h('td',null,b)})))));
+ $('#c-heat').replaceChildren(t)}
+function comPat(){const base=R.filter(r=>!C.loc||r.loc===C.loc);const rows=NEEDS.map(n=>{const a=base.filter(r=>r.need===n.id);return{n,k:a.length,g:growth(a)}}).sort((a,b)=>b.k-a.k);const mx=Math.max(1,rows[0].k);
+ $('#c-pat').replaceChildren(...rows.map(x=>h('li',null,h('button',{type:'button','aria-pressed':String(C.need===x.n.id),onclick:()=>{C.need=C.need===x.n.id?null:x.n.id;renderCom()}},h('span',null,x.n.n),h('span',{class:'tr'},h('span',{class:'fl',style:`display:block;width:${x.k/mx*100}%`})),h('b',null,mask(x.k)),h('span',{class:'g'},x.g.pct===null?'pocos datos':(x.g.pct>=0?'▲ +':'▼ ')+x.g.pct+'%')))));
+ const sel=C.need||rows[0].n.id,tx=[...new Set(base.filter(r=>r.need===sel).map(r=>r.text))].slice(0,4);
+ $('#c-ex').replaceChildren(h('b',null,tx.length+' formas distintas de decir lo mismo: '+NB[sel].n),...tx.map(t=>h('q',null,t)),h('div',{class:'note',style:'margin-top:4px'},'La IA agrupa por significado, no por palabras. Frases de ejemplo sintéticas.'))}
+function recList(all){const out=[];GRID.flat().filter(l=>all||!C.loc||l===C.loc).forEach(l=>{const lr=R.filter(r=>r.loc===l),lrec=lr.filter(r=>r.w>=9).length;NEEDS.forEach(n=>{const x=lr.filter(r=>r.need===n.id),c=x.filter(r=>r.w>=9).length,p=x.filter(r=>inW(r,5,8)).length;if(c>=4)out.push({key:l+'|'+n.id,l,n,c,p,share:lrec?Math.round(c/lrec*100):0,score:c*(c+1)/(p+1)})})});return out.sort((a,b)=>b.score-a.score).slice(0,all?99:C.loc?2:3)}
+async function explain(x,box){box.textContent='Redactando…';const s=await getSample();const facts={localidad:x.l,necesidad:x.n.n,reportes_ultimas_4_semanas:x.c,reportes_4_semanas_previas:x.p,porcentaje_de_la_localidad:x.share};
+ let t;try{if(!s)throw 0;const o=await s(`Redacta en español claro, máximo 70 palabras y sin formato, un hallazgo para una persona responsable del DIF. Usa SOLO estos datos: ${JSON.stringify(facts)}. No inventes cifras, causas, servicios ni recursos disponibles. Aclara que son datos sintéticos de demostración y que decide una persona.`,{cache:false,modelTier:'quick'});t=(o.text||'').trim().slice(0,600);if(!t)throw 0}
+ catch(e){t=`En ${x.l} hubo ${x.c} reportes de "${x.n.n}" en las últimas 4 semanas (antes ${x.p}), el ${x.share}% de los reportes de la localidad. Son datos sintéticos de demostración; decide una persona del DIF. (Recomendación base armada con reglas, sin IA: con la IA conectada, esta redacción la genera el modelo a partir de los datos.)`}
+ box.textContent=t}
+function dec(x,v){C.dec[x.key]={v,t:now()};C.log.unshift(`${now()} · Responsable DIF (simulado): "${v}" · ${shortLoc(x.l)} / ${x.n.short} (${x.c} reportes)`);renderCom()}
+function comLog(){$('#c-log').replaceChildren(...(C.log.length?C.log.map(t=>h('li',null,t)):[h('li',{class:'note'},'Aún no hay decisiones. Cada recomendación aceptada, rechazada o con información pendiente queda aquí con fecha.')]))}
+const NUEVAS=[['movilidad','Ya no tenemos cómo sacar a mi suegra a sus revisiones'],['movilidad','Mi tío está en cama y no hay quien lo lleve al hospital'],['movilidad','Los camiones no llegan hasta donde vivimos y los viejitos se quedan encerrados'],
+['psico','Desde hace meses no tengo ganas de nada'],['psico','Mi niña llora todo el tiempo y ya no sabemos qué hacer'],['psico','Hay muchos jóvenes desanimados por aquí'],
+['accesibilidad','Mi hermano en silla no puede entrar a la escuela'],['accesibilidad','Las banquetas están rotas y los ciegos se caen'],['accesibilidad','Quisiera saber a dónde ir para que mi hijo con discapacidad reciba terapia'],
+['alimento','Se nos acabó el gasto y faltan días del mes'],['alimento','Mis nietos comen una vez al día'],['alimento','Dónde puedo conseguir comida barata para mi familia'],
+['salud','No hay doctor en la colonia'],['salud','Mi papá tiene la presión alta y no sabemos con quién checarlo'],['salud','Necesito que me vea un médico y el más cercano está a horas'],
+['soledad','Mi abuelo pasa los días solo y ya casi no habla'],['soledad','Nadie visita a las señoras mayores de esta calle'],['soledad','Quiero hacer amistades y salir de mi casa'],
+['cuidadores','Llevo años cuidando a mi mamá y ya no puedo más'],['cuidadores','No sé cómo bañar a mi papá sin lastimarlo'],['cuidadores','Las que cuidamos enfermos no tenemos un descanso'],
+['juridica','Mi ex no paga la manutención de los niños'],['juridica','Quiero dejar mi casa a mis hijos y no sé cómo'],['juridica','Me quieren quitar un terreno de la familia']];
+const MAS=[
+['movilidad','no ai transporte pa llevar a mi jefa al doctor'],['movilidad','Mi papá ya no puede subir al camión y nadie lo lleva a sus citas'],['movilidad','la combi no entra a mi calle y mi abuela no sale'],['movilidad','Necesitamos ayuda para llevar a mi hijo con parálisis a su terapia'],['movilidad','No tengo para el pasaje y mi mamá tiene consulta mañana'],['movilidad','(audio) eh pues que mi tía no se puede mover y no hay quien la lleve al seguro'],['movilidad','Los viejitos de la loma caminan una hora para tomar el camión'],['movilidad','Quién me puede acompañar a llevar a mi esposo a su cita en Toluca'],['movilidad','en la noche no hay transporte para una urgencia'],['movilidad','mi abuelito necesita que lo traigan y lo lleven a su rehabilitación'],['movilidad','No hay ruta que baje al centro y los mayores no pueden ir a cobrar su apoyo'],['movilidad','No tenemos carro y mi hermana embarazada debe ir al hospital'],
+['psico','me siento muy sola y triste'],['psico','mi esposo se puso muy agresivo y ya no duerme desde el accidente'],['psico','tengo ataques de ansiedad cuando salgo'],['psico','mi hijo adolescente dejó de hablar con todos y no quiere ir a la escuela'],['psico','desde que murió mi mamá no puedo dejar de llorar'],['psico','necesito hablar con un psicólogo pero no sé a dónde ir'],['psico','los niños de mi cuadra viven con mucho miedo por las peleas en su casa'],['psico','ya no quiero salir, me siento un estorbo'],['psico','mi abuelita se pone nerviosa y no duerme, creo q es depresion'],['psico','siento q ya no valgo nada desde q me jubilé'],['psico','estoy estresada y no puedo controlar mi enojo con mis hijos'],['psico','me dijeron que tengo estrés postraumático y no tengo quien me atienda'],
+['accesibilidad','no hay rampa en la entrada del mercado'],['accesibilidad','las escaleras del centro de salud no dejan pasar mi silla de ruedas'],['accesibilidad','Necesito una andadera y no tengo dinero'],['accesibilidad','mi hijo es sordo y no hay intérprete en ningun lado'],['accesibilidad','el baño de la escuela no sirve para personas en silla'],['accesibilidad','queremos un paso peatonal con señal para los ciegos'],['accesibilidad','la calle esta empinada y llena de piedras, mi papá con muleta no puede'],['accesibilidad','dónde me prestan una silla de ruedas para mi mamá'],['accesibilidad','las bancas de la plaza no tienen rampa'],['accesibilidad','mi sobrino con autismo no tiene escuela que lo reciba'],['accesibilidad','necesito un aparato para oir y es muy caro'],['accesibilidad','los baños públicos no tienen barras para sostenerse'],
+['alimento','no nos alcanza pa la despensa'],['alimento','mis hijos se van a la escuela sin desayunar'],['alimento','hay familias que ya solo comen tortilla con sal'],['alimento','busco un comedor comunitario cerca de mi casa'],['alimento','mi mamá es diabética y no puede comprar comida adecuada'],['alimento','se me acabó el dinero de la quincena y no hay qué comer'],['alimento','cuándo dan despensas aquí? nunca nos avisan'],['alimento','los adultos mayores de mi calle comen una vez al dia'],['alimento','quiero un huerto familiar para no gastar tanto en verduras'],['alimento','mi esposo perdió el trabajo y tenemos hambre'],['alimento','necesito leche para mi bebé y no tengo'],['alimento','el comedor de la iglesia cerró y mucha gente se quedó sin comer'],
+['salud','necesito una consulta con el dentista y es muy caro'],['salud','no hay medicinas en el centro de salud'],['salud','mi hijo tiene fiebre y la clínica está muy lejos'],['salud','quiero hacerme un chequeo de azúcar'],['salud','me duele mucho la rodilla y no me dan cita'],['salud','dónde me vacunan contra la influenza'],['salud','mi esposa necesita una operación y no sabemos si hay apoyo'],['salud','la doctora del centro de salud solo viene dos días'],['salud','tengo presion alta y ya se me acabó la pastilla'],['salud','mi papá se cayó y necesita que lo revise un médico'],['salud','quiero saber si hay mamografías gratis'],['salud','mi niño no escucha bien y no hay quien lo revise'],
+['soledad','mi mamá vive sola y nadie la visita'],['soledad','los vecinos mayores casi no salen y no tienen con quién platicar'],['soledad','me gustaría un grupo para convivir con gente de mi edad'],['soledad','mi abuela se la pasa viendo la ventana todo el día'],['soledad','desde que mis hijos se fueron estoy sola en casa'],['soledad','no hay actividades para los abuelitos en la colonia'],['soledad','el señor de al lado vive solito y nadie le habla'],['soledad','quisiera un club para jugar dominó con otros jubilados'],['soledad','mi tía no tiene familia aquí y nadie le habla'],['soledad','las personas mayores de mi barrio están muy aisladas'],['soledad','estamos solas mi abuela y yo y nadie nos visita'],['soledad','los fines de semana mi abuelito no tiene con quién hablar'],
+['cuidadores','cuido a mi esposo con Alzheimer y estoy agotada'],['cuidadores','no tengo quien me releve para cuidar a mi mamá un rato'],['cuidadores','necesito aprender a mover a mi papá en la cama'],['cuidadores','soy la única que cuida a mi hermano con discapacidad'],['cuidadores','hay cursos para cuidadores?'],['cuidadores','llevo 5 años sin descansar cuidando a mi suegra'],['cuidadores','no sé cómo darle de comer a mi abuela que ya no traga bien'],['cuidadores','mi hija con discapacidad y yo no tenemos quien nos eche la mano'],['cuidadores','quiero un grupo de apoyo para quienes cuidamos enfermos'],['cuidadores','dejé mi trabajo para cuidar a mi madre y ya no me alcanza'],['cuidadores','a veces me da coraje con mi papá enfermo y me siento mal por eso'],['cuidadores','necesito pañales para mi papá y no puedo pagarlos'],
+['juridica','mi vecino se quedó con la barda de mi terreno'],['juridica','cómo tramito una pensión alimenticia'],['juridica','necesito hacer un testamento y no tengo dinero'],['juridica','mi hermano quiere sacarme de la casa de mi mamá'],['juridica','me quieren cobrar un predial que ya pagué'],['juridica','mi esposo me pega y no sé si puedo denunciarlo'],['juridica','necesito unas escrituras y el trámite es carísimo'],['juridica','me despidieron sin liquidación'],['juridica','mi mamá firmó unos papeles y creo q la engañaron'],['juridica','quiero registrar a mi hijo y no tengo su acta'],['juridica','cómo cambio un nombre en un documento'],['juridica','necesito asesoría porque mi arrendador quiere sacarnos']];
+
+const EV=NUEVAS.concat(MAS);
+function metrics(pred,gold){const ids=NEEDS.map(n=>n.id),M={};ids.forEach(a=>{M[a]={none:0};ids.forEach(b=>M[a][b]=0)});
+ gold.forEach((g,i)=>{const p=pred[i]&&M[g][pred[i]]!==undefined?pred[i]:'none';M[g][p]++});
+ const per=ids.map(id=>{const tp=M[id][id],n=gold.filter(g=>g===id).length,fp=ids.reduce((s,o)=>s+(o!==id?M[o][id]:0),0),P=tp+fp?tp/(tp+fp):0,Rc=n?tp/n:0,F=P+Rc?2*P*Rc/(P+Rc):0;return{id,P,R:Rc,F,n}});
+ return{M,per,acc:gold.filter((g,i)=>pred[i]===g).length/gold.length,macro:per.reduce((s,x)=>s+x.F,0)/per.length}}
+const pc=x=>Math.round(x*100)+'%';
+function comExp(){const gold=EV.map(x=>x[0]);if(!C.exp)C.exp={rules:metrics(EV.map(x=>clsBase(x[1])),gold),ai:null,view:'rules',err:[]};const e=C.exp,cur=e[e.view]||e.rules,ids=NEEDS.map(n=>n.id);
+ const head=h('div',{class:'exr'},h('div',null,h('b',null,pc(e.rules.macro)),h('span',null,`reglas simples · F1 promedio (exactitud ${pc(e.rules.acc)})`)),h('div',null,h('b',null,e.ai?pc(e.ai.macro):'—'),h('span',null,e.ai?`IA · F1 promedio (exactitud ${pc(e.ai.acc)})`:`IA · por medir con ${EV.length} mensajes`)));
+ const f=p=>`${pc(p.P)} / ${pc(p.R)} / ${pc(p.F)}`;
+ const tbl=h('div',{class:'tbl'},h('table',{class:'eva'},h('thead',null,h('tr',null,h('th',null,'Necesidad'),h('th',null,'n'),h('th',null,'Reglas: precisión / recall / F1'),h('th',null,'IA: precisión / recall / F1'))),h('tbody',null,...NEEDS.map((n,i)=>h('tr',null,h('td',null,n.short),h('td',null,e.rules.per[i].n),h('td',null,f(e.rules.per[i])),h('td',null,e.ai?f(e.ai.per[i]):'—'))))));
+ const vb=['rules',...(e.ai?['ai']:[])].map(v=>h('button',{type:'button',class:'btn ghost small','aria-pressed':String(e.view===v),onclick:()=>{e.view=v;comExp()}},v==='rules'?'Matriz de confusión: reglas':'Matriz de confusión: IA'));
+ const mx=Math.max(1,...ids.flatMap(a=>ids.map(b=>cur.M[a][b])));
+ const cm=h('div',{class:'tbl'},h('table',{class:'cm'},h('thead',null,h('tr',null,h('th',null,'real ↓ / predicho →'),...ids.map(i=>h('th',null,NB[i].short.slice(0,5))),h('th',null,'sin'))),h('tbody',null,...ids.map(a=>h('tr',null,h('th',null,NB[a].short),...ids.map(b=>{const v=cur.M[a][b],t=h('td',{'data-tip':`Real: ${NB[a].short} · predicho: ${NB[b].short} · ${v}`},v||'·');if(v)heatBg(t,Math.min(1,v/mx+.15));return t}),h('td',null,cur.M[a].none||'·'))))));
+ $('#c-exp').replaceChildren(head,tbl,h('div',{class:'row',style:'margin:8px 0'},...vb),cm,...(e.err&&e.err.length?[h('b',null,'Algunos errores de la IA'),...e.err.slice(0,5).map(t=>h('p',{class:'note',style:'margin:3px 0'},t))]:[]))}
+$('#c-expb').onclick=async()=>{if(!C.exp)comExp();const m=$('#c-expm'),btn=$('#c-expb');btn.disabled=true;
+ try{const s=await getSample();if(!s)throw new Error('sin IA');const gold=EV.map(x=>x[0]),pred=[];
+  const ids=NEEDS.map(n=>n.id);let done=0,fails=0;pred.length=EV.length;
+  const one=async i=>{const sl=EV.slice(i,i+10);for(let k=0;k<2;k++){try{
+   const o=await s(`Clasifica cada mensaje comunitario en UNA de estas necesidades: ${NEEDS.map(n=>n.id+' ('+n.n+')').join('; ')}.\nMensajes:\n${sl.map((r,j)=>(j+1)+'. '+r[1]).join('\n')}\nResponde SOLO un arreglo JSON con ${sl.length} ids en el mismo orden.`,{cache:false,modelTier:'quick'});
+   const t=o.text||'',arr=JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1));if(!Array.isArray(arr)||arr.length!==sl.length)throw new Error('formato');arr.forEach((v,j)=>pred[i+j]=v);break}catch(e){if(k)fails++}}
+   done+=sl.length;m.textContent=`Midiendo… ${done}/${EV.length}`};
+  const starts=[];for(let i=0;i<EV.length;i+=10)starts.push(i);
+  for(let q=0;q<starts.length;q+=4)await Promise.all(starts.slice(q,q+4).map(one));
+  if(fails>starts.length/2)throw new Error('el modelo no respondió bien');
+  for(let i=0;i<EV.length;i++)if(pred[i]===undefined)pred[i]='none';
+  C.exp.ai=metrics(pred,gold);C.exp.view='ai';C.exp.err=EV.map((x,i)=>pred[i]!==x[0]?`«${x[1]}» → IA: ${NB[pred[i]]?NB[pred[i]].short:'sin clase'}; etiqueta del equipo: ${NB[x[0]].short}`:null).filter(Boolean);m.textContent='Listo. Las etiquetas las puso el equipo: es una medición inicial, no una garantía.'}
+ catch(e){m.textContent='No se pudo medir la IA ahora. En esta versión publicada la IA aún no está conectada ('+((e&&(e.code||e.message))||'error')+'). Intente de nuevo.'}btn.disabled=false;comExp()};
+const STATES=['Aceptada para evaluación','En planeación','En ejecución','Concluida'];
+const AREAS=['Por asignar','Trabajo social','Atención a personas mayores','Atención a discapacidad','Salud comunitaria'];
+const conf=c=>c>=8?'Alta':c>=5?'Media':'Baja';
+function comRecs(){const w=$('#c-rec'),L=recList();if(!L.length){w.replaceChildren(h('p',{class:'note'},'Sin recomendaciones con esta selección.'));return}
+ w.replaceChildren(...L.map(x=>{const d=C.dec[x.key],box=h('div',{class:'ai',hidden:true});
+  const otras=GRID.flat().filter(l=>l!==x.l&&R.filter(r=>r.loc===l&&r.need===x.n.id&&r.w>=9).length>=4).map(shortLoc);
+  const ev=h('details',null,h('summary',{class:'note',style:'cursor:pointer'},'Ver evidencia y límites'),h('dl',{class:'ev'},h('dt',null,'Evidencia'),h('dd',null,`${x.c} reportes recientes (semanas 9–12) frente a ${x.p} previos (5–8). Datos sintéticos.`),h('dt',null,'Localidades'),h('dd',null,[shortLoc(x.l),...otras].join(', ')),h('dt',null,'Confianza'),h('dd',null,conf(x.c)+' (según el volumen; no es una probabilidad)'),h('dt',null,'Límites'),h('dd',null,'Es una señal para investigar: no mide cuántas personas lo necesitan ni prueba una causa.')));
+  let act;
+  if(!d)act=h('div',{class:'row'},h('button',{type:'button',class:'btn small',onclick:()=>dec(x,'Aceptada para evaluación')},'Aceptar para evaluar'),h('button',{type:'button',class:'btn ghost small',onclick:()=>dec(x,'Falta información')},'Pedir más información'),h('button',{type:'button',class:'btn ghost small',onclick:()=>dec(x,'Rechazada')},'Rechazar'));
+  else{const cur=d.st||d.v;act=h('div',null,h('span',{class:'pill '+(d.v==='Rechazada'?'bad':d.v==='Falta información'?'warn':'ok')},cur),' ',h('span',{class:'note'},d.t));
+   if(d.v==='Aceptada para evaluación'){const st=h('select',null,...STATES.map(s=>h('option',{value:s,selected:cur===s},s))),ar=h('select',null,...AREAS.map(s=>h('option',{value:s,selected:(d.area||AREAS[0])===s},s))),pp=h('input',{type:'number',min:0,max:999,value:d.ppl||0}),rs=h('input',{type:'text',maxlength:120,value:d.res||'',placeholder:'Resultado u observación'});
+    act.append(h('div',{class:'mng'},h('div',null,h('label',null,'Estado'),st),h('div',null,h('label',null,'Área responsable (ejemplo)'),ar),h('div',null,h('label',null,'Personas atendidas (simulado)'),pp),h('div',null,h('label',null,'Resultado'),rs)),h('div',{class:'row',style:'margin-top:6px'},h('button',{type:'button',class:'btn small',onclick:()=>{d.st=st.value;d.area=ar.value;d.ppl=Math.max(0,Math.min(999,parseInt(pp.value)||0));d.res=rs.value.slice(0,120);d.t=now();C.log.unshift(`${now()} · Responsable DIF (simulado): estado "${d.st}" · área: ${d.area} · ${shortLoc(x.l)} / ${x.n.short}${d.st==='Concluida'?' · personas atendidas (simulado): '+d.ppl:''}`);renderCom()}},'Guardar avance')))}}
+  return h('div',{class:'rec'},h('h3',null,`${shortLoc(x.l)}: ${x.n.n}`),h('div',{class:'note'},`${x.c} reportes en 4 semanas (antes ${x.p}) · ${x.share}% de los reportes de la localidad`),h('ul',null,...x.n.act.map(a=>h('li',null,a))),ev,act,
+   h('div',{class:'row',style:'margin-top:8px'},h('button',{type:'button',class:'btn ghost small',onclick:async()=>{box.hidden=false;await explain(x,box)}},'Explicar con IA')),box)}))}
+function comFun(){const all=recList(true),dl=Object.values(C.dec),ac=dl.filter(d=>d.v==='Aceptada para evaluación'),ex=ac.filter(d=>d.st==='En ejecución'||d.st==='Concluida'),co=ac.filter(d=>d.st==='Concluida'),pp=co.reduce((s,d)=>s+(d.ppl||0),0);
+ const rows=[['Hallazgos detectados',all.length],['Revisados por una persona',dl.length],['Aceptados para evaluar',ac.length],['En ejecución o concluidos',ex.length],['Concluidos',co.length]],mx=Math.max(1,all.length);
+ $('#c-fun').replaceChildren(h('div',{class:'fun'},...rows.map(([t,n])=>h('div',{class:'fr'},h('span',null,t),h('div',{style:'background:var(--tint);border-radius:4px'},h('div',{class:'bar',style:`width:${Math.round(n/mx*100)}%`})),h('b',null,n)))),h('p',{class:'note'},`Personas atendidas registradas (simulado): ${pp}. Datos y acciones de demostración; nada se ejecuta realmente.`))}
+function comRel(){const by={};GRID.flat().forEach(l=>{by[l]=NEEDS.filter(n=>R.filter(r=>r.loc===l&&r.need===n.id&&r.w>=9).length>=4).map(n=>n.id)});
+ const pairs={};Object.entries(by).forEach(([l,ids])=>{for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){const k=ids[i]+'|'+ids[j];(pairs[k]=pairs[k]||[]).push(l)}});
+ const top=Object.entries(pairs).filter(([k,v])=>v.length>=2).sort((a,b)=>b[1].length-a[1].length).slice(0,3);
+ $('#c-rel').replaceChildren(h('b',null,'Relaciones entre necesidades'),...(top.length?top.map(([k,v])=>{const[a,b]=k.split('|');return h('p',{class:'note',style:'margin:4px 0'},`${NB[a].short} y ${NB[b].short} aumentan juntas en ${v.length} localidades (${v.slice(0,3).map(shortLoc).join(', ')}). Merece investigarse; no prueba una causa.`)}):[h('p',{class:'note'},'Con estos datos no hay necesidades que crezcan juntas en varias localidades.')]))}
+/* ciclo + demo guiada */
+const go=s=>{try{setTimeout(()=>$(s).scrollIntoView({behavior:'smooth',block:'center'}),150)}catch(e){}};
+try{S.queue=JSON.parse(localStorage.getItem('ec_q')||'[]')}catch(e){}
+function comReto(){const p=Math.min(100,Math.round(C.reto/RETO_META*100));$('#c-rp').style.width=p+'%';$('#c-rt').textContent=`${C.reto} de ${RETO_META} aportes de la meta colectiva (demostración)`}
+function initCom(){const sl=[$('#c-addl'),$('#c-rl')];sl.forEach(s=>GRID.flat().forEach(l=>s.append(h('option',{value:l},l))));
+ const q=$('#c-rq');RETO_Q.forEach((t,i)=>q.append(h('label',null,h('input',{type:'checkbox',id:'rq'+i}),t)));
+ $('#c-rf').addEventListener('submit',e=>{e.preventDefault();const no=RETO_Q.filter((_,i)=>!$('#rq'+i).checked);C.reto++;
+  if(no.length){R.push({id:'u'+R.length,loc:$('#c-rl').value,need:'accesibilidad',w:12,text:'Aporte del reto: '+no.map(x=>x.replace(/[¿?]/g,'').toLowerCase()).join('; ')+' (no)',via:'Jornada'})}
+  $('#c-rm').textContent='Gracias por participar. Insignia: Aporte enviado.';renderCom()});
+ $('#c-addf').addEventListener('submit',async e=>{e.preventDefault();const t=$('#c-addt').value.trim(),m=$('#c-addm'),b=$('#c-addb');if(!t)return;b.disabled=true;m.textContent='Clasificando…';
+  let id=null,via='IA';try{const s=await getSample();if(!s)throw 0;const o=await s(`Clasifica este reporte comunitario en UNA necesidad: ${NEEDS.map(n=>n.id+' ('+n.n+')').join('; ')}. Reporte: "${t.replace(/"/g,"'")}". Responde SOLO el id.`,{cache:false,modelTier:'quick'});id=((o.text||'').match(/[a-z]+/g)||[]).find(x=>NB[x])||null}catch(err){id=null}
+  if(!id){id=clsBase(t);via='reglas simples'}
+  if(!id){m.textContent='No pude clasificarlo: quedaría "por revisar" por una persona.'}else{R.push({id:'u'+R.length,loc:$('#c-addl').value,need:id,w:12,text:t,via:'WhatsApp'});m.textContent=`Clasificado como "${NB[id].n}" (${via}) y agregado.`;$('#c-addt').value='';renderCom()}b.disabled=false})}
+initCom();
+
+start();initPromotor();renderQueue();renderAll();
+
+/* Respuestas guiadas: sin espera, sin IA en el chat. Las reglas responden al instante. */
+(function(){
+const base=reglas,rc=renderChat;
+askAI=async function(){S.aiErr='';throw new Error('guiado')};
+reglas=function(){
+ const txt=S.msgs.filter(m=>m.who==='me').map(m=>m.text).join(' ').toLowerCase();
+ const r=base(),a=r.ficha;
+ if(r.emergencia)return r;
+ if(!a.servicio_id&&/mover|camin|pararme|levantar|andar/.test(txt)){
+  if(!a.accesibilidad.includes('Movilidad reducida'))a.accesibilidad.push('Movilidad reducida');
+  r.respuesta='Entiendo. ¿Qué le ayudaría más? Un aparato para moverse (silla de ruedas, bastón o andadera) o que lo lleven a una consulta o terapia.';
+  r.listo=false;return r}
+ if(r.listo){r.respuesta='¡Listo, ya terminamos! Abajo está el resumen de lo que me contó. Si está bien, toque el botón verde «Sí, enviar a revisión». Una persona del DIF lo revisará.';return r}
+ const last=[...S.msgs].reverse().find(m=>m.who==='bot');
+ if(last&&last.text===r.respuesta)r.respuesta+=' Puede escribirlo con sus palabras, por ejemplo: «necesito una silla de ruedas».';
+ return r};
+renderChat=function(){rc();const p=$('#mode');if(p){p.textContent='Respuestas guiadas';p.className='pill info'}};
+})();
+
+/* ===== Estructura por páginas ===== */
+(function(){
+ const vc=$('#v-comunidad'),K=[...vc.children];
+ const mk=id=>h('section',{id:'v-'+id,hidden:true});
+ const d=mk('descubrir'),pr=mk('priorizar'),it=mk('intervenciones');
+ const banner=K[0],gcPR=K[5],pat=gcPR.children[0],rec=gcPR.children[1];
+ d.append(banner,K[1],K[2],K[3],K[4],K[6]);
+ pat.style.marginBottom='16px';pr.append(banner.cloneNode(true),pat,K[7]);
+ rec.style.marginBottom='16px';it.append(banner.cloneNode(true),rec,K[8]);
+ vc.replaceChildren(d,pr,it);
+})();
+const PAGES={
+ whatsapp:['Pilar 1 · Escuchar y comprender','WhatsApp','Así lo vive una persona mayor: escribe o manda un audio con sus palabras. La IA entiende y arma la ficha; no promete apoyos.'],
+ persona:['Pilar 1 · Escuchar y comprender','Chat web','El mismo proceso en una página, con letra grande, voz y lectura en voz alta.'],
+ promotor:['Pilar 1 · Escuchar y comprender','Promotor comunitario','Comunidad Conectada: el promotor registra durante la visita, aun sin internet, y la solicitud se envía al recuperar la señal.'],
+ descubrir:['Pilar 2 · Descubrir','Qué está pasando en Huixquilucan','Los reportes de las localidades se agrupan por significado para ver dónde crece cada necesidad.'],
+ priorizar:['Pilar 3 · Priorizar','Patrones y hallazgos','El sistema muestra qué patrones crecen, con su evidencia y sus límites. No hay puntaje automático de urgencia: son señales para que una persona revise.'],
+ panel:['Pilar 4 · Actuar · Panel DIF','Solicitudes y revisión humana','Cada solicitud llega armada y con su fuente. Una persona del DIF revisa, pide información o canaliza.'],
+ intervenciones:['Pilar 4 · Actuar · Panel DIF','Recomendaciones y seguimiento','Aquí una persona acepta o descarta cada recomendación, asigna responsable y registra el resultado. Nada se ejecuta solo.']
+};
+const SEGS=[[['whatsapp','WhatsApp'],['persona','Chat web'],['promotor','Promotor']],[['panel','Solicitudes'],['intervenciones','Recomendaciones y seguimiento']]];
+const NEXT={whatsapp:['persona','Chat web'],persona:['promotor','Promotor comunitario'],promotor:['descubrir','Pilar 2 · Descubrir'],descubrir:['priorizar','Pilar 3 · Priorizar'],priorizar:['panel','Pilar 4 · Actuar'],panel:['intervenciones','Recomendaciones y seguimiento'],intervenciones:['inicio','Volver al inicio']};
+Object.entries(PAGES).forEach(([v,[k,t,l]])=>{const sec=$('#v-'+v),sg=SEGS.find(g=>g.some(x=>x[0]===v));
+ sec.prepend(h('header',{class:'ph'},h('p',{class:'kick'},k),h('h1',null,t),h('p',{class:'lead'},l),sg?h('nav',{class:'seg','aria-label':'Secciones'},...sg.map(([id,lb])=>h('a',{href:'#'+id,'data-v':id},lb))):null));
+ const n=NEXT[v];sec.append(h('div',{class:'pager'},h('a',{href:'#'+n[0]},(n[0]==='inicio'?'':'Siguiente: ')+n[1]+' →')))});
+const VIEWS2=['inicio','whatsapp','persona','promotor','descubrir','priorizar','panel','intervenciones'],ALIAS={comunidad:'descubrir',home:'inicio',actuar:'panel'};
+show=function(v){v=ALIAS[v]||v;if(!VIEWS2.includes(v))v='inicio';
+ VIEWS2.forEach(a=>{$('#v-'+a).hidden=a!==v});
+ document.querySelectorAll('[data-v]').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(v==='panel')renderPanel();if(v==='whatsapp')renderWA();if(['descubrir','priorizar','intervenciones'].includes(v))renderCom();
+ if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);window.scrollTo(0,0)};
+document.title='Enlace Claro · DIF Huixquilucan';
+/* ===== Reiniciar ===== */
+(function(){const r0=reset;
+ reset=function(){r0();S.busy=false;S.pendingVoz=false;S.mode='reglas';['#msg','#wa-in'].forEach(x=>{const e=$(x);if(e)e.value=''});renderAll()};
+ const b=h('button',{type:'button',class:'btn ghost small',id:'rst',onclick:()=>reset()},'↺ Empezar de nuevo');
+ $('#mode').before(b);
+ const rw=renderWA;renderWA=function(){rw();if(S.msgs.length>1){$('#wa-quick').append(h('button',{type:'button',onclick:()=>reset()},'↺ Empezar de nuevo'))}};
+})();
+/* ===== Demo guiada (4 pilares) ===== */
+const GD=[
+['La historia','Doña Rosa (personaje ficticio), de 78 años, vive en Santa Cruz Ayotuxco. No tiene cómo llegar a su consulta y su familia no sabe qué apoyos existen.',()=>show('whatsapp')],
+['Pilar 1 · Escuchar y comprender','Un promotor la visita y registra su necesidad sin internet. Active «sin conexión», registre el caso y reactive la conexión: queda guardado en el teléfono y luego se envía.',()=>show('promotor')],
+['Pilar 1 · …y comprender','La IA lee un reporte escrito como lo diría un vecino y lo clasifica por significado.',()=>{show('descubrir');go('#c-addf');$('#c-addt').value='Mi mamá de 78 años no tiene quién la lleve a su consulta, desde Ayotuxco ya no pasa el camión';$('#c-addl').value='Santa Cruz Ayotuxco'},'Enviar reporte de ejemplo',()=>$('#c-addf').requestSubmit()],
+['Pilar 2 · Descubrir','Filtramos movilidad: el mapa y la gráfica muestran dónde crece.',()=>{C.need='movilidad';C.loc=null;show('descubrir');go('#c-geo')}],
+['Pilar 3 · Priorizar','Los patrones muestran qué crece, con evidencia y límites. No hay puntaje automático de urgencia.',()=>show('priorizar')],
+['Pilar 4 · Actuar','En el Panel DIF una persona pulsa «Aceptar para evaluar», asigna área y estado. Nada se ejecuta solo.',()=>{show('intervenciones');go('#c-rec')}],
+['Pilar 4 · Seguimiento','El embudo y la bitácora muestran qué pasó con cada recomendación.',()=>{show('intervenciones');go('#c-fun')}]];
+const gdEl=h('div',{id:'gd',hidden:true,role:'region','aria-label':'Demo guiada'});document.body.append(gdEl);
+function gdShow(i){if(i<0||i>=GD.length){gdEl.hidden=true;return}const g=GD[i];gdEl.hidden=false;g[2]();
+ gdEl.replaceChildren(h('b',null,`${g[0]} (${i+1}/${GD.length})`),h('p',null,g[1]),h('div',{class:'row'},i?h('button',{type:'button',class:'btn ghost small',onclick:()=>gdShow(i-1)},'Anterior'):null,g[3]?h('button',{type:'button',class:'btn small',onclick:g[4]},g[3]):null,h('button',{type:'button',class:'btn small',onclick:()=>gdShow(i+1)},i<GD.length-1?'Siguiente':'Terminar'),h('button',{type:'button',class:'btn ghost small',onclick:()=>{gdEl.hidden=true}},'Cerrar')))}
+
+const ROSA=[
+'¡Buenas tardes! Soy doña Rosa. Soy un personaje de ejemplo, pero mi historia le pasa a mucha gente.',
+'Vivo en El Hielo. Ya no puedo caminar bien y necesito una silla de ruedas.',
+'Yo no sabía a quién pedirle ayuda. Ni siquiera cómo se llama el trámite.',
+'Mi nieta me dijo: escríbele a Enlace Claro y cuéntale con tus palabras.',
+'Le conté mi problema. Me hizo pocas preguntas y al final me dijo: ¡Listo, ya terminamos!',
+'Con eso armó mi solicitud. No me prometió nada: una persona del DIF la va a revisar y decidir.',
+'Y cuando muchas vecinas piden lo mismo, el sistema lo detecta y avisa al DIF, para atender a toda la comunidad.',
+'La inteligencia artificial prepara. Una persona decide. Véalo usted mismo.'];
+const rosaEl=$('#rosa');let rosaI=0,rosaOn=false,rosaDone=null,rosaTimer=null;
+function rosaVoice(){const v=(window.speechSynthesis&&speechSynthesis.getVoices())||[];const es=v.filter(x=>/^es/i.test(x.lang));return es.find(x=>/mx/i.test(x.lang)&&/(paulina|sabina|female|mujer|helena|google)/i.test(x.name))||es.find(x=>/mx/i.test(x.lang))||es.find(x=>/(paulina|sabina|helena|monica|google)/i.test(x.name))||es[0]||null}
+function rosaTalk(on){rosaEl.classList.toggle('talk',!!on)}
+function rosaLine(){if(!rosaOn)return;if(rosaI>=ROSA.length){rosaTalk(false);$('#rosa-play').textContent='Empezar la demo';$('#rosa-play').dataset.end='1';return}
+ const t=ROSA[rosaI];$('#rosa-sub').textContent=t;[...$('#rosa-dots').children].forEach((d,i)=>d.classList.toggle('on',i<=rosaI));
+ const next=()=>{if(!rosaOn)return;rosaI++;rosaTimer=setTimeout(rosaLine,350)};
+ const ss=window.speechSynthesis;
+ if(ss&&window.SpeechSynthesisUtterance){try{ss.cancel();const u=new SpeechSynthesisUtterance(t),v=rosaVoice();if(v)u.voice=v;u.lang=v?v.lang:'es-MX';u.rate=.9;u.pitch=1.12;const t0=Date.now(),mn=Math.max(2500,t.length*68),fin=()=>{rosaTalk(false);const el=Date.now()-t0;if(el<1200){rosaTalk(true);rosaTimer=setTimeout(()=>{rosaTalk(false);next()},mn-el)}else next()};u.onstart=()=>rosaTalk(true);u.onend=fin;u.onerror=fin;ss.speak(u);return}catch(e){}}
+ rosaTalk(true);rosaTimer=setTimeout(()=>{rosaTalk(false);next()},Math.max(2500,t.length*68))}
+function rosaClose(go){rosaOn=false;clearTimeout(rosaTimer);try{speechSynthesis.cancel()}catch(e){}rosaTalk(false);rosaEl.hidden=true;document.removeEventListener('keydown',rosaKey);const f=rosaDone;rosaDone=null;if(go&&f)f()}
+function rosaKey(e){if(e.key==='Escape')rosaClose(true)}
+function rosaOpen(cb){rosaDone=cb;rosaI=0;rosaOn=true;rosaEl.hidden=false;$('#rosa-dots').replaceChildren(...ROSA.map(()=>h('i')));const pb=$('#rosa-play');pb.textContent='Pausar';delete pb.dataset.end;document.addEventListener('keydown',rosaKey);pb.focus();rosaLine()}
+$('#rosa-skip').onclick=()=>rosaClose(true);
+$('#rosa-play').onclick=e=>{const b=e.currentTarget;if(b.dataset.end){rosaClose(true);return}
+ if(rosaOn){rosaOn=false;clearTimeout(rosaTimer);try{speechSynthesis.cancel()}catch(x){}rosaTalk(false);b.textContent='Seguir'}else{rosaOn=true;b.textContent='Pausar';rosaLine()}};
+if(window.speechSynthesis)speechSynthesis.getVoices();
+$('#demo-go').onclick=$('#home-demo').onclick=()=>rosaOpen(()=>gdShow(0));
+show(location.hash.slice(1)||'inicio');
+</script>
+</body>
+</html>
