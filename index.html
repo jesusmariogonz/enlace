@@ -1460,27 +1460,20 @@ document.title='COMUNIA · Community Intelligence Platform';
 /* ===== Demo guiada (4 módulos) ===== */
 const GDM='A mi mamá le cuesta salir de casa y no sabemos cómo conseguir orientación para trasladarla';
 const GDX=[{k:'Demo guiada · 5 minutos',t:'Una necesidad. Una comunidad. Una oportunidad de actuar.',x:'Siga a Doña Rosa, personaje ficticio, desde que alguien cuenta lo que necesita hasta que una persona decide. Todo con datos simulados.',img:'portada',c:1,fn:()=>show('inicio'),cta:'Comenzar el recorrido',free:1},
- {n:1,tm:'00:00 · 40 s',k:'El problema',t:'Una necesidad que nadie ha registrado',x:'Doña Rosa necesita orientación para trasladarse. Su familia quiere ayudarla, pero su situación todavía no está estructurada para que una institución pueda revisarla.',img:'portada',chip:'Personaje ficticio · datos simulados',
-  fn:()=>{show('inicio');setTimeout(()=>{const e=$('#rosa-sec');e&&e.scrollIntoView({behavior:'smooth',block:'start'})},80)},
-  say:'«Imaginemos a Doña Rosa. Necesita orientación y su familia no sabe a dónde acudir. Su necesidad existe, pero no está registrada. ¿Cuántas como ella siguen invisibles porque nunca llegan al canal adecuado?»',do:'Solo narre. No toque nada.',show:'La historia de Doña Rosa en la página de inicio.',trans:'«Veamos cómo su hija puede contarlo.»'},
- {n:2,tm:'00:40 · 60 s',k:'Escuchar · COMUNIA Connect',t:'Su hija lo cuenta con sus palabras',x:'Por chat web, sin saber cómo se llama el trámite. COMUNIA ordena la solicitud y pide los datos que faltan. No promete nada.',img:'escuchar',chip:'Funciona sin conexión y se envía después',
-  fn:()=>{reset();show('persona')},act:'Enviar el mensaje de ejemplo',actFn:()=>send(GDM),
-  say:'«Su hija escribe: “A mi mamá le cuesta salir de casa y no sabemos cómo conseguir orientación para trasladarla”. COMUNIA arma la ficha y pregunta lo que falta. No promete apoyos. Aquí usamos el chat web funcional; WhatsApp es una simulación visual.»',do:'Pulse «Enviar el mensaje de ejemplo». Si quiere, responda con un chip.',show:'La ficha se llena y aparece la lista de datos faltantes.',trans:'«Ya está estructurada. ¿Se parece a lo que cuentan otras personas?»'},
- {n:3,tm:'01:40 · 40 s',k:'Comprender · COMUNIA Intelligence',t:'La IA encuentra significado',x:'Clasifica el reporte por lo que quiere decir, no por palabras clave, y lo relaciona con otros registros de demostración.',img:'desconexion',chip:'La IA clasifica por significado',
-  fn:()=>{show('descubrir');go('#c-addf');$('#c-addt').value=GDM;$('#c-addl').value='Santa Cruz Ayotuxco'},act:'Enviar reporte de ejemplo',actFn:()=>$('#c-addf').requestSubmit(),
-  say:'«El reporte entra al tablero y la IA lo clasifica por su significado. Queda junto a otros registros de demostración que hablan de lo mismo con otras palabras.»',do:'Pulse «Enviar reporte de ejemplo».',show:'El reporte aparece clasificado, con su necesidad y localidad.',trans:'«Cuando se juntan muchos, aparece el territorio.»'},
- {n:4,tm:'02:20 · 40 s',k:'Descubrir · COMUNIA Territory',t:'Dónde crece la necesidad',x:'El mapa y la gráfica muestran en qué localidades crece la movilidad. Son datos sintéticos: no miden prevalencia real.',img:'distancia',chip:'Mapa y gráfica con datos simulados',
-  fn:()=>{C.need='movilidad';C.loc=null;show('descubrir');go('#c-geo')},
-  say:'«Con todos los reportes, el mapa muestra dónde crece esta necesidad semana a semana. Son 300 reportes sintéticos: sirven para demostrar el método, no para medir el municipio.»',do:'Deje el filtro en movilidad y señale la localidad que más crece.',show:'Mapa y evolución por semana filtrados por movilidad.',trans:'«¿Y cómo sabemos si esto merece una revisión?»'},
- {n:5,tm:'03:00 · 50 s',k:'Priorizar · COMUNIA Intelligence',t:'Un hallazgo con evidencia y límites',x:'Cada hallazgo muestra los reportes que lo sustentan, su evolución y lo que todavía no se sabe. No hay puntaje automático de urgencia.',img:'traslado',chip:'Sin puntaje automático de urgencia',
-  fn:()=>show('priorizar'),
-  say:'«Aquí está el hallazgo: qué reportes lo sustentan, cómo evolucionó y qué no sabemos. La IA no decide qué es urgente; explica por qué esto merece que una persona lo revise.»',do:'Abra la ficha del primer hallazgo y lea una evidencia y un límite.',show:'Evidencia, evolución semanal y «qué no sabemos».',trans:'«Ahora entra la persona que decide.»'},
- {n:6,tm:'03:50 · 60 s',k:'Actuar · COMUNIA Impact',t:'Una persona decide y deja registro',x:'En el Panel DIF alguien revisa la recomendación, la acepta para evaluar o pide más información, asigna un responsable ficticio y documenta el seguimiento.',img:'jornada',chip:'Nada se ejecuta solo',
-  fn:()=>{show('intervenciones');go('#c-rec')},act:'Ver el seguimiento',actFn:()=>{show('intervenciones');go('#c-fun')},
-  say:'«La persona del DIF revisa la recomendación, pide más información o la acepta para evaluar, asigna un responsable ficticio y queda en la bitácora. Nada se ejecuta solo.»',do:'Pulse «Aceptar para evaluar», asigne área y estado, y luego «Ver el seguimiento».',show:'Recomendación aceptada, embudo y bitácora actualizados.',trans:'«Eso es lo que queremos que quede.»'},
- {k:'El mensaje · 04:50 · 10 s',t:'Esta vez, alguien la escuchó.',x:'Una necesidad que antes estaba dispersa ahora puede formar parte de una conversación institucional informada. La IA prepara; las personas deciden.',img:'portada',c:1,end:1,
-  say:'«COMUNIA no sustituye a las personas: les da mejores herramientas para escuchar, comprender y decidir. COMUNIA. La inteligencia que conecta comunidades.»'}];
-const gdEl=h('div',{id:'gdx',hidden:true});document.body.append(gdEl);let gdI=-1,gdT=null,gdPres=false;try{gdPres=sessionStorage.getItem('cmPres')==='1'}catch(e){}
+ {n:1,k:'El problema',t:'Una necesidad que nadie ha registrado',x:'Doña Rosa necesita orientación para trasladarse. Su familia quiere ayudarla, pero su situación todavía no está estructurada para que una institución pueda revisarla.',img:'portada',chip:'Personaje ficticio · datos simulados',
+  fn:()=>{show('inicio');setTimeout(()=>{const e=$('#rosa-sec');e&&e.scrollIntoView({behavior:'smooth',block:'start'})},80)}},
+ {n:2,k:'Escuchar · COMUNIA Connect',t:'Su hija lo cuenta con sus palabras',x:'Por chat web, sin saber cómo se llama el trámite. COMUNIA ordena la solicitud y pide los datos que faltan. No promete nada.',img:'escuchar',chip:'Funciona sin conexión y se envía después',
+  fn:()=>{reset();show('persona')},act:'Enviar el mensaje de ejemplo',actFn:()=>send(GDM)},
+ {n:3,k:'Comprender · COMUNIA Intelligence',t:'La IA encuentra significado',x:'Clasifica el reporte por lo que quiere decir, no por palabras clave, y lo relaciona con otros registros de demostración.',img:'desconexion',chip:'La IA clasifica por significado',
+  fn:()=>{show('descubrir');go('#c-addf');$('#c-addt').value=GDM;$('#c-addl').value='Santa Cruz Ayotuxco'},act:'Enviar reporte de ejemplo',actFn:()=>$('#c-addf').requestSubmit()},
+ {n:4,k:'Descubrir · COMUNIA Territory',t:'Dónde crece la necesidad',x:'El mapa y la gráfica muestran en qué localidades crece la movilidad. Son datos sintéticos: no miden prevalencia real.',img:'distancia',chip:'Mapa y gráfica con datos simulados',
+  fn:()=>{C.need='movilidad';C.loc=null;show('descubrir');go('#c-geo')}},
+ {n:5,k:'Priorizar · COMUNIA Intelligence',t:'Un hallazgo con evidencia y límites',x:'Cada hallazgo muestra los reportes que lo sustentan, su evolución y lo que todavía no se sabe. No hay puntaje automático de urgencia.',img:'traslado',chip:'Sin puntaje automático de urgencia',
+  fn:()=>show('priorizar')},
+ {n:6,k:'Actuar · COMUNIA Impact',t:'Una persona decide y deja registro',x:'En el Panel DIF alguien revisa la recomendación, la acepta para evaluar o pide más información, asigna un responsable ficticio y documenta el seguimiento.',img:'jornada',chip:'Nada se ejecuta solo',
+  fn:()=>{show('intervenciones');go('#c-rec')},act:'Ver el seguimiento',actFn:()=>{show('intervenciones');go('#c-fun')}},
+ {k:'El mensaje',t:'Esta vez, alguien la escuchó.',x:'Una necesidad que antes estaba dispersa ahora puede formar parte de una conversación institucional informada. La IA prepara; las personas deciden.',img:'portada',c:1,end:1}];
+const gdEl=h('div',{id:'gdx',hidden:true});document.body.append(gdEl);let gdI=-1,gdT=null;
 function gdClose(){gdEl.hidden=true;gdI=-1;clearTimeout(gdT);gdEl.replaceChildren()}
 function gdPhoto(g){const f=h('figure',{class:'gd-ph'},h('img',{src:(window.IMGSRC||{})[g.img]||'',alt:'',style:'object-position:'+(g.img==='portada'?'72% 40%':'50% 40%')}),h('span',{class:'gd-cr'},'Imagen ilustrativa generada con IA · personajes ficticios'));if(g.n)f.append(h('span',{class:'gd-n'},String(g.n).padStart(2,'0'),h('small',null,'/06')));return f}
 function gdShow(i){if(i<0)i=0;if(i>=GDX.length){gdClose();return}
@@ -1491,15 +1484,13 @@ function gdShow(i){if(i<0)i=0;if(i>=GDX.length){gdClose();return}
  const draw=()=>{gdEl.classList.toggle('center',!!g.c);
   const dots=g.n?h('div',{class:'gd-dots','aria-hidden':'true'},[1,2,3,4,5,6].map(k=>h('i',{class:k<=g.n?'on':''}))):null;
   const act=g.act?h('button',{type:'button',class:'gd-b mint',id:'gd-act',onclick:e=>{const b=e.currentTarget;try{g.actFn()}catch(x){}b.textContent='✔ Hecho';b.disabled=true;if(g.n===3||g.n===2)gdEl.append(h('div',{class:'gd-chip res '+(left?'r':'l')},g.n===2?'✔ Ficha armada con lo que contó':'✔ Reporte enviado y clasificado'));setTimeout(()=>{const r=gdEl.querySelector('.gd-chip.res');r&&r.remove()},4200)}},g.act):null;
-  const pres=g.say?h('div',{class:'gd-pres',hidden:!gdPres,id:'gd-pres'},[['Qué decir',g.say],g.do?['Qué hacer',g.do]:null,g.show?['Qué debe verse',g.show]:null,g.trans?['Transición',g.trans]:null].filter(Boolean).map(r=>h('div',null,h('b',null,r[0]),r[1]))):null;
-  const pb=g.say?h('button',{type:'button',class:'gd-pb','aria-pressed':String(gdPres),onclick:e=>{gdPres=!gdPres;try{sessionStorage.setItem('cmPres',gdPres?'1':'0')}catch(x){}e.currentTarget.setAttribute('aria-pressed',String(gdPres));$('#gd-pres').hidden=!gdPres}},'🎤 Modo presentador'):null;
   const nav=h('div',{class:'gd-nav'},
    g.end?[h('button',{type:'button',class:'gd-b mint',onclick:()=>{gdClose();const d=$('.open-deck');d&&d.click()}},'▶ Ver la presentación'),h('button',{type:'button',class:'gd-b',onclick:()=>gdShow(0)},'Volver a empezar'),h('button',{type:'button',class:'gd-b',onclick:gdClose},'Explorar la plataforma')]
    :[i>0?h('button',{type:'button',class:'gd-b',onclick:go(-1)},'← Anterior'):null,g.free?h('button',{type:'button',class:'gd-b',onclick:gdClose},'Explorar por mi cuenta'):null,act,h('button',{type:'button',class:'gd-b '+(act?'':'mint'),id:'gd-next',onclick:go(1)},g.cta||(g.n===6?'Cerrar el recorrido →':'Siguiente →'))]);
   const win=h('section',{class:'gd-win '+(g.c?'c ':left?'l ':'r ')+(g.end?'end':''),role:'dialog','aria-label':g.t},
    gdPhoto(g),h('button',{type:'button',class:'gd-x','aria-label':'Cerrar la demo',onclick:gdClose},'✕'),
    g.n?h('button',{type:'button',class:'gd-m','aria-label':'Minimizar o ampliar la ventana',onclick:()=>{win.classList.toggle('min')}},'—'):null,
-   h('div',{class:'gd-body'},h('div',{class:'gd-k'},g.k,g.tm?h('span',{class:'gd-tm'},g.tm):null),h('h3',null,g.t),h('p',null,g.x),pb,pres,dots,nav));
+   h('div',{class:'gd-body'},h('div',{class:'gd-k'},g.k,null),h('h3',null,g.t),h('p',null,g.x),dots,nav));
   gdEl.querySelectorAll('.gd-win').forEach(w=>w.remove());gdEl.append(win);
   if(g.chip){gdEl.append(h('div',{class:'gd-chip '+(left?'r':'l')},h('i',null,'✦'),g.chip),h('div',{class:'gd-chip sim '+(left?'r':'l')},'SIMULADO'))}
   const nx=$('#gd-next');nx&&nx.focus({preventScroll:true})};
