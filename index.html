@@ -972,19 +972,19 @@ initCom();
 /* ---------- Iteración 3: explicabilidad, comparación y recorrido ---------- */
 function addExplain(t,id,via,loc){let w=$('#c-addx');if(!w){w=h('div',{id:'c-addx','aria-live':'polite'});$('#c-addm').after(w)}
  const re=new RegExp(RX[id].source,'gi'),hits=[...new Set((t.match(re)||[]).map(x=>x.toLowerCase()))];
- const conf=hits.length>=2?'Alta: varias palabras del mensaje apuntan a esta necesidad':hits.length===1?'Media: una palabra apunta a esta necesidad':'Baja: el mensaje no trae palabras claras de esta necesidad';
+ const conf=hits.length>=2?'Buena: varias palabras del mensaje apuntan a esta necesidad':hits.length===1?'Media: una palabra apunta a esta necesidad':via==='IA'?'Por confirmar: la IA la entendió por el sentido del mensaje, sin palabras clave que lo respalden':'Baja: el mensaje no trae palabras claras de esta necesidad';
  const falta=[];if(!/\b(mi|su|mis|sus)\s+(mam|pap|abuel|t[ií]|espos|hij|vecin|herman|suegr|madre|padre)/i.test(t))falta.push('quién es la persona afectada y cuántos años tiene');if(!/desde|hace|hoy|ayer|años|meses/i.test(t))falta.push('desde cuándo ocurre');falta.push('si ya recibe algún apoyo');
- const sim=R.filter(r=>r.loc===loc&&r.need===id&&r.w>=9),ex=sim.filter(r=>r.text&&r.text!==t).slice(0,2);
+ const sim=R.filter(r=>r.loc===loc&&r.need===id&&r.w>=9),ex=[...new Map(sim.filter(r=>r.text&&r.text!==t).map(r=>[r.text,r])).values()].slice(0,2);
  const hall=recList(true).find(x=>x.l===loc&&x.n.id===id);
  const pre=t.split(re),parts=[];let i=0;const mm=[...t.matchAll(re)];let last=0;mm.forEach(m=>{parts.push(t.slice(last,m.index));parts.push(h('mark',null,m[0]));last=m.index+m[0].length});parts.push(t.slice(last));
  w.replaceChildren(h('div',{class:'axp'},h('b',null,'Cómo llegó la IA a esta clasificación'),h('dl',null,
   h('dt',null,'Categoría sugerida'),h('dd',null,NB[id].n+' ('+via+')'),
-  h('dt',null,'Confianza'),h('dd',null,conf+'. No es una probabilidad medida; la medición con casos etiquetados está en «para el equipo y el jurado».'),
-  h('dt',null,'Evidencia en el texto'),h('dd',null,...(hits.length?parts:['Sin palabras claves; la IA se apoyó en el sentido general del mensaje.'])),
+  h('dt',null,'Confianza'),h('dd',null,conf+'. Es una señal de apoyo, no una probabilidad medida.'),
+  h('dt',null,'Evidencia en el texto'),h('dd',null,...(hits.length?parts:[(via==='IA'?'No hay palabras clave que la respalden; la IA se apoyó en el sentido general del mensaje.':'No hay palabras clave que la respalden.')])),
   h('dt',null,'Qué falta saber'),h('dd',null,falta.join('; ')+'.'),
-  h('dt',null,'Reportes parecidos'),h('dd',null,`${sim.length} reportes recientes de esta necesidad en ${shortLoc(loc)}`+(ex.length?': «'+ex.map(r=>r.text).join('» · «')+'»':'')+'. Se cuentan reportes, no se mide cuántas personas lo viven.'),
+  h('dt',null,'Reportes parecidos'),h('dd',null,`${sim.length} reporte${sim.length===1?'':'s'} reciente${sim.length===1?'':'s'} de esta necesidad en ${shortLoc(loc)}, contando este`+(ex.length?': «'+ex.map(r=>r.text).join('» · «')+'»':'')+'. Se cuentan reportes, no se mide cuántas personas lo viven.'),
   h('dt',null,'Validación humana'),h('dd',null,'Siempre. Una persona del DIF confirma antes de cualquier decisión.')),
-  hall?h('div',{class:'row'},h('span',{class:'pill warn'},'Ya forma un hallazgo para revisar'),h('button',{type:'button',class:'btn small',onclick:()=>{C.need=id;C.loc=loc;show('intervenciones');go('#c-rec')}},'Ver la recomendación y decidir')):h('p',{class:'note',style:'margin:0'},'Todavía no alcanza para un hallazgo: se necesitan al menos 4 reportes recientes en la misma localidad.')))}
+  hall?h('div',{class:'row'},h('span',{class:'pill warn'},'Ya forma un hallazgo para revisar'),h('button',{type:'button',class:'btn small',onclick:()=>{C.need=id;C.loc=loc;show('intervenciones');go('#c-rec')}},'Ver la recomendación y decidir')):h('p',{class:'note',style:'margin:0'},`Todavía no alcanza para un hallazgo: hay ${sim.length} y se necesitan al menos 4 reportes recientes en la misma localidad.`)))}
 document.addEventListener('DOMContentLoaded',function(){const card=h('div',{class:'card',id:'c-cmp',style:'margin-bottom:16px'});
  const LO=[['*','Todo el municipio'],...GRID.flat().map(l=>[l,shortLoc(l)])],PE=[['5-8','Semanas 5 a 8 (antes)'],['9-12','Semanas 9 a 12 (reciente)']];
  const mk=(n,l,p)=>{const a=h('select',{'aria-label':'Localidad '+n},...LO.map(([v,t])=>h('option',{value:v,selected:v===l},t))),b=h('select',{'aria-label':'Periodo '+n},...PE.map(([v,t])=>h('option',{value:v,selected:v===p},t)));return{a,b}};
