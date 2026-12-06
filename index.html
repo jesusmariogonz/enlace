@@ -180,12 +180,12 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
 <main class="stage" id="stage">
 <style>
 .cyc{margin:0 0 18px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
-.cyc h2{font-size:1.15rem;margin:0 0 4px}
+.cyc{padding:18px!important}.cyc h2,.cyc>p{display:block!important}.cyc h2{font-size:1.15rem;margin:0 0 4px}
 .cyc ol{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .cyc li{position:relative;background:var(--tint);border-radius:12px;padding:10px 12px;min-height:84px}
 .cyc ol li{display:block!important;padding:10px 12px!important}.cyc ol li>span{display:block!important;margin:0!important}.cyc li b{display:block!important;margin-bottom:4px;font-family:var(--display);color:var(--brand);letter-spacing:.04em;font-size:.86rem;text-transform:uppercase}
 .cyc li span{font-size:.84rem;color:var(--muted)}
-.cyc li:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--brand);font-weight:700;z-index:1}
+.cyc li a{display:block;color:inherit;text-decoration:none}.cyc li:hover{outline:2px solid var(--brand)}.cyc li:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--brand);font-weight:700;z-index:1}
 .story{margin:0 0 18px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 .story h2{font-size:1.15rem;margin:0 0 10px}
 .story ol{margin:0 0 12px;padding-left:20px;display:grid;gap:4px}
@@ -205,18 +205,12 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
 <section id="v-inicio">
  <div class="home-hero"><p class="kick">Hackatón IA · Reto DIF Huixquilucan</p>
   <h1>Lo que nadie ha pedido todavía, <em>también cuenta</em>.</h1>
-  <p class="lead">Una sola ruta para que las necesidades de las personas mayores y de quienes las cuidan lleguen a quien puede atenderlas: escuchadas, entendidas y con una persona del DIF decidiendo.</p>
+  <p class="lead">Enlace Claro ayuda a que las necesidades de las personas mayores y de quienes las cuidan lleguen al DIF: se escuchan, se entienden y una persona decide qué hacer.</p>
   <div class="row"><button type="button" class="btn" id="home-demo">▶ Ver la demo de 5 minutos</button><a class="lnk" href="#whatsapp">Empezar por el primer canal</a></div></div>
- <div class="cyc"><h2>Las necesidades que no llegan al sistema también importan.</h2><p class="note" style="margin:0">Enlace Claro conecta a personas, familias y promotores con el DIF y convierte reportes dispersos en señales para decidir. Cinco pasos, siempre con una persona del DIF al final.</p>
- <ol><li><b>Escuchar</b><span>Chat, WhatsApp o promotor capturan lo que la gente cuenta.</span></li><li><b>Comprender</b><span>La IA ordena el reporte y dice qué tan segura está.</span></li><li><b>Descubrir</b><span>Encuentra reportes parecidos y dónde se concentran.</span></li><li><b>Priorizar</b><span>Muestra qué crece, con evidencia y límites.</span></li><li><b>Actuar</b><span>El DIF valida, decide y deja registro.</span></li></ol></div>
- <div class="story"><h2>Un caso, una comunidad, una decisión</h2><ol><li>Una familia necesita trasladar a una persona con movilidad reducida.</li><li>Lo cuenta por chat o lo registra un promotor, aun sin internet.</li><li>La IA identifica la necesidad y explica por qué, con lo que falta saber.</li><li>El sistema encuentra reportes parecidos en la misma localidad.</li><li>Una persona del DIF revisa la evidencia y valida, pide información o descarta.</li><li>La decisión queda registrada con responsable, fecha y justificación.</li></ol>
- <div class="row"><button type="button" class="btn" id="home-caso">Probar este recorrido ahora</button><span class="note">Datos sintéticos. La IA propone; no aprueba apoyos ni asigna recursos.</span></div></div>
- <ol class="pillars">
-  <li><a href="#whatsapp"><span class="num">01</span><span><b>Escuchar y comprender</b><span class="d">WhatsApp, chat web y promotores comunitarios reciben lo que la gente cuenta con sus palabras, aun sin internet. La IA entiende y arma la solicitud.</span></span><span class="ar">→</span></a></li>
-  <li><a href="#descubrir"><span class="num">02</span><span><b>Descubrir</b><span class="d">Los reportes se agrupan por significado para ver qué necesidades crecen y en qué localidades.</span></span><span class="ar">→</span></a></li>
-  <li><a href="#priorizar"><span class="num">03</span><span><b>Priorizar</b><span class="d">El sistema muestra qué patrones crecen, con su evidencia y sus límites. No hay puntaje automático de urgencia.</span></span><span class="ar">→</span></a></li>
-  <li><a href="#panel"><span class="num">04</span><span><b>Actuar</b><span class="d">En el Panel DIF una persona revisa solicitudes, acepta o descarta recomendaciones, asigna responsable y da seguimiento hasta el resultado.</span></span><span class="ar">→</span></a></li>
- </ol>
+ <div class="cyc"><h2>Cómo funciona</h2><p class="note" style="margin:0">Cinco pasos, y una persona del DIF siempre al final.</p>
+ <ol><li><a href="#whatsapp"><b>Escuchar</b><span>Chat web, WhatsApp o un promotor reciben lo que la gente cuenta, aun sin internet.</span></a></li><li><a href="#persona"><b>Comprender</b><span>La IA arma la solicitud y dice qué tan segura está.</span></a></li><li><a href="#descubrir"><b>Descubrir</b><span>Agrupa reportes parecidos y muestra dónde se concentran.</span></a></li><li><a href="#priorizar"><b>Priorizar</b><span>Señala qué crece, con evidencia y límites. Sin puntaje de urgencia.</span></a></li><li><a href="#panel"><b>Actuar</b><span>El DIF valida, decide y deja registro.</span></a></li></ol></div>
+ <div class="story"><h2>Un caso, de principio a fin</h2><ol><li>Una familia no puede trasladar a una persona con movilidad reducida.</li><li>Lo cuenta por chat o lo registra un promotor.</li><li>La IA identifica la necesidad y explica por qué.</li><li>El sistema encuentra reportes parecidos en la misma localidad.</li><li>Una persona del DIF revisa y valida, pide información o descarta.</li><li>Queda el registro: responsable, fecha y justificación.</li></ol>
+ <div class="row"><button type="button" class="btn" id="home-caso">Probar este recorrido ahora</button><span class="note">Con datos sintéticos.</span></div></div>
  <div class="rules"><div><b>La IA prepara</b><span>Ordena lo que la persona cuenta y se abstiene si no tiene fuente.</span></div><div><b>Una persona decide</b><span>Nada se aprueba, asigna ni ejecuta solo.</span></div><div><b>Sin promesas</b><span>No ofrece traslados, citas ni plazos que el DIF no haya confirmado.</span></div></div>
 </section>
 
@@ -519,7 +513,7 @@ dl.ev{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.82rem;
  </div>
 </div>
 <footer class="foot">
-  <p class="note">Contacto del DIF Huixquilucan (dato público): 55 8284 1740, de lunes a jueves de 9:00 a 17:00 y viernes de 9:00 a 15:00. Este prototipo no está conectado al DIF ni asigna traslados, unidades, brigadas o citas. Los requisitos marcados como ejemplo no son oficiales y deben verificarse con el DIF. Hecho por el Equipo 3, HackathonIA UTEL.</p>
+  <p class="note">Contacto del DIF Huixquilucan (dato público): 55 8284 1740, de lunes a jueves de 9:00 a 17:00 y viernes de 9:00 a 15:00. Este prototipo no está conectado al DIF ni asigna traslados, brigadas o citas. Los requisitos marcados como ejemplo no son oficiales. Hecho por el Equipo 3, HackathonIA UTEL.</p>
 </footer>
 </main></div>
 <style>
