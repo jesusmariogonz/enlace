@@ -680,7 +680,7 @@ async function send(text){text=text.trim();if(!text||S.busy||S.confirmed)return;
  S.ficha=r.ficha;S.faltan=r.faltan;S.listo=r.listo;S.emerg=S.emerg||r.emergencia;S.busy=false;botSay(r.respuesta);await getTts();renderAll()}
 function confirmCase(){const f=S.ficha;const folio='EC-DEMO-'+String(S.seq++).padStart(4,'0');
  const k={id:'c'+Date.now(),folio,canal:'Digital',srv:f.servicio_id,loc:val(f.localidad)||'por confirmar',rol:f.rol,nec:val(f.necesidad)||'por confirmar',acc:f.accesibilidad,ok:f.requisitos_confirmados,pend:f.requisitos_pendientes,estado:'Pendiente de revisión',prio:'Sin definir',creado:now(),orig:S.msgs.filter(m=>m.who==='me').map(m=>m.text),hist:[],via:S.mode};
- S.cases.unshift(k);S.sel=k.id;S.confirmed=true;S.folio=folio;renderAll();
+ S.cases.unshift(k);S.sel=k.id;S.confirmed=true;S.folio=folio;remotePost(k);renderAll();
  const w=$('#sumwrap');w.replaceChildren(h('div',{class:'sum done'},h('div',{class:'note'},'Su número de folio (demostración)'),h('div',{class:'folio'},folio),h('p',null,'Esto es un pre-registro de demostración. No es una solicitud formal ni aprueba ningún apoyo.'),h('ol',{style:'text-align:left;margin:8px auto;max-width:460px;padding-left:20px'},h('li',null,'Guarde este folio.'),h('li',null,'Una persona del DIF revisa lo que usted contó.'),h('li',null,'Si falta algo, el DIF decide cómo pedírselo.'),h('li',null,'También puede acudir en persona o con una promotora o promotor comunitario.')),h('p',{class:'note'},'En esta demostración no se contactará a nadie.'),
   h('div',{class:'row',style:'justify-content:center'},h('button',{type:'button',class:'btn',onclick:()=>show('panel')},'Verla en el Panel DIF'),h('button',{type:'button',class:'btn ghost',onclick:reset},'Nueva solicitud'))))}
 function reset(){S.msgs=[];S.ficha=blank();S.faltan=[];S.listo=false;S.emerg=false;S.confirmed=false;start();renderAll()}
@@ -702,7 +702,7 @@ function docs(){const c=CATBY[$('#p-srv').value],w=$('#p-docs');w.replaceChildre
  else{$('#p-docs-note').textContent='Los requisitos de este servicio los confirma una persona del DIF.'}}
 function renderQueue(){try{localStorage.setItem("ec_q",JSON.stringify(S.queue))}catch(e){}$('#qn').textContent=S.queue.length;const q=$('#ql');q.replaceChildren(...S.queue.map(k=>h('li',null,h('b',null,CATBY[k.srv].nombre),h('div',{class:'note'},k.loc+' · guardado '+k.creado+' · pendiente de enviar'))));
  $('#dot').className='dot'+(S.online?'':' off');$('#nettxt').textContent=S.online?'Con conexión':'Sin conexión';$('#offsw').checked=!S.online}
-function deliver(k){if(S.synced.has(k.lid))return false;S.synced.add(k.lid);const{lid,...c}=k;c.id='p'+lid;c.folio='EC-DEMO-'+String(S.seq++).padStart(4,'0');c.estado='Pendiente de revisión';c.prio='Sin definir';c.hist=[];S.cases.unshift(c);S.last=k;return true}
+function deliver(k){if(S.synced.has(k.lid))return false;S.synced.add(k.lid);const{lid,...c}=k;c.id='p'+lid;c.folio='EC-DEMO-'+String(S.seq++).padStart(4,'0');c.estado='Pendiente de revisión';c.prio='Sin definir';c.hist=[];S.cases.unshift(c);remotePost(c);S.last=k;return true}
 function flush(){const n=S.queue.length;if(!n){$('#sync-msg').textContent='No hay nada pendiente.';return}
  if(!S.online){$('#sync-msg').textContent='Sigue sin conexión. Las solicitudes permanecen guardadas en el teléfono.';return}
  const items=S.queue.splice(0);let ok=0;items.forEach(k=>{if(deliver(k))ok++});$('#sync-msg').textContent=`Enviadas ${ok} de ${n}. El Panel DIF ya las muestra.`;renderQueue()}
@@ -969,6 +969,18 @@ function initCom(){const sl=[$('#c-addl'),$('#c-rl')];sl.forEach(s=>GRID.flat().
   if(!id){m.textContent='No pude clasificarlo: quedaría "por revisar" por una persona.';const bx=$('#c-addx');if(bx)bx.replaceChildren()}else{R.push({id:'u'+R.length,loc:$('#c-addl').value,need:id,w:12,text:t,via:'WhatsApp'});m.textContent=`Clasificado como "${NB[id].n}" (${via}) y agregado.`;const tx=t,lc=$('#c-addl').value;$('#c-addt').value='';renderCom();addExplain(tx,id,via,lc)}b.disabled=false})}
 initCom();
 
+/* ---------- Casos reales compartidos (servidor + WhatsApp de prueba) ---------- */
+async function remotePost(k){try{await fetch('/api/cases',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:k.id,canal:k.canal,srv:k.srv,loc:k.loc,rol:k.rol,nec:k.nec,acc:k.acc,ok:k.ok,pend:k.pend})})}catch(e){}}
+async function pullRemote(){try{const r=await fetch('/api/cases',{cache:'no-store'});if(!r.ok)return;const j=await r.json();S.live=true;let n=0;
+ (j.cases||[]).slice().reverse().forEach(c=>{if(S.cases.some(x=>x.id===c.id))return;c.remote=true;c.acc=c.acc||[];c.ok=c.ok||[];c.pend=c.pend||[];c.hist=c.hist||[];S.cases.unshift(c);n++});
+ const lv=$('#live');if(lv)lv.textContent='En vivo: aquí llegan los mensajes reales del WhatsApp de prueba y del chat web, desde cualquier dispositivo.';if(n)renderPanel()}catch(e){}}
+$('#tiles').before(h('div',{id:'live',class:'note',style:'margin:0 0 8px'}));
+setInterval(()=>{if(!$('#v-panel').hidden)pullRemote()},5000);
+(async()=>{try{const r=await fetch('/api/status',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const ph=$('#v-whatsapp .phone');if(!ph)return;
+ const card=h('div',{class:'card',style:'grid-column:1/-1;margin-bottom:14px;border:2px solid '+(j.whatsapp?'var(--ok)':'var(--line)')},
+  j.whatsapp?h('div',null,h('h2',{style:'margin:0 0 6px'},'WhatsApp real de prueba ',h('span',{class:'pill ok'},'EN VIVO')),h('p',{style:'margin:0 0 6px'},'Escriba «hola» a este número de prueba'+(j.number?': '+String(j.number):'')+'. Su caso aparece en el Panel DIF.'),h('p',{class:'note',style:'margin:0'},'Número de prueba del Equipo 3. No es del DIF y no hay conexión con sus sistemas. La IA prepara; una persona decide.')):h('p',{class:'note',style:'margin:0'},'WhatsApp real: todavía no está conectado en esta versión; abajo se ve la simulación.'));
+ (ph.closest('.grid2')||ph.parentElement).before(card)}catch(e){}})();
+
 /* ---------- Iteración 3: explicabilidad, comparación y recorrido ---------- */
 function addExplain(t,id,via,loc){let w=$('#c-addx');if(!w){w=h('div',{id:'c-addx','aria-live':'polite'});$('#c-addm').after(w)}
  const re=new RegExp(RX[id].source,'gi'),hits=[...new Set((t.match(re)||[]).map(x=>x.toLowerCase()))];
@@ -1049,7 +1061,7 @@ const VIEWS2=['inicio','whatsapp','persona','promotor','descubrir','priorizar','
 show=function(v){v=ALIAS[v]||v;if(!VIEWS2.includes(v))v='inicio';
  VIEWS2.forEach(a=>{$('#v-'+a).hidden=a!==v});
  document.querySelectorAll('[data-v]').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(v==='panel')renderPanel();if(v==='whatsapp')renderWA();if(['descubrir','priorizar','intervenciones'].includes(v))renderCom();
+ if(v==='panel'){renderPanel();pullRemote()}if(v==='whatsapp')renderWA();if(['descubrir','priorizar','intervenciones'].includes(v))renderCom();
  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);window.scrollTo(0,0)};
 document.title='Enlace Claro · DIF Huixquilucan';
 /* ===== Reiniciar ===== */
