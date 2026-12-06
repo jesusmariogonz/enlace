@@ -178,11 +178,39 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
   </div>
 </aside>
 <main class="stage" id="stage">
+<style>
+.cyc{margin:0 0 18px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.cyc h2{font-size:1.15rem;margin:0 0 4px}
+.cyc ol{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cyc li{position:relative;background:var(--tint);border-radius:12px;padding:10px 12px;min-height:84px}
+.cyc ol li{display:block!important;padding:10px 12px!important}.cyc ol li>span{display:block!important;margin:0!important}.cyc li b{display:block!important;margin-bottom:4px;font-family:var(--display);color:var(--brand);letter-spacing:.04em;font-size:.86rem;text-transform:uppercase}
+.cyc li span{font-size:.84rem;color:var(--muted)}
+.cyc li:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--brand);font-weight:700;z-index:1}
+.story{margin:0 0 18px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.story h2{font-size:1.15rem;margin:0 0 10px}
+.story ol{margin:0 0 12px;padding-left:20px;display:grid;gap:4px}
+@media (max-width:860px){.cyc ol{grid-template-columns:1fr}.cyc li{min-height:0}.cyc li::after{display:none}}
+.stp{list-style:none;margin:8px 0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
+.stp li{font-size:.74rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--surface)}
+.stp li.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand);font-weight:700}
+.stp li.done{border-color:var(--ok);color:var(--ok)}
+.dj{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:6px 0;font-size:.86rem}.dj dt{color:var(--muted)}.dj dd{margin:0;overflow-wrap:anywhere}
+.axp{border:2px solid var(--brand);border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--surface)}
+.axp dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:8px 0}.axp dt{color:var(--muted);font-size:.84rem}.axp dd{margin:0;overflow-wrap:anywhere}
+.axp mark{background:#FFE9A8;padding:0 3px;border-radius:3px}
+.cmpg{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:860px){.cmpg{grid-template-columns:1fr}}
+.cmpr{display:grid;grid-template-columns:minmax(90px,130px) 1fr 1fr 64px;gap:6px 10px;align-items:center;margin-top:10px;font-size:.88rem}
+.cmpr .bar2{height:12px;border-radius:3px;background:var(--brand)}.cmpr .bar2.b{background:#E8A21A}
+</style>
 <section id="v-inicio">
  <div class="home-hero"><p class="kick">Hackatón IA · Reto DIF Huixquilucan</p>
   <h1>Lo que nadie ha pedido todavía, <em>también cuenta</em>.</h1>
   <p class="lead">Una sola ruta para que las necesidades de las personas mayores y de quienes las cuidan lleguen a quien puede atenderlas: escuchadas, entendidas y con una persona del DIF decidiendo.</p>
   <div class="row"><button type="button" class="btn" id="home-demo">▶ Ver la demo de 5 minutos</button><a class="lnk" href="#whatsapp">Empezar por el primer canal</a></div></div>
+ <div class="cyc"><h2>Las necesidades que no llegan al sistema también importan.</h2><p class="note" style="margin:0">Enlace Claro conecta a personas, familias y promotores con el DIF y convierte reportes dispersos en señales para decidir. Cinco pasos, siempre con una persona del DIF al final.</p>
+ <ol><li><b>Escuchar</b><span>Chat, WhatsApp o promotor capturan lo que la gente cuenta.</span></li><li><b>Comprender</b><span>La IA ordena el reporte y dice qué tan segura está.</span></li><li><b>Descubrir</b><span>Encuentra reportes parecidos y dónde se concentran.</span></li><li><b>Priorizar</b><span>Muestra qué crece, con evidencia y límites.</span></li><li><b>Actuar</b><span>El DIF valida, decide y deja registro.</span></li></ol></div>
+ <div class="story"><h2>Un caso, una comunidad, una decisión</h2><ol><li>Una familia necesita trasladar a una persona con movilidad reducida.</li><li>Lo cuenta por chat o lo registra un promotor, aun sin internet.</li><li>La IA identifica la necesidad y explica por qué, con lo que falta saber.</li><li>El sistema encuentra reportes parecidos en la misma localidad.</li><li>Una persona del DIF revisa la evidencia y valida, pide información o descarta.</li><li>La decisión queda registrada con responsable, fecha y justificación.</li></ol>
+ <div class="row"><button type="button" class="btn" id="home-caso">Probar este recorrido ahora</button><span class="note">Datos sintéticos. La IA propone; no aprueba apoyos ni asigna recursos.</span></div></div>
  <ol class="pillars">
   <li><a href="#whatsapp"><span class="num">01</span><span><b>Escuchar y comprender</b><span class="d">WhatsApp, chat web y promotores comunitarios reciben lo que la gente cuenta con sus palabras, aun sin internet. La IA entiende y arma la solicitud.</span></span><span class="ar">→</span></a></li>
   <li><a href="#descubrir"><span class="num">02</span><span><b>Descubrir</b><span class="d">Los reportes se agrupan por significado para ver qué necesidades crecen y en qué localidades.</span></span><span class="ar">→</span></a></li>
@@ -659,7 +687,7 @@ async function send(text){text=text.trim();if(!text||S.busy||S.confirmed)return;
 function confirmCase(){const f=S.ficha;const folio='EC-DEMO-'+String(S.seq++).padStart(4,'0');
  const k={id:'c'+Date.now(),folio,canal:'Digital',srv:f.servicio_id,loc:val(f.localidad)||'por confirmar',rol:f.rol,nec:val(f.necesidad)||'por confirmar',acc:f.accesibilidad,ok:f.requisitos_confirmados,pend:f.requisitos_pendientes,estado:'Pendiente de revisión',prio:'Sin definir',creado:now(),orig:S.msgs.filter(m=>m.who==='me').map(m=>m.text),hist:[],via:S.mode};
  S.cases.unshift(k);S.sel=k.id;S.confirmed=true;S.folio=folio;renderAll();
- const w=$('#sumwrap');w.replaceChildren(h('div',{class:'sum done'},h('div',{class:'note'},'Su número de folio (demostración)'),h('div',{class:'folio'},folio),h('p',null,'Una persona del DIF revisará su solicitud. Esto es una demostración y no se contactará a nadie.'),
+ const w=$('#sumwrap');w.replaceChildren(h('div',{class:'sum done'},h('div',{class:'note'},'Su número de folio (demostración)'),h('div',{class:'folio'},folio),h('p',null,'Esto es un pre-registro de demostración. No es una solicitud formal ni aprueba ningún apoyo.'),h('ol',{style:'text-align:left;margin:8px auto;max-width:460px;padding-left:20px'},h('li',null,'Guarde este folio.'),h('li',null,'Una persona del DIF revisa lo que usted contó.'),h('li',null,'Si falta algo, el DIF decide cómo pedírselo.'),h('li',null,'También puede acudir en persona o con una promotora o promotor comunitario.')),h('p',{class:'note'},'En esta demostración no se contactará a nadie.'),
   h('div',{class:'row',style:'justify-content:center'},h('button',{type:'button',class:'btn',onclick:()=>show('panel')},'Verla en el Panel DIF'),h('button',{type:'button',class:'btn ghost',onclick:reset},'Nueva solicitud'))))}
 function reset(){S.msgs=[];S.ficha=blank();S.faltan=[];S.listo=false;S.emerg=false;S.confirmed=false;start();renderAll()}
 function start(){botSay('Hola, soy Enlace Claro. Cuénteme con sus palabras qué necesita. No hace falta saber cómo se llama el trámite. También puede hablarme por voz si el micrófono está disponible.')}
@@ -860,7 +888,7 @@ async function explain(x,box){box.textContent='Redactando…';const s=await getS
  let t;try{if(!s)throw 0;const o=await s(`Redacta en español claro, máximo 70 palabras y sin formato, un hallazgo para una persona responsable del DIF. Usa SOLO estos datos: ${JSON.stringify(facts)}. No inventes cifras, causas, servicios ni recursos disponibles. Aclara que son datos sintéticos de demostración y que decide una persona.`,{cache:false,modelTier:'quick'});t=(o.text||'').trim().slice(0,600);if(!t)throw 0}
  catch(e){t=`En ${x.l} hubo ${x.c} reportes de "${x.n.n}" en las últimas 4 semanas (antes ${x.p}), el ${x.share}% de los reportes de la localidad. Son datos sintéticos de demostración; decide una persona del DIF.`}
  box.textContent=t}
-function dec(x,v){C.dec[x.key]={v,t:now()};C.log.unshift(`${now()} · Responsable DIF (simulado): "${v}" · ${shortLoc(x.l)} / ${x.n.short} (${x.c} reportes)`);renderCom()}
+function dec(x,v,just){C.dec[x.key]={v,t:now(),just:(just||'').slice(0,160)};C.log.unshift(`${now()} · Responsable DIF (simulado): "${v}" · ${shortLoc(x.l)} / ${x.n.short} (${x.c} reportes)${just?' · Justificación: '+just.slice(0,160):''}`);renderCom()}
 function comLog(){$('#c-log').replaceChildren(...(C.log.length?C.log.map(t=>h('li',null,t)):[h('li',{class:'note'},'Aún no hay decisiones. Cada recomendación aceptada, rechazada o con información pendiente queda aquí con fecha.')]))}
 const NUEVAS=[['movilidad','Ya no tenemos cómo sacar a mi suegra a sus revisiones'],['movilidad','Mi tío está en cama y no hay quien lo lleve al hospital'],['movilidad','Los camiones no llegan hasta donde vivimos y los viejitos se quedan encerrados'],
 ['psico','Desde hace meses no tengo ganas de nada'],['psico','Mi niña llora todo el tiempo y ya no sabemos qué hacer'],['psico','Hay muchos jóvenes desanimados por aquí'],
@@ -915,10 +943,14 @@ function comRecs(){const w=$('#c-rec'),L=recList();if(!L.length){w.replaceChildr
   const otras=GRID.flat().filter(l=>l!==x.l&&R.filter(r=>r.loc===l&&r.need===x.n.id&&r.w>=9).length>=4).map(shortLoc);
   const ev=h('details',null,h('summary',{class:'note',style:'cursor:pointer'},'Ver evidencia y límites'),h('dl',{class:'ev'},h('dt',null,'Evidencia'),h('dd',null,`${x.c} reportes recientes (semanas 9–12) frente a ${x.p} previos (5–8). Datos sintéticos.`),h('dt',null,'Localidades'),h('dd',null,[shortLoc(x.l),...otras].join(', ')),h('dt',null,'Confianza'),h('dd',null,conf(x.c)+' (según el volumen; no es una probabilidad)'),h('dt',null,'Límites'),h('dd',null,'Es una señal para investigar: no mide cuántas personas lo necesitan ni prueba una causa.')));
   let act;
-  if(!d)act=h('div',{class:'row'},h('button',{type:'button',class:'btn small',onclick:()=>dec(x,'Aceptada para evaluación')},'Aceptar para evaluar'),h('button',{type:'button',class:'btn ghost small',onclick:()=>dec(x,'Falta información')},'Pedir más información'),h('button',{type:'button',class:'btn ghost small',onclick:()=>dec(x,'Rechazada')},'Rechazar'));
-  else{const cur=d.st||d.v;act=h('div',null,h('span',{class:'pill '+(d.v==='Rechazada'?'bad':d.v==='Falta información'?'warn':'ok')},cur),' ',h('span',{class:'note'},d.t));
-   if(d.v==='Aceptada para evaluación'){const st=h('select',null,...STATES.map(s=>h('option',{value:s,selected:cur===s},s))),ar=h('select',null,...AREAS.map(s=>h('option',{value:s,selected:(d.area||AREAS[0])===s},s))),pp=h('input',{type:'number',min:0,max:999,value:d.ppl||0}),rs=h('input',{type:'text',maxlength:120,value:d.res||'',placeholder:'Resultado u observación'});
-    act.append(h('div',{class:'mng'},h('div',null,h('label',null,'Estado'),st),h('div',null,h('label',null,'Área responsable (ejemplo)'),ar),h('div',null,h('label',null,'Personas atendidas (simulado)'),pp),h('div',null,h('label',null,'Resultado'),rs)),h('div',{class:'row',style:'margin-top:6px'},h('button',{type:'button',class:'btn small',onclick:()=>{d.st=st.value;d.area=ar.value;d.ppl=Math.max(0,Math.min(999,parseInt(pp.value)||0));d.res=rs.value.slice(0,120);d.t=now();C.log.unshift(`${now()} · Responsable DIF (simulado): estado "${d.st}" · área: ${d.area} · ${shortLoc(x.l)} / ${x.n.short}${d.st==='Concluida'?' · personas atendidas (simulado): '+d.ppl:''}`);renderCom()}},'Guardar avance')))}}
+  if(!d){const jx=h('input',{type:'text',maxlength:160,placeholder:'Justificación de la decisión (recomendada)','aria-label':'Justificación de la decisión',style:'width:100%;margin:6px 0'});
+   act=h('div',null,h('div',{class:'note'},'Estado: hallazgo detectado, pendiente de validación por una persona del DIF.'),jx,h('div',{class:'row'},h('button',{type:'button',class:'btn small',onclick:()=>dec(x,'Aceptada para evaluación',jx.value)},'Validar y aceptar para evaluar'),h('button',{type:'button',class:'btn ghost small',onclick:()=>dec(x,'Falta información',jx.value)},'Pedir más información'),h('button',{type:'button',class:'btn ghost small',onclick:()=>dec(x,'Rechazada',jx.value)},'Descartar')))}
+  else{const cur=d.st||d.v;const STP=['Hallazgo identificado','Validación del DIF','En evaluación','En planeación','En ejecución','Resultado documentado'],ix={'Falta información':1,'Aceptada para evaluación':2,'En planeación':3,'En ejecución':4,'Concluida':5}[cur];
+   act=h('div',null,h('span',{class:'pill '+(d.v==='Rechazada'?'bad':d.v==='Falta información'?'warn':'ok')},d.v==='Rechazada'?'Descartada':cur),' ',h('span',{class:'note'},d.t),
+    d.v==='Rechazada'?h('p',{class:'note',style:'margin:6px 0'},'Descartada por una persona del DIF. Queda en la bitácora con su justificación.'):h('ol',{class:'stp','aria-label':'Avance del seguimiento'},...STP.map((t,i)=>h('li',{class:i<ix?'done':i===ix?'on':''},t))),
+    h('dl',{class:'dj'},h('dt',null,'Hallazgo de origen'),h('dd',null,`${x.c} reportes recientes de «${x.n.short}» en ${shortLoc(x.l)}`),h('dt',null,'Justificación'),h('dd',null,d.just||'Sin justificación registrada'),...(d.resp?[h('dt',null,'Responsable'),h('dd',null,d.resp)]:[]),...(d.rev?[h('dt',null,'Fecha de revisión'),h('dd',null,d.rev)]:[]),...(d.pob?[h('dt',null,'Población objetivo'),h('dd',null,d.pob)]:[])));
+   if(d.v==='Aceptada para evaluación'){const st=h('select',null,...STATES.map(s=>h('option',{value:s,selected:cur===s},s))),ar=h('select',null,...AREAS.map(s=>h('option',{value:s,selected:(d.area||AREAS[0])===s},s))),pp=h('input',{type:'number',min:0,max:999,value:d.ppl||0}),rs=h('input',{type:'text',maxlength:120,value:d.res||'',placeholder:'Resultado u observación'}),rp=h('input',{type:'text',maxlength:60,value:d.resp||'',placeholder:'Nombre o puesto (ejemplo)'}),rv=h('input',{type:'date',value:d.rev||''}),pb=h('input',{type:'text',maxlength:80,value:d.pob||'',placeholder:'Ej. personas mayores con movilidad reducida'});
+    act.append(h('div',{class:'mng'},h('div',null,h('label',null,'Estado'),st),h('div',null,h('label',null,'Área responsable (ejemplo)'),ar),h('div',null,h('label',null,'Personas atendidas (simulado)'),pp),h('div',null,h('label',null,'Responsable'),rp),h('div',null,h('label',null,'Fecha de revisión'),rv),h('div',null,h('label',null,'Población objetivo'),pb),h('div',null,h('label',null,'Resultado'),rs)),h('div',{class:'row',style:'margin-top:6px'},h('button',{type:'button',class:'btn small',onclick:()=>{d.st=st.value;d.area=ar.value;d.ppl=Math.max(0,Math.min(999,parseInt(pp.value)||0));d.res=rs.value.slice(0,120);d.resp=rp.value.slice(0,60);d.rev=rv.value;d.pob=pb.value.slice(0,80);d.t=now();C.log.unshift(`${now()} · Responsable DIF (simulado): estado "${d.st}" · área: ${d.area} · ${shortLoc(x.l)} / ${x.n.short}${d.st==='Concluida'?' · personas atendidas (simulado): '+d.ppl:''}`);renderCom()}},'Guardar avance')))}}
   return h('div',{class:'rec'},h('h3',null,`${shortLoc(x.l)}: ${x.n.n}`),h('div',{class:'note'},`${x.c} reportes en 4 semanas (antes ${x.p}) · ${x.share}% de los reportes de la localidad`),h('ul',null,...x.n.act.map(a=>h('li',null,a))),ev,act,
    h('div',{class:'row',style:'margin-top:8px'},h('button',{type:'button',class:'btn ghost small',onclick:async()=>{box.hidden=false;await explain(x,box)}},'Explicar con IA')),box)}))}
 function comFun(){const all=recList(true),dl=Object.values(C.dec),ac=dl.filter(d=>d.v==='Aceptada para evaluación'),ex=ac.filter(d=>d.st==='En ejecución'||d.st==='Concluida'),co=ac.filter(d=>d.st==='Concluida'),pp=co.reduce((s,d)=>s+(d.ppl||0),0);
@@ -940,8 +972,38 @@ function initCom(){const sl=[$('#c-addl'),$('#c-rl')];sl.forEach(s=>GRID.flat().
  $('#c-addf').addEventListener('submit',async e=>{e.preventDefault();const t=$('#c-addt').value.trim(),m=$('#c-addm'),b=$('#c-addb');if(!t)return;b.disabled=true;m.textContent='Clasificando…';
   let id=null,via='IA';try{const s=await getSample();if(!s)throw 0;const o=await s(`Clasifica este reporte comunitario en UNA necesidad: ${NEEDS.map(n=>n.id+' ('+n.n+')').join('; ')}. Reporte: "${t.replace(/"/g,"'")}". Responde SOLO el id.`,{cache:false,modelTier:'quick'});id=((o.text||'').match(/[a-z]+/g)||[]).find(x=>NB[x])||null}catch(err){id=null}
   if(!id){id=clsBase(t);via='reglas simples'}
-  if(!id){m.textContent='No pude clasificarlo: quedaría "por revisar" por una persona.'}else{R.push({id:'u'+R.length,loc:$('#c-addl').value,need:id,w:12,text:t,via:'WhatsApp'});m.textContent=`Clasificado como "${NB[id].n}" (${via}) y agregado.`;$('#c-addt').value='';renderCom()}b.disabled=false})}
+  if(!id){m.textContent='No pude clasificarlo: quedaría "por revisar" por una persona.';const bx=$('#c-addx');if(bx)bx.replaceChildren()}else{R.push({id:'u'+R.length,loc:$('#c-addl').value,need:id,w:12,text:t,via:'WhatsApp'});m.textContent=`Clasificado como "${NB[id].n}" (${via}) y agregado.`;const tx=t,lc=$('#c-addl').value;$('#c-addt').value='';renderCom();addExplain(tx,id,via,lc)}b.disabled=false})}
 initCom();
+
+/* ---------- Iteración 3: explicabilidad, comparación y recorrido ---------- */
+function addExplain(t,id,via,loc){let w=$('#c-addx');if(!w){w=h('div',{id:'c-addx','aria-live':'polite'});$('#c-addm').after(w)}
+ const re=new RegExp(RX[id].source,'gi'),hits=[...new Set((t.match(re)||[]).map(x=>x.toLowerCase()))];
+ const conf=hits.length>=2?'Alta: varias palabras del mensaje apuntan a esta necesidad':hits.length===1?'Media: una palabra apunta a esta necesidad':'Baja: el mensaje no trae palabras claras de esta necesidad';
+ const falta=[];if(!/\b(mi|su|mis|sus)\s+(mam|pap|abuel|t[ií]|espos|hij|vecin|herman|suegr|madre|padre)/i.test(t))falta.push('quién es la persona afectada y cuántos años tiene');if(!/desde|hace|hoy|ayer|años|meses/i.test(t))falta.push('desde cuándo ocurre');falta.push('si ya recibe algún apoyo');
+ const sim=R.filter(r=>r.loc===loc&&r.need===id&&r.w>=9),ex=sim.filter(r=>r.text&&r.text!==t).slice(0,2);
+ const hall=recList(true).find(x=>x.l===loc&&x.n.id===id);
+ const pre=t.split(re),parts=[];let i=0;const mm=[...t.matchAll(re)];let last=0;mm.forEach(m=>{parts.push(t.slice(last,m.index));parts.push(h('mark',null,m[0]));last=m.index+m[0].length});parts.push(t.slice(last));
+ w.replaceChildren(h('div',{class:'axp'},h('b',null,'Cómo llegó la IA a esta clasificación'),h('dl',null,
+  h('dt',null,'Categoría sugerida'),h('dd',null,NB[id].n+' ('+via+')'),
+  h('dt',null,'Confianza'),h('dd',null,conf+'. No es una probabilidad medida; la medición con casos etiquetados está en «para el equipo y el jurado».'),
+  h('dt',null,'Evidencia en el texto'),h('dd',null,...(hits.length?parts:['Sin palabras claves; la IA se apoyó en el sentido general del mensaje.'])),
+  h('dt',null,'Qué falta saber'),h('dd',null,falta.join('; ')+'.'),
+  h('dt',null,'Reportes parecidos'),h('dd',null,`${sim.length} reportes recientes de esta necesidad en ${shortLoc(loc)}`+(ex.length?': «'+ex.map(r=>r.text).join('» · «')+'»':'')+'. Se cuentan reportes, no se mide cuántas personas lo viven.'),
+  h('dt',null,'Validación humana'),h('dd',null,'Siempre. Una persona del DIF confirma antes de cualquier decisión.')),
+  hall?h('div',{class:'row'},h('span',{class:'pill warn'},'Ya forma un hallazgo para revisar'),h('button',{type:'button',class:'btn small',onclick:()=>{C.need=id;C.loc=loc;show('intervenciones');go('#c-rec')}},'Ver la recomendación y decidir')):h('p',{class:'note',style:'margin:0'},'Todavía no alcanza para un hallazgo: se necesitan al menos 4 reportes recientes en la misma localidad.')))}
+document.addEventListener('DOMContentLoaded',function(){const card=h('div',{class:'card',id:'c-cmp',style:'margin-bottom:16px'});
+ const LO=[['*','Todo el municipio'],...GRID.flat().map(l=>[l,shortLoc(l)])],PE=[['5-8','Semanas 5 a 8 (antes)'],['9-12','Semanas 9 a 12 (reciente)']];
+ const mk=(n,l,p)=>{const a=h('select',{'aria-label':'Localidad '+n},...LO.map(([v,t])=>h('option',{value:v,selected:v===l},t))),b=h('select',{'aria-label':'Periodo '+n},...PE.map(([v,t])=>h('option',{value:v,selected:v===p},t)));return{a,b}};
+ const A=mk('A','*','5-8'),B=mk('B','*','9-12'),out=h('div');
+ const cnt=(sel,n)=>{const[w1,w2]=sel.b.value.split('-').map(Number);return R.filter(r=>r.need===n&&(sel.a.value==='*'||r.loc===sel.a.value)&&inW(r,w1,w2)).length};
+ function draw(){const rows=NEEDS.map(n=>({n,a:cnt(A,n.id),b:cnt(B,n.id)})),mx=Math.max(1,...rows.flatMap(r=>[r.a,r.b]));
+  const ta=A.a.selectedOptions[0].text+' · '+A.b.selectedOptions[0].text,tb=B.a.selectedOptions[0].text+' · '+B.b.selectedOptions[0].text;
+  out.replaceChildren(h('div',{class:'cmpr'},h('b',null,'Necesidad'),h('b',null,'A: '+ta),h('b',null,'B: '+tb),h('b',null,'Cambio'),...rows.flatMap(r=>[h('span',null,r.n.short),h('div',null,h('div',{class:'bar2',style:`width:${r.a/mx*100}%`}),h('span',{class:'note'},r.a)),h('div',null,h('div',{class:'bar2 b',style:`width:${r.b/mx*100}%`}),h('span',{class:'note'},r.b)),h('b',null,r.b===r.a?'=':(r.b>r.a?'+':'')+(r.b-r.a))])),
+   h('p',{class:'note'},`Total A: ${rows.reduce((s,r)=>s+r.a,0)} reportes · Total B: ${rows.reduce((s,r)=>s+r.b,0)} reportes. Son reportes sintéticos de demostración: no miden cuántas personas tienen cada necesidad, y una diferencia pequeña puede ser coincidencia.`))}
+ [A.a,A.b,B.a,B.b].forEach(e=>e.onchange=draw);
+ card.append(h('h2',null,'Comparar periodos y localidades ',h('span',{class:'note'},'planeación')),h('p',{class:'note',style:'margin-top:0'},'Elija dos combinaciones para ver cómo cambian las necesidades reportadas. Por ejemplo, una localidad antes y ahora, o dos localidades en el mismo periodo.'),h('div',{class:'cmpg'},h('div',null,h('b',null,'A'),h('div',{class:'row'},A.a,A.b)),h('div',null,h('b',null,'B'),h('div',{class:'row'},B.a,B.b))),out);
+ const anchor=$('#c-heat').closest('.card');anchor.after(card);draw()});
+$('#home-caso').onclick=()=>{const x=recList(true).find(y=>y.n.id==='movilidad')||recList(true)[0];show('descubrir');setTimeout(()=>{if(x)$('#c-addl').value=x.l;$('#c-addt').value='Mi papá usa andadera y no tenemos transporte para llevarlo a su cita con el doctor';go('#c-addf');$('#c-addb').click()},200)};
 
 start();initPromotor();renderQueue();renderAll();
 
