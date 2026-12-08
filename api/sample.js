@@ -3,7 +3,7 @@ const bad={};
 async function call(model,prompt,token,signal){
   const r=await fetch('https://ai-gateway.vercel.sh/v1/chat/completions',{method:'POST',signal,
     headers:{'content-type':'application/json',authorization:'Bearer '+token,'x-vercel-oidc-token':token},
-    body:JSON.stringify({model,messages:[{role:'user',content:prompt}],temperature:0.2,max_tokens:900})});
+    body:JSON.stringify({model,messages:[{role:'user',content:prompt}],temperature:0.2,max_tokens:model===MODELS[0]?1200:4000})});
   if(!r.ok){let d='';try{d=(await r.text()).slice(0,200)}catch(e){}throw new Error(model+' '+r.status+' '+d)}
   const j=await r.json();const t=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
   if(!t)throw new Error('vacio');return t;

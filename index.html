@@ -1007,7 +1007,7 @@ function renderChat(){const c=$('#chat');c.replaceChildren(...S.msgs.map(m=>{con
  if(m.who==='bot'&&tts.obj)b.append(h('button',{type:'button',class:'spk',onclick:()=>tts.obj.speak(m.text,{language:'es'}).catch(()=>{})},'Escuchar'));return b}));
  if(S.busy)c.append(h('div',{class:'bub bot'},'Escribiendo…'));c.scrollTop=c.scrollHeight;
  $('#emerg').hidden=!S.emerg;$('#go').disabled=S.busy;
- const wm=$('#wa-mode');if(wm)wm.textContent=S.msgs.length<=1?'la IA responde al escribir':(S.mode==='ia'?'IA conectada':'respaldo por reglas');const m=$('#mode');m.textContent=S.mode==='ia'?'IA conectada':'Reglas simples (sin IA)'+(S.aiErr?' · '+S.aiErr:'');m.className='pill '+(S.mode==='ia'?'info':'warn')}
+ const wm=$('#wa-mode');if(wm)wm.textContent=S.msgs.length<=1?'la IA responde al escribir':(S.mode==='ia'?'IA conectada':'respaldo por reglas'+(S.aiErr?' ['+String(S.aiErr).slice(0,40)+']':''));const m=$('#mode');m.textContent=S.mode==='ia'?'IA conectada':'Reglas simples (sin IA)'+(S.aiErr?' · '+S.aiErr:'');m.className='pill '+(S.mode==='ia'?'info':'warn')}
 function val(v){return v&&v!=='por confirmar'?v:null}
 function renderFicha(){const f=S.ficha,c=f.servicio_id?CATBY[f.servicio_id]:null;const tbc=h('span',{class:'tbc'},'Por confirmar');
  const rows=[['Quién escribe',val(f.rol)?({persona:'La propia persona',familiar:'Un familiar',cuidador:'Su cuidador o cuidadora',promotor:'Promotor comunitario'})[f.rol]:null],
@@ -1607,9 +1607,9 @@ var KB="COMUNIA (Community Intelligence Platform) es un prototipo del Equipo 3 p
 "Ciclo: Escuchar (Connect: WhatsApp simulado, chat web, promotor comunitario) -> Comprender (Intelligence: ficha estructurada, datos faltantes, hallazgos) -> Descubrir (Territory: patrones por localidad y semana, mapa) -> Actuar (Impact: Panel DIF con revisión humana, recomendaciones y bitácora).\n"+
 "No es un censo, no es un diagnóstico a distancia, no sustituye al personal del DIF, no promete apoyos, traslados, citas ni plazos, no asigna puntaje automático de urgencia.\n"+
 "Funciona hoy: chat web con ficha y datos faltantes, registro de promotor sin conexión, clasificación y patrones, hallazgos con evidencia y límites, panel DIF con decisión y bitácora, demo guiada de 5 minutos, presentación y repositorio de documentos.\n"+
-"Es simulación: WhatsApp (visual, sin línea real), 300 reportes sintéticos, Doña Rosa y demás personajes ficticios con imágenes generadas con IA y voz sintética. Es propuesta: piloto con indicadores, WhatsApp real y modelo de lenguaje, aviso de privacidad y consentimiento, convenio con el DIF.\n"+
+"Es simulación: el canal de WhatsApp (visual, sin línea real; su conversación sí la procesa la IA), 300 reportes sintéticos, Doña Rosa y demás personajes ficticios con imágenes generadas con IA y voz sintética. Es propuesta: piloto con indicadores, WhatsApp real y modelo de lenguaje, aviso de privacidad y consentimiento, convenio con el DIF.\n"+
 "IA: reglas para lo verificable (catálogo, requisitos, privacidad); IA para entender lenguaje cotidiano, estructurar la ficha, detectar datos faltantes, agrupar reportes parecidos y explicar hallazgos con evidencia, y abstenerse sin fuente; personas para decidir. Todo el proyecto se construyó con IA (Claude, de Anthropic, como agente de programación) bajo la dirección del equipo. Este robot responde con un modelo de IA y puede equivocarse.\n"+
-"Tecnología: sitio web único publicado en Vercel desde GitHub; funciones de servidor para IA (AI Gateway); WhatsApp Business API de Meta pendiente; síntesis de voz Piper en la demo.\n"+
+"El WhatsApp simulado y el chat web comparten el mismo motor de IA, que corre en un servicio de Vercel (AI Gateway); si la IA falla, usan reglas simples y lo indican.\nTecnología: sitio web único publicado en Vercel desde GitHub; funciones de servidor para IA (AI Gateway); WhatsApp Business API de Meta pendiente; síntesis de voz Piper en la demo.\n"+
 "Viabilidad: técnica viable en demostración; operativa requiere personal del DIF y promotores; datos de salud y discapacidad son sensibles y requieren aviso, consentimiento y revisión jurídica; costo de referencia unos US$97 al mes (plataforma US$20 y WhatsApp unos US$76.50 por 10,000 mensajes, sin IVA, tarifas de Meta vigentes desde 1-oct-2026). Fases propuestas: 0 prototipo, 1 acuerdos y validación (incluye prueba de IA frente a formulario con 12 casos), 2 piloto acotado en 1-2 localidades, 3 evaluar y decidir; duraciones estimadas, sin compromiso.\n"+
 "Validación del beneficio: no hay resultados con personas reales todavía y no se inventan. Indicadores propuestos: solicitudes completadas por distintos canales, tiempo para estructurar una solicitud, aclaraciones adicionales requeridas, calidad de clasificación y agrupación, tiempo entre recepción y primera revisión humana, acciones con responsable y resultado documentado.\n"+
 "Contexto Huixquilucan (INEGI, Censo 2020, por confirmar con la fuente): 284,965 habitantes; 9,515 con discapacidad (mucha dificultad); 25,266 con limitación. Los datos del prototipo son sintéticos y no son estadísticas del municipio.\n"+
@@ -1620,7 +1620,7 @@ var RULES="Eres el robot de COMUNIA y respondes dudas del jurado del hackatón. 
 var FAQ=[
 [/inclu|accesib|sord|ciego|ciega|discapacidad|señas|senas|lsm|voz|dictar/i,"Pensamos en varias formas de comunicarse. Hoy hay un botón Accesibilidad con letra grande, alto contraste, lectura en voz alta y aviso visual con vibración para personas sordas; el flujo es por texto y se puede dictar con la voz. Aún no hay pruebas con personas usuarias. Proponemos videos en Lengua de Señas Mexicana validados con la comunidad sorda y lectura fácil con pictogramas."],
 [/proyecto|comunia|cuéntame|cuentame|platica|plática|qué es|que es|de qué|de que|resumen|explica/i,"COMUNIA es un prototipo del Equipo 3 para el reto del DIF Huixquilucan. Muchas necesidades de personas mayores, con discapacidad y cuidadores nunca llegan a una oficina. COMUNIA las escucha (chat web, promotor o WhatsApp simulado), la IA las ordena en una ficha, agrupa reportes parecidos por localidad y semana, y una persona del DIF revisa y decide. No promete apoyos ni asigna urgencia, y todos los datos son sintéticos."],
-[/whatsapp/i,"WhatsApp es una simulación visual: no hay una línea real conectada. La integración con WhatsApp Business (API de Meta) está en la propuesta. El chat web y el promotor comunitario sí funcionan hoy."],
+[/whatsapp/i,"Sí: la conversación del WhatsApp del sitio la procesa la IA, con el mismo motor que el chat web, a través de un servicio en Vercel (si la IA no responde, cae a reglas simples y el indicador lo avisa). Lo que es simulación es el canal: no hay una línea real de WhatsApp conectada. La integración con WhatsApp Business (API de Meta) está en la propuesta."],
 [/\bia\b|inteligencia|modelo|\bai\b/i,"La IA prepara: entiende frases cotidianas, arma la ficha, detecta datos faltantes, agrupa reportes parecidos y explica hallazgos con evidencia. Las reglas cubren lo verificable y una persona del DIF decide. Hoy el chat usa reglas y el modelo de IA responde en el sitio de Vercel; no asigna urgencia ni apoyos."],
 [/costo|precio|cuesta|dinero/i,"Referencia con precios públicos: unos US$97 al mes (plataforma web US$20 y WhatsApp unos US$76.50 por 10,000 mensajes), sin IVA. Las tarifas pueden cambiar y falta capacitación y revisión jurídica."],
 [/dato|privacidad|personal|sensible/i,"Los datos de salud y discapacidad son sensibles. El prototipo usa solo datos sintéticos. Un piloto requiere aviso de privacidad, consentimiento, mínimo de datos, ocultar grupos pequeños y revisión jurídica con el DIF."],
@@ -1686,10 +1686,23 @@ var last={};
 function watch(id){var c=document.getElementById(id);if(!c)return;new MutationObserver(function(){var bots=c.querySelectorAll('.bot');var el=bots[bots.length-1];if(!el)return;var t=(el.textContent||'').replace(/\s+/g,' ').trim();if(!t||t===last[id])return;var first=last[id]===undefined;last[id]=t;if(first)return;if(S.say)speak(t);if(S.vis){fl.classList.add('on');setTimeout(function(){fl.classList.remove('on')},700);try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}}}).observe(c,{childList:true,subtree:true});var bots=c.querySelectorAll('.bot');if(bots.length)last[id]=(bots[bots.length-1].textContent||'').replace(/\s+/g,' ').trim()}
 watch('chat');watch('wa-chat');
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-function mic(inputId,formId){var i=document.getElementById(inputId);if(!i||!SR)return;var m=document.createElement('button');m.type='button';m.className='ax-mic';m.textContent='🎤 Dictar';m.setAttribute('aria-label','Dictar con la voz');var rec=null;
-m.onclick=function(){if(rec){rec.stop();return}try{rec=new SR();rec.lang='es-MX';rec.interimResults=false;rec.onresult=function(e){var t=e.results[0][0].transcript;i.value=(i.value?i.value+' ':'')+t;i.dispatchEvent(new Event('input',{bubbles:true}))};rec.onend=function(){rec=null;m.classList.remove('rec');m.textContent='🎤 Dictar'};rec.onerror=function(){rec=null;m.classList.remove('rec');m.textContent='🎤 Dictar'};rec.start();m.classList.add('rec');m.textContent='● Escuchando…'}catch(e){rec=null}};
-i.insertAdjacentElement('afterend',m)}
-mic('msg');mic('wa-in');
+function dictate(i,btn,idle,done){if(!SR)return false;var rec=null,base=i.value?i.value.replace(/\s+$/,'')+' ':'';
+ try{rec=new SR();rec.lang='es-MX';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1}catch(e){return false}
+ var txt='';
+ rec.onresult=function(e){var s='';for(var k=0;k<e.results.length;k++)s+=e.results[k][0].transcript;txt=s.trim();i.value=base+txt;i.dispatchEvent(new Event('input',{bubbles:true}))};
+ function end(){btn.classList.remove('rec');if(idle)btn.textContent=idle;btn.dataset.rec='';if(done)done(txt)}
+ rec.onend=end;rec.onerror=function(){end()};
+ try{rec.start()}catch(e){return false}
+ btn.classList.add('rec');if(idle)btn.textContent='● Escuchando… (toca para parar)';btn.dataset.rec='1';btn._rec=rec;return true}
+function mic(inputId){var i=document.getElementById(inputId);if(!i||!SR)return;var m=document.createElement('button');m.type='button';m.className='ax-mic';m.textContent='🎤 Dictar';m.setAttribute('aria-label','Dictar con la voz');
+ m.onclick=function(){if(m.dataset.rec){try{m._rec.stop()}catch(e){}return}dictate(i,m,'🎤 Dictar')};
+ var f=i.closest('form')||i.parentElement;f.insertAdjacentElement('afterend',m);m.style.margin='6px 0'}
+mic('msg');
+var wv=document.getElementById('wa-voz'),wi=document.getElementById('wa-in');
+if(wv&&wi&&SR){var w2=wv.cloneNode(true);wv.parentNode.replaceChild(w2,wv);w2.setAttribute('aria-label','Dictar un mensaje de voz');w2.title='Dictar con la voz (toca otra vez para enviar)';var idle=w2.innerHTML;
+ w2.onclick=function(e){e.preventDefault();if(w2.dataset.rec){try{w2._rec.stop()}catch(x){}return}wi.value='';
+  var ok=dictate(wi,w2,'',function(t){w2.innerHTML=idle;w2.style.background='';wi.value='';if(t){try{S.pendingVoz=true}catch(x){}try{send(t)}catch(x){}}});
+  if(ok){w2.textContent='⏹';w2.style.background='#B3402F';w2.style.color='#fff'}}}
 apply();
 })();
 </script>
