@@ -11,7 +11,7 @@ async function call(model,prompt,token,signal){
 module.exports=async(req,res)=>{
   res.setHeader('cache-control','no-store');
   if(req.method!=='GET'&&req.method!=='POST')return res.status(405).json({error:'metodo'});
-  let prompt='Responde solo la palabra OK';
+  let prompt='Responde solo la palabra OK';if(req.method==='GET'&&req.query&&req.query.q)prompt=String(req.query.q).slice(0,3000);
   if(req.method==='POST'){try{const b=typeof req.body==='string'?JSON.parse(req.body):req.body;prompt=String(b&&b.prompt||'').slice(0,12000)}catch(e){return res.status(400).json({error:'json'})}
     if(!prompt)return res.status(400).json({error:'prompt'})}
   const token=process.env.AI_GATEWAY_API_KEY||req.headers['x-vercel-oidc-token']||process.env.VERCEL_OIDC_TOKEN;
