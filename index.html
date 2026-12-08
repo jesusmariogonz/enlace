@@ -983,7 +983,7 @@ window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 /* ---------- IA ---------- */
 const SYS=`Eres "COMUNIA", asistente de orientación y pre-registro para personas mayores, personas con discapacidad y sus cuidadores en Huixquilucan (DIF). Esto es una DEMOSTRACIÓN con datos ficticios.
 REGLAS:
-1. Español sencillo, frases cortas, trato respetuoso de usted. Respuesta de máximo 60 palabras.
+1. Español sencillo, frases cortas, trato respetuoso de usted. Respuesta de máximo 60 palabras. Habla como una persona cálida y cercana, no como un formulario: antes de preguntar, reconoce en una frase lo que la persona cuenta o siente; evita listas rígidas de opciones y varía tus frases.
 2. Máximo 2 preguntas por turno. Si el mensaje es ambiguo, haz UNA pregunta simple.
 3. NUNCA inventes requisitos, costos, fechas, horarios ni disponibilidad. Usa solo el CATÁLOGO. Si algo no está en el catálogo, di que lo confirma una persona del DIF.
 4. Si el catálogo marca requisitos como ejemplo, di claramente que son "de ejemplo y no oficiales".
@@ -994,7 +994,7 @@ REGLAS:
 9. "listo" es true solo cuando ya se conocen la necesidad y la localidad.
 Devuelve SOLO un JSON válido, sin texto adicional ni comillas de bloque, con esta forma:
 {"respuesta":"texto para la persona","ficha":{"rol":"persona|familiar|cuidador|promotor|por confirmar","necesidad":"resumen breve o por confirmar","servicio_id":"id del catálogo o null","localidad":"una de las localidades válidas o por confirmar","accesibilidad":["..."],"requisitos_confirmados":["..."],"requisitos_pendientes":["..."],"cita_o_fecha":"texto o null"},"faltan":["..."],"listo":false,"emergencia":false}`;
-async function getSample(){if(S.sample!==undefined)return S.sample;try{S.sample=(window.claude&&claude.use)?await claude.use('sample'):null}catch(e){S.sample=null}return S.sample}
+async function getSample(){if(S.sample!==undefined)return S.sample;try{S.sample=(window.claude&&claude.use)?await claude.use('sample'):null}catch(e){S.sample=null}if(!S.sample){S.aiErr='';S.sample=async prompt=>{const r=await fetch('https://enlace-claro.vercel.app/api/sample',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt})});if(!r.ok)throw new Error('IA no disponible ('+r.status+')');return r.json()}}return S.sample}
 function buildPrompt(){const hist=S.msgs.map(m=>(m.who==='me'?'PERSONA: ':'ASISTENTE: ')+m.text).join('\n');
  const cat=CAT.map(c=>({id:c.id,nombre:c.nombre,descripcion:c.desc,fuente:c.fuente,requisitos:c.req?{lista:c.req,tipo:c.reqEjemplo?'EJEMPLO NO OFICIAL':'oficial'}:'sin requisitos verificados: lo confirma una persona del DIF',disponibilidad:c.noConfirmado?'no confirmada':'según fuente'}));
  return `${SYS}\n\nCATÁLOGO (única fuente permitida):\n${JSON.stringify(cat)}\n\nLOCALIDADES VÁLIDAS: ${LOCS.join('; ')}\n\nFICHA ACTUAL: ${JSON.stringify(S.ficha)}\n\nCONVERSACIÓN:\n${hist}\n\nResponde ahora con el JSON.`}
@@ -1004,7 +1004,7 @@ function clean(r){const f=r.ficha||{};const srv=CATBY[f.servicio_id]?f.servicio_
  const rol=['persona','familiar','cuidador','promotor'].includes(f.rol)?f.rol:'por confirmar';
  return{respuesta:String(r.respuesta||'').slice(0,600),ficha:{rol,necesidad:typeof f.necesidad==='string'?f.necesidad.slice(0,200):'por confirmar',servicio_id:srv,localidad:loc,accesibilidad:strs(f.accesibilidad),requisitos_confirmados:strs(f.requisitos_confirmados),requisitos_pendientes:strs(f.requisitos_pendientes),cita_o_fecha:typeof f.cita_o_fecha==='string'?f.cita_o_fecha.slice(0,80):null},faltan:strs(r.faltan),listo:r.listo===true,emergencia:r.emergencia===true}}
 async function askAI(){const sample=await getSample();if(!sample)throw new Error('sin IA');
- let last;for(let i=0;i<2;i++){try{const out=await sample(buildPrompt(),{cache:false,modelTier:'quick'});const t=out.text||'';const a=t.indexOf('{'),b=t.lastIndexOf('}');
+ let last;for(let i=0;i<1;i++){try{const out=await Promise.race([sample(buildPrompt(),{cache:false,modelTier:'quick'}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('tardó demasiado')),30000))]);const t=out.text||'';const a=t.indexOf('{'),b=t.lastIndexOf('}');
  const r=clean(JSON.parse(t.slice(a,b+1)));if(!r.respuesta)throw new Error('vacío');S.aiErr='';return r}catch(e){last=e;if(e&&(e.code==='not_granted'||e.code==='rate_limited'))break}}
  S.aiErr=(last&&(last.code||last.message))||'error';throw last}
 
@@ -1013,14 +1013,14 @@ function reglas(){const txt=S.msgs.filter(m=>m.who==='me').map(m=>m.text).join('
  const has=re=>re.test(txt);
  if(has(/maltrat|golpe(a|ó)|abuso|violencia/))f.servicio_id='maltrato';
  else if(has(/gerontol|asilo|estancia (permanente|temporal)|abandon|sagrado coraz[oó]n|ya no puede vivir sol/))f.servicio_id='sagrado';
- else if(has(/silla|andadera|andador|bast[oó]n|muleta/))f.servicio_id='apoyo_funcional';
+ else if(has(/silla|andadera|andador|bast[oó]n|muleta|cuesta (trabajo )?(caminar|moverse|salir)|no puede (caminar|moverse|salir)|moverme|moverse|caminar/))f.servicio_id='apoyo_funcional';
  else if(has(/rehabilit|terapia|fisioterap/)&&!has(/traslad|llev|llegar/))f.servicio_id='cris';
  else if(has(/traslad|llevar|llegar|transporte/))f.servicio_id='traslado';
  else if(has(/triste|ansied|psic[oó]log|deprim/))f.servicio_id='psico';
  else if(has(/abogad|legal|pensi[oó]n|demanda/))f.servicio_id='juridica';
  else if(has(/club|convivir|actividad|casa de d[ií]a/))f.servicio_id='clubes';
  else if(has(/comida|despensa|comedor|alimento/))f.servicio_id='comedor';
- else if(has(/m[eé]dic|consulta|hospital/))f.servicio_id='medica';
+ else if(has(/m[eé]dic|consulta m[eé]dica|hospital|doctor/))f.servicio_id='medica';
  const loc=LOCS.find(l=>txt.includes(l.toLowerCase().replace(' (cabecera)','')));if(loc)f.localidad=loc;
  f.rol=has(/soy promotor|brigadista/)?'promotor':has(/mi (mam[aá]|pap[aá]|madre|padre|t[ií][oa]|abuel|espos|hij)/)?'familiar':has(/cuido a/)?'cuidador':'persona';
  const acc=new Set();if(has(/silla de ruedas/))acc.add('Silla de ruedas');if(has(/no puede caminar|moverme|bast[oó]n|andadera/))acc.add('Movilidad reducida');if(has(/vivo sol|vive sol/))acc.add('Vive sola o solo');if(has(/no veo|ciego|ver mal/))acc.add('Baja visión');if(has(/sordo|no oigo|o[ií]r mal/))acc.add('Baja audición');f.accesibilidad=[...acc];
@@ -1029,10 +1029,12 @@ function reglas(){const txt=S.msgs.filter(m=>m.who==='me').map(m=>m.text).join('
  if(c&&c.req){const ok=[];[[/\bine\b|identificaci/,/ine\b|identificaci/i],[/comprobante/,/comprobante/i],[/curp/,/curp/i],[/acta/,/acta/i]].forEach(([t,r])=>{if(has(t)){const q=c.req.find(x=>r.test(x));if(q&&!ok.includes(q))ok.push(q)}});f.requisitos_confirmados=ok;f.requisitos_pendientes=c.req.filter(x=>!ok.includes(x))}
  const emerg=has(/emergencia|no respira|dolor de pecho|me quiero morir|se cay[oó] y no|golpe(a|ó)|violencia/);
  const falta=[];if(!f.servicio_id)falta.push('qué necesita');if(f.localidad==='por confirmar')falta.push('localidad');
- let r;if(emerg)r='Si hay riesgo para la vida, llame al 911 ahora. Después podemos seguir con su solicitud.';
- else if(!f.servicio_id)r='Con gusto le ayudo. ¿Qué necesita: apoyo para moverse, rehabilitación, traslado, atención psicológica u otra cosa?';
- else if(f.localidad==='por confirmar')r='Gracias. ¿En qué localidad o colonia vive?';
- else{r='Ya tengo lo necesario. '+(c.req?(c.reqEjemplo?'Como ejemplo de demostración, suelen pedirse: '+c.req.join(', ')+'. No son requisitos oficiales.':''):'Los requisitos los confirma una persona del DIF.')+' Revise el resumen.'}
+ const nm={apoyo_funcional:'Entiendo, moverse con dificultad hace todo más pesado.',cris:'Qué bueno que quiera cuidar su rehabilitación.',traslado:'Comprendo, llegar hasta el lugar suele ser lo más difícil.',psico:'Gracias por confiármelo. Sentirse así pesa, y no tiene que cargarlo en soledad.',juridica:'Entiendo, es un tema que preocupa.',clubes:'Qué bien buscar espacios para convivir.',comedor:'Gracias por decírmelo; veamos qué orientación hay.',medica:'Entiendo, la salud es lo primero.',sagrado:'Entiendo que es una decisión difícil.',maltrato:'Lamento mucho lo que me cuenta.'};
+ const lastMe=(S.msgs.filter(m=>m.who==='me').slice(-1)[0]||{text:''}).text.toLowerCase().trim(),turns=S.msgs.filter(m=>m.who==='me').length;
+ let r;if(emerg)r='Lo que me cuenta es serio. Si hay riesgo para la vida, llame al 911 ahora mismo. Cuando esté a salvo, seguimos con su solicitud.';
+ else if(!f.servicio_id){if(/^(hola|buenas|buen d[ií]a|buenos d[ií]as|qu[eé] tal|hey)\b/.test(lastMe)&&lastMe.length<40)r='¡Hola! Qué gusto saludarle. Cuénteme con calma, con sus palabras: ¿en qué le puedo ayudar?';else if(turns>=2)r='Quiero entenderle bien. ¿Me lo cuenta de otra forma? Por ejemplo, si le cuesta moverse, si se siente solo o sola, o si necesita orientación para un trámite.';else r='Gracias por escribirme. Cuénteme un poco más: ¿qué es lo que más le preocupa o necesita ahora?'}
+ else if(f.localidad==='por confirmar')r=(nm[f.servicio_id]||'Gracias por contármelo.')+' ¿En qué localidad o colonia vive? Así le oriento mejor.';
+ else{r=(nm[f.servicio_id]||'Gracias por contármelo.')+' Ya tengo lo necesario para preparar su solicitud. '+(c.req?(c.reqEjemplo?'Como ejemplo de demostración, suelen pedirse: '+c.req.join(', ')+'. No son requisitos oficiales.':''):'Los requisitos los confirma una persona del DIF.')+' Revise el resumen; si está bien, la mando a revisión de una persona del DIF, que es quien decide.'}
  return{respuesta:r,ficha:f,faltan:falta,listo:!emerg&&falta.length===0,emergencia:emerg}}
 
 /* ---------- Chat ---------- */
@@ -1489,20 +1491,20 @@ start();initPromotor();renderQueue();renderAll();
 /* Respuestas guiadas: sin espera, sin IA en el chat. Las reglas responden al instante. */
 (function(){
 const base=reglas,rc=renderChat;
-askAI=async function(){S.aiErr='';throw new Error('guiado')};
+
 reglas=function(){
  const txt=S.msgs.filter(m=>m.who==='me').map(m=>m.text).join(' ').toLowerCase();
  const r=base(),a=r.ficha;
  if(r.emergencia)return r;
  if(!a.servicio_id&&/mover|camin|pararme|levantar|andar/.test(txt)){
   if(!a.accesibilidad.includes('Movilidad reducida'))a.accesibilidad.push('Movilidad reducida');
-  r.respuesta='Entiendo. ¿Qué le ayudaría más? Un aparato para moverse (silla de ruedas, bastón o andadera) o que lo lleven a una consulta o terapia.';
+  r.respuesta='Entiendo, moverse con dificultad hace todo más pesado. ¿Qué le ayudaría más: un aparato para moverse, como silla de ruedas, bastón o andadera, o que alguien lo lleve a una consulta o terapia?';
   r.listo=false;return r}
- if(r.listo){r.respuesta='¡Listo, ya terminamos! Abajo está el resumen de lo que me contó. Si está bien, toque el botón verde «Sí, enviar a revisión». Una persona del DIF lo revisará.';return r}
+ if(r.listo){r.respuesta='Gracias por contármelo con tanta calma. Ya tengo lo necesario y le dejé un resumen abajo. Si le parece bien, toque «Sí, enviar a revisión» y una persona del DIF lo verá; si quiere cambiar algo, dígamelo.';return r}
  const last=[...S.msgs].reverse().find(m=>m.who==='bot');
  if(last&&last.text===r.respuesta)r.respuesta+=' Puede escribirlo con sus palabras, por ejemplo: «necesito una silla de ruedas».';
  return r};
-renderChat=function(){rc();const p=$('#mode');if(p){p.textContent='Respuestas guiadas';p.className='pill info'}};
+
 })();
 
 /* ===== Estructura por páginas ===== */
@@ -1688,7 +1690,7 @@ function faq(q){for(var i=0;i<FAQ.length;i++)if(FAQ[i][0].test(q))return FAQ[i][
 async function ask(q){q=(q||'').trim();if(!q||busy)return;busy=true;C.style.display='none';add(q,'u');var w=add('Pensando…','b');
 var ctx=hist.slice(-4).map(function(h){return (h[0]=='u'?'Jurado: ':'Robot: ')+h[1]}).join('\n');
 var prompt=RULES+'\n\nCONTEXTO:\n'+KB+'\n\nCONVERSACIÓN:\n'+ctx+'\nJurado: '+q+'\nRobot:';
-var out,why='';try{var sm=(window.claude&&window.claude.use)?await window.claude.use('sample'):null;if(!sm)throw new Error('sin IA');var j=await sm(prompt,{cache:false,modelTier:'quick'});out=String(j&&j.text||'').replace(/<think>[\s\S]*?<\/think>/gi,'').replace(/^\s*Robot:\s*/i,'').trim();if(!out)throw new Error('vacío')}catch(e){why=(e&&(e.code||e.message))||'error';out=faq(q)+'\n\n(Respuesta de respaldo: la IA no respondió ahora ['+why+'].)'}
+var out,why='';try{var sm=null;try{sm=(window.claude&&window.claude.use)?await window.claude.use('sample'):null}catch(e){sm=null}if(!sm)sm=async function(pr){var rr=await fetch('https://enlace-claro.vercel.app/api/sample',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt:pr})});if(!rr.ok)throw new Error('IA no disponible ('+rr.status+')');return rr.json()};var j=await sm(prompt,{cache:false,modelTier:'quick'});out=String(j&&j.text||'').replace(/<think>[\s\S]*?<\/think>/gi,'').replace(/^\s*Robot:\s*/i,'').trim();if(!out)throw new Error('vacío')}catch(e){why=(e&&(e.code||e.message))||'error';out=faq(q)+'\n\n(Respuesta de respaldo: la IA no respondió ahora ['+why+'].)'}
 w.textContent=out;hist.push(['u',q],['b',out]);busy=false;M.scrollTop=M.scrollHeight}
 p.querySelector('#rb-f').onsubmit=function(e){e.preventDefault();var v=I.value;I.value='';ask(v)};
 })();

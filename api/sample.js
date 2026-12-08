@@ -9,7 +9,7 @@ async function call(model,prompt,token,signal){
   if(!t)throw new Error('vacio');return t;
 }
 module.exports=async(req,res)=>{
-  res.setHeader('cache-control','no-store');
+  res.setHeader('cache-control','no-store');res.setHeader('access-control-allow-origin','*');res.setHeader('access-control-allow-methods','GET,POST,OPTIONS');res.setHeader('access-control-allow-headers','content-type');if(req.method==='OPTIONS')return res.status(204).end();
   if(req.method!=='GET'&&req.method!=='POST')return res.status(405).json({error:'metodo'});
   let prompt='Responde solo la palabra OK';if(req.method==='GET'&&req.query&&req.query.q)prompt=String(req.query.q).slice(0,3000);
   if(req.method==='POST'){try{const b=typeof req.body==='string'?JSON.parse(req.body):req.body;prompt=String(b&&b.prompt||'').slice(0,12000)}catch(e){return res.status(400).json({error:'json'})}
