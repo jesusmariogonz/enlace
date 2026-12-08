@@ -1,1 +1,1 @@
-{"functions":{"api/sample.js":{"maxDuration":60},"api/whatsapp.js":{"maxDuration":30},"api/cases.js":{"maxDuration":30}}}
+{"functions": {"api/sample.js": {"maxDuration": 60}, "api/whatsapp.js": {"maxDuration": 30}, "api/cases.js": {"maxDuration": 30}, "api/tts.js": {"maxDuration": 60}}}
