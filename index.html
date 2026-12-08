@@ -1556,38 +1556,51 @@ const GDM='A mi mamá le cuesta salir de casa y no sabemos cómo conseguir orien
 const GDX=[{k:'Demo guiada · 5 minutos',t:'Una necesidad. Una comunidad. Una oportunidad de actuar.',x:'Siga a Doña Rosa, personaje ficticio, desde que alguien cuenta lo que necesita hasta que una persona decide. Todo con datos simulados.',img:'portada',c:1,fn:()=>show('inicio'),cta:'Comenzar el recorrido',free:1},
  {n:1,k:'El problema',t:'Una necesidad que nadie ha registrado',x:'Doña Rosa necesita orientación para trasladarse. Su familia quiere ayudarla, pero su situación todavía no está estructurada para que una institución pueda revisarla.',img:'portada',chip:'Personaje ficticio · datos simulados',
   fn:()=>{show('inicio');setTimeout(()=>{const e=$('#rosa-sec');e&&e.scrollIntoView({behavior:'smooth',block:'start'})},80)}},
- {n:2,k:'Escuchar · COMUNIA Connect',t:'Su hija lo cuenta con sus palabras',x:'Por chat web, sin saber cómo se llama el trámite. COMUNIA ordena la solicitud y pide los datos que faltan. No promete nada.',img:'escuchar',chip:'Funciona sin conexión y se envía después',
+ {n:2,k:'Escuchar · COMUNIA Connect',t:'Su hija lo cuenta con sus palabras',x:'Por chat web, sin saber cómo se llama el trámite. COMUNIA ordena la solicitud y pide los datos que faltan. No promete nada.',img:'escuchar',chip:'Alguien la escucha y arma su solicitud',
   fn:()=>{reset();show('persona')},act:'Enviar el mensaje de ejemplo',actFn:()=>send(GDM)},
  {n:3,k:'Comprender · COMUNIA Intelligence',t:'La IA encuentra significado',x:'Clasifica el reporte por lo que quiere decir, no por palabras clave, y lo relaciona con otros registros de demostración.',img:'desconexion',chip:'La IA clasifica por significado',
   fn:()=>{show('descubrir');go('#c-addf');$('#c-addt').value=GDM;$('#c-addl').value='Santa Cruz Ayotuxco'},act:'Enviar reporte de ejemplo',actFn:()=>$('#c-addf').requestSubmit()},
  {n:4,k:'Descubrir · COMUNIA Territory',t:'Dónde crece la necesidad',x:'El mapa y la gráfica muestran en qué localidades crece la movilidad. Son datos sintéticos: no miden prevalencia real.',img:'distancia',chip:'Mapa y gráfica con datos simulados',
   fn:()=>{C.need='movilidad';C.loc=null;show('descubrir');go('#c-geo')}},
- {n:5,k:'Priorizar · COMUNIA Intelligence',t:'Un hallazgo con evidencia y límites',x:'Cada hallazgo muestra los reportes que lo sustentan, su evolución y lo que todavía no se sabe. No hay puntaje automático de urgencia.',img:'traslado',chip:'Sin puntaje automático de urgencia',
+ {n:5,k:'Priorizar · COMUNIA Intelligence',t:'Un hallazgo con evidencia y límites',x:'Cada hallazgo muestra los reportes que lo sustentan, su evolución y lo que todavía no se sabe. No hay puntaje automático de urgencia.',img:'portada',chip:'Sin puntaje automático de urgencia',
   fn:()=>show('priorizar')},
- {n:6,k:'Actuar · COMUNIA Impact',t:'Una persona decide y deja registro',x:'En el Panel DIF alguien revisa la recomendación, la acepta para evaluar o pide más información, asigna un responsable ficticio y documenta el seguimiento.',img:'jornada',chip:'Nada se ejecuta solo',
+ {n:6,k:'Actuar · COMUNIA Impact',t:'Una persona decide y deja registro',x:'En el Panel DIF alguien revisa la recomendación, la acepta para evaluar o pide más información, asigna un responsable ficticio y documenta el seguimiento.',img:'traslado',chip:'Ilustración: si el DIF decide apoyarla',
   fn:()=>{show('intervenciones');go('#c-rec')},act:'Ver el seguimiento',actFn:()=>{show('intervenciones');go('#c-fun')}},
- {k:'El mensaje',t:'Esta vez, alguien la escuchó.',x:'Una necesidad que antes estaba dispersa ahora puede formar parte de una conversación institucional informada. La IA prepara; las personas deciden.',img:'portada',c:1,end:1}];
+ {k:'El mensaje',t:'Esta vez, alguien la escuchó.',x:'Una necesidad que antes estaba dispersa ahora puede formar parte de una conversación institucional informada. La IA prepara; las personas deciden.',img:'escuchar',c:1,end:1}];
+let gdAuto=false;
+const gdSleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function gdWaitIdle(max){const t=Date.now();while(S.busy&&Date.now()-t<(max||40000))await gdSleep(300)}
+const GDAUTO={
+ 2:async()=>{await gdSleep(1800);await send(GDM);await gdWaitIdle();if(!S.listo){await gdSleep(1200);await send('Vivimos en Santa Cruz Ayotuxco y ella usa andadera');await gdWaitIdle()}
+  if(S.listo&&!S.confirmed){await gdSleep(1500);try{confirmCase()}catch(e){}}return 5000},
+ 3:async()=>{await gdSleep(1500);const b=$('#gd-act');b&&b.click();return 4500},
+ 6:async()=>{await gdSleep(1500);const b=$('#gd-act');b&&b.click();return 5000}};
+function gdStop(){gdAuto=false;const b=$('#gd-auto');if(b)b.textContent='▶ Reproducir de principio a fin'}
+async function gdAutoStep(g,i){if(!gdAuto)return;const mine=gdI;let dwell=g.end?0:(g.free?3500:7500);
+ try{if(g.n&&GDAUTO[g.n])dwell=Math.max(dwell,await GDAUTO[g.n]()||0)}catch(e){}
+ if(!gdAuto||gdI!==mine)return;await gdSleep(dwell);if(!gdAuto||gdI!==mine)return;
+ if(g.end){gdAuto=false;return}gdShow(i+1)}
 const gdEl=h('div',{id:'gdx',hidden:true});document.body.append(gdEl);let gdI=-1,gdT=null;
-function gdClose(){gdEl.hidden=true;gdI=-1;clearTimeout(gdT);gdEl.replaceChildren()}
+function gdClose(){gdAuto=false;gdEl.hidden=true;gdI=-1;clearTimeout(gdT);gdEl.replaceChildren()}
 function gdPhoto(g){const f=h('figure',{class:'gd-ph'},h('img',{src:(window.IMGSRC||{})[g.img]||'',alt:'',style:'object-position:'+(g.img==='portada'?'72% 40%':'50% 40%')}),h('span',{class:'gd-cr'},'Imagen ilustrativa generada con IA · personajes ficticios'));if(g.n)f.append(h('span',{class:'gd-n'},String(g.n).padStart(2,'0'),h('small',null,'/06')));return f}
 function gdShow(i){if(i<0)i=0;if(i>=GDX.length){gdClose();return}
  const g=GDX[i],old=gdEl.querySelector('.gd-win'),was=gdEl.hidden;gdEl.hidden=false;gdI=i;clearTimeout(gdT);
  gdEl.querySelectorAll('.gd-chip').forEach(c=>c.remove());if(old)old.classList.add('out');
  try{g.fn&&g.fn()}catch(e){}
- const left=!g.c&&i%2===1,go=(d)=>()=>gdShow(i+d);
+ const left=!g.c&&i%2===1,go=(d)=>()=>{gdAuto=false;gdShow(i+d)};
  const draw=()=>{gdEl.classList.toggle('center',!!g.c);
   const dots=g.n?h('div',{class:'gd-dots','aria-hidden':'true'},[1,2,3,4,5,6].map(k=>h('i',{class:k<=g.n?'on':''}))):null;
   const act=g.act?h('button',{type:'button',class:'gd-b mint',id:'gd-act',onclick:e=>{const b=e.currentTarget;try{g.actFn()}catch(x){}b.textContent='✔ Hecho';b.disabled=true;if(g.n===3||g.n===2)gdEl.append(h('div',{class:'gd-chip res '+(left?'r':'l')},g.n===2?'✔ Ficha armada con lo que contó':'✔ Reporte enviado y clasificado'));setTimeout(()=>{const r=gdEl.querySelector('.gd-chip.res');r&&r.remove()},4200)}},g.act):null;
   const nav=h('div',{class:'gd-nav'},
    g.end?[h('button',{type:'button',class:'gd-b mint',onclick:()=>{gdClose();const d=$('.open-deck');d&&d.click()}},'▶ Ver la presentación'),h('button',{type:'button',class:'gd-b',onclick:()=>gdShow(0)},'Volver a empezar'),h('button',{type:'button',class:'gd-b',onclick:gdClose},'Explorar la plataforma')]
-   :[i>0?h('button',{type:'button',class:'gd-b',onclick:go(-1)},'← Anterior'):null,g.free?h('button',{type:'button',class:'gd-b',onclick:gdClose},'Explorar por mi cuenta'):null,act,h('button',{type:'button',class:'gd-b '+(act?'':'mint'),id:'gd-next',onclick:go(1)},g.cta||(g.n===6?'Cerrar el recorrido →':'Siguiente →'))]);
+   :[i>0?h('button',{type:'button',class:'gd-b',onclick:go(-1)},'← Anterior'):null,g.free?h('button',{type:'button',class:'gd-b',onclick:gdClose},'Explorar por mi cuenta'):null,g.free?h('button',{type:'button',class:'gd-b mint',id:'gd-auto',onclick:()=>{gdAuto=true;gdShow(1)}},'▶ Reproducir de principio a fin'):h('button',{type:'button',class:'gd-b',id:'gd-pa',onclick:e=>{if(gdAuto){gdAuto=false;e.currentTarget.textContent='▶ Seguir solo'}else{gdAuto=true;e.currentTarget.textContent='❚❚ Pausar';gdAutoStep(g,i)}}},gdAuto?'❚❚ Pausar':'▶ Seguir solo'),act,h('button',{type:'button',class:'gd-b '+(act?'':'mint'),id:'gd-next',onclick:go(1)},g.cta||(g.n===6?'Cerrar el recorrido →':'Siguiente →'))]);
   const win=h('section',{class:'gd-win '+(g.c?'c ':left?'l ':'r ')+(g.end?'end':''),role:'dialog','aria-label':g.t},
    gdPhoto(g),h('button',{type:'button',class:'gd-x','aria-label':'Cerrar la demo',onclick:gdClose},'✕'),
    g.n?h('button',{type:'button',class:'gd-m','aria-label':'Minimizar o ampliar la ventana',onclick:()=>{win.classList.toggle('min')}},'—'):null,
    h('div',{class:'gd-body'},h('div',{class:'gd-k'},g.k,null),h('h3',null,g.t),h('p',null,g.x),dots,nav));
   gdEl.querySelectorAll('.gd-win').forEach(w=>w.remove());gdEl.append(win);
   if(g.chip){gdEl.append(h('div',{class:'gd-chip '+(left?'r':'l')},h('i',null,'✦'),g.chip),h('div',{class:'gd-chip sim '+(left?'r':'l')},'SIMULADO'))}
-  const nx=$('#gd-next');nx&&nx.focus({preventScroll:true})};
+  const nx=$('#gd-next');!gdAuto&&nx&&nx.focus({preventScroll:true});gdAutoStep(g,i)};
  if(old&&!was)gdT=setTimeout(draw,260);else draw()}
 document.addEventListener('keydown',e=>{if(gdEl.hidden)return;if(e.key==='Escape')gdClose();else if(/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;else if(e.key==='ArrowRight')gdShow(gdI+1);else if(e.key==='ArrowLeft')gdShow(gdI-1)});
 
