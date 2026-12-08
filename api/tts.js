@@ -1,6 +1,7 @@
 const LINES=["¡Buenas tardes! Soy doña Rosa. Soy un personaje ficticio, pero mi historia le pasa a mucha gente.", "Ya no puedo caminar bien y salir de casa me cuesta mucho.", "Mi hija quiere ayudarme, pero no sabe a dónde acudir ni cómo empezar el trámite.", "Mi necesidad existe, pero no tiene folio ni registro. Nadie la ha visto todavía.", "Hasta que mi hija le escribió a COMUNIA y contó, con sus palabras, lo que pasa.", "COMUNIA lo ordenó y lo comparó con otros reportes parecidos. No me prometió nada que no pudiera cumplir.", "Una persona del DIF puede revisarlo y decidir. La inteligencia artificial prepara; las personas deciden.", "Esta es la historia que le voy a mostrar. Véala usted mismo."];
-const MODEL=process.env.TTS_MODEL||'elevenlabs/eleven-multilingual-v2';
-const VOICE=process.env.TTS_VOICE||'XrExE9yKIg1WjnnlVkGX';
+const MODEL=process.env.TTS_MODEL||'google/gemini-3.8-flash-tts';
+const VOICE=process.env.TTS_VOICE||'Gacrux';
+const STYLE='Habla como una mujer mexicana de unos 75 años: voz madura, cálida, pausada, un poco cansada y muy cercana, con acento mexicano natural. No leas estas indicaciones, di solo el texto que sigue: ';
 module.exports=async(req,res)=>{
   res.setHeader('access-control-allow-origin','*');
   const q=req.query||{};const i=parseInt(q.i,10);
@@ -8,7 +9,8 @@ module.exports=async(req,res)=>{
   const model=String(q.model||MODEL),voice=String(q.voice||VOICE);
   try{
     const {generateSpeech}=await import('ai');
-    const r=await generateSpeech({model,text:LINES[i],voice});
+    const g=/^google\//.test(model)&&q.style!=='0';
+    const r=await generateSpeech({model,text:(g?(q.style&&q.style!=='1'?String(q.style).slice(0,300)+': ':STYLE):'')+LINES[i],voice});
     const buf=Buffer.from(r.audio.uint8Array);
     res.setHeader('content-type',r.audio.mediaType||'audio/mpeg');
     res.setHeader('cache-control','public, max-age=86400, s-maxage=31536000, immutable');
