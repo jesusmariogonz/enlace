@@ -1042,7 +1042,7 @@ const tts={obj:undefined};
 async function getTts(){if(tts.obj!==undefined)return tts.obj;try{tts.obj=(window.claude&&claude.use)?await claude.use('tts'):null}catch(e){tts.obj=null}return tts.obj}
 function renderChat(){const c=$('#chat');c.replaceChildren(...S.msgs.map(m=>{const b=h('div',{class:'bub '+m.who},m.text);
  if(m.who==='bot'&&tts.obj)b.append(h('button',{type:'button',class:'spk',onclick:()=>tts.obj.speak(m.text,{language:'es'}).catch(()=>{})},'Escuchar'));return b}));
- if(S.busy)c.append(h('div',{class:'bub bot'},'Escribiendo…'));c.scrollTop=c.scrollHeight;
+ if(S.busy)c.append(h('div',{class:'bub bot'},(S.ack||'Escribiendo')+(S.ack?'':'…')));c.scrollTop=c.scrollHeight;
  $('#emerg').hidden=!S.emerg;$('#go').disabled=S.busy;
  const wm=$('#wa-mode');if(wm)wm.textContent=S.msgs.length<=1?'la IA responde al escribir':(S.mode==='ia'?'IA conectada':'respaldo por reglas'+(S.aiErr?' ['+String(S.aiErr).slice(0,40)+']':''));const m=$('#mode');m.textContent=S.mode==='ia'?'IA conectada':'Reglas simples (sin IA)'+(S.aiErr?' · '+S.aiErr:'');m.className='pill '+(S.mode==='ia'?'info':'warn')}
 function val(v){return v&&v!=='por confirmar'?v:null}
@@ -1064,9 +1064,13 @@ function renderSummary(){const w=$('#sumwrap');w.replaceChildren();if(S.confirme
   h('div',{class:'row'},h('button',{type:'button',class:'btn',onclick:confirmCase},'Sí, enviar a revisión'),h('button',{type:'button',class:'btn ghost',onclick:()=>{S.listo=false;botSay('Claro. ¿Qué quiere cambiar?');renderAll()}},'Quiero corregir'))))}
 function botSay(t){S.msgs.push({who:'bot',text:t,t:hm()})}
 function renderAll(){renderChat();renderFicha();renderSummary();renderWA()}
-async function send(text){text=text.trim();if(!text||S.busy||S.confirmed)return;S.msgs.push({who:'me',text,t:hm(),voz:!!S.pendingVoz});S.pendingVoz=false;$('#msg').value='';S.busy=true;renderChat();
+async function send(text){text=text.trim();if(!text||S.busy||S.confirmed)return;S.msgs.push({who:'me',text,t:hm(),voz:!!S.pendingVoz});S.pendingVoz=false;$('#msg').value='';S.busy=true;S.ack=ackFor(text);renderChat();
  let r;try{r=await askAI();S.mode='ia'}catch(e){r=reglas();S.mode='reglas'}
  S.ficha=r.ficha;S.faltan=r.faltan;S.listo=r.listo;S.emerg=S.emerg||r.emergencia;S.busy=false;botSay(r.respuesta);await getTts();renderAll()}
+function ackFor(t){
+ if(/(911|emergencia|sangr|no respira|inconsciente|me quiero morir|suicid|golpe|viol)/i.test(t))return 'Estoy aquí contigo. Si hay peligro ahora mismo, llama al 911. Ya te leo…';
+ const a=['Te leo, dame un momento…','Gracias por contármelo. Lo estoy revisando…','Ya te leo, un momento por favor…','Entiendo. Déjame ver cómo ayudarte…'];
+ return a[(t.length+(S.msgs.length||0))%a.length]}
 function confirmCase(){const f=S.ficha;const folio='CM-DEMO-'+String(S.seq++).padStart(4,'0');
  const k={id:'c'+Date.now(),folio,canal:'Digital',srv:f.servicio_id,loc:val(f.localidad)||'por confirmar',rol:f.rol,nec:val(f.necesidad)||'por confirmar',acc:f.accesibilidad,ok:f.requisitos_confirmados,pend:f.requisitos_pendientes,estado:'Pendiente de revisión',prio:'Sin definir',creado:now(),orig:S.msgs.filter(m=>m.who==='me').map(m=>m.text),hist:[],via:S.mode};
  S.cases.unshift(k);S.sel=k.id;S.confirmed=true;S.folio=folio;remotePost(k);renderAll();
@@ -1152,7 +1156,7 @@ function renderWA(){const c=$('#wa-chat');if(!c)return;
  S.msgs.forEach(m=>kids.push(waBubble(m)));
  if(S.listo&&!S.confirmed){const f=S.ficha,cv=f.servicio_id?CATBY[f.servicio_id]:null;
   kids.push(h('div',{class:'wa-b bot wa-card'},h('b',null,'Resumen para confirmar'),h('div',null,'Necesita: '+(val(f.necesidad)||'por confirmar')),cv?h('div',null,'Servicio: '+cv.nombre):null,h('div',null,'Localidad: '+(val(f.localidad)||'por confirmar')),f.accesibilidad.length?h('div',null,'Accesibilidad: '+f.accesibilidad.join(', ')):null,h('div',{class:'wa-note'},'Una persona del DIF lo revisará. No es una aprobación.')))}
- if(S.busy)kids.push(h('div',{class:'wa-b bot'},'escribiendo…'));
+ if(S.busy)kids.push(h('div',{class:'wa-b bot'},S.ack||'escribiendo…'));
  c.replaceChildren(...kids);c.scrollTop=c.scrollHeight;
  const q=$('#wa-quick');q.replaceChildren();const add=(t,fn)=>q.append(h('button',{type:'button',onclick:fn},t));
  if(!S.busy){
