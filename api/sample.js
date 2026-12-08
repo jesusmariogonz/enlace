@@ -1,9 +1,10 @@
-const MODELS=[process.env.AI_MODEL||'anthropic/claude-haiku-5.5','nvidia/nemotron-3.5-lightning-free'];
+const FREE='nvidia/nemotron-3.5-lightning-free';
+const MODELS=process.env.AI_MODEL?[process.env.AI_MODEL,FREE]:[FREE]; // sin credito, Haiku siempre da 403: no gastar un viaje
 const bad={};
 async function call(model,prompt,token,signal){
   const r=await fetch('https://ai-gateway.vercel.sh/v1/chat/completions',{method:'POST',signal,
     headers:{'content-type':'application/json',authorization:'Bearer '+token,'x-vercel-oidc-token':token},
-    body:JSON.stringify({model,messages:[{role:'user',content:prompt}],temperature:0.2,max_tokens:model===MODELS[0]?1200:4000})});
+    body:JSON.stringify({model,messages:[{role:'user',content:prompt}],temperature:0.4,max_tokens:model===FREE?2500:1200,reasoning_effort:'low',reasoning:{effort:'low',exclude:true}})});
   if(!r.ok){let d='';try{d=(await r.text()).slice(0,200)}catch(e){}throw new Error(model+' '+r.status+' '+d)}
   const j=await r.json();const t=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
   if(!t)throw new Error('vacio');return t;
@@ -19,7 +20,7 @@ module.exports=async(req,res)=>{
   const t0=Date.now();let err;const fails=[];
   for(const m of MODELS){
     if(bad[m]&&Date.now()-bad[m]<600000)continue; // modelo bloqueado: no gastar tiempo reintentando
-    const ac=new AbortController(),to=setTimeout(()=>ac.abort(),m===MODELS[0]?12000:40000);
+    const ac=new AbortController(),to=setTimeout(()=>ac.abort(),m===FREE?40000:12000);
     try{const text=await call(m,prompt,token,ac.signal);clearTimeout(to);return res.status(200).json({text,model:m,ms:Date.now()-t0,fails})}
     catch(e){clearTimeout(to);err=e;fails.push(String(e.message).slice(0,260));if(/ 40[0-3]/.test(String(e.message)))bad[m]=Date.now()}
   }
