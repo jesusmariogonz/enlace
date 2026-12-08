@@ -355,7 +355,7 @@ select,input,textarea{max-width:100%}
 
 </style>
 <script>(function(){['append','prepend','replaceChildren'].forEach(function(k){var o=Element.prototype[k];Element.prototype[k]=function(){return o.apply(this,Array.prototype.slice.call(arguments).filter(function(a){return a!=null&&a!==false}))}})})();</script>
-<script>window.IMGSRC={"portada": "img/portada.jpg", "distancia": "img/distancia.jpg", "desconexion": "img/desconexion.jpg", "escuchar": "img/escuchar.jpg", "traslado": "img/traslado.jpg", "jornada": "img/jornada.jpg"};</script>
+<script>window.IMGSRC={"portada": "img/portada.jpg", "distancia": "img/distancia.jpg", "desconexion": "img/desconexion.jpg", "escuchar": "img/escuchar.jpg", "traslado": "img/traslado.jpg", "jornada": "img/jornada.jpg", "visita": "img/escuchar.jpg", "orientacion": "img/portada.jpg", "seguimiento": "img/traslado.jpg"};</script>
 <style>#dk{--ink:#102D36;--navy:#1D4752;--blue:#0C7A67;--amber:#50D6B0;--paper:#E9F2F0;--card:#FFFFFF;--soft:#4D6070;--softd:#BFD9D3;--line:#C6D8D3}
 #dk .sl{position:relative;width:1920px;height:1080px;overflow:hidden;padding:112px 128px 150px;box-sizing:border-box;font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.4;color:var(--ink);background:var(--paper);display:flex;flex-direction:column;gap:36px}
 #dk .sl.dark{color:#E9F2F0;background:radial-gradient(900px 600px at 92% 4%,rgba(80,214,176,.16),transparent 64%),#102D36}
@@ -1566,6 +1566,12 @@ const GDX=[{k:'Demo guiada · 5 minutos',t:'Una necesidad. Una comunidad. Una op
   fn:()=>show('priorizar')},
  {n:6,k:'Actuar · COMUNIA Impact',t:'Una persona decide y deja registro',x:'En el Panel DIF alguien revisa la recomendación, la acepta para evaluar o pide más información, asigna un responsable ficticio y documenta el seguimiento.',img:'traslado',chip:'Ilustración: si el DIF decide apoyarla',
   fn:()=>{show('intervenciones');go('#c-rec')},act:'Ver el seguimiento',actFn:()=>{show('intervenciones');go('#c-fun')}},
+ {n:7,k:'Resolver · COMUNIA Impact',t:'Una promotora la visita',x:'Con la solicitud ya ordenada, una promotora comunitaria visita a Doña Rosa y a su hija. Nadie repite su historia desde cero: revisan juntas qué falta y qué podría evaluar el DIF.',img:'visita',chip:'Visita ficticia · sin promesas',
+  fn:()=>{show('promotor')},act:'Registrar la visita',actFn:()=>gdCase('En revisión','Visita de la promotora comunitaria registrada (demostración)')},
+ {n:8,k:'Resolver · COMUNIA Impact',t:'Recibe orientación clara',x:'Una persona del DIF le explica con palabras sencillas qué apoyos podría evaluar, qué documentos faltan y qué sigue. Decide una persona, no la IA, y no se promete ningún apoyo.',img:'orientacion',chip:'Decide una persona del DIF',
+  fn:()=>{show('panel')},act:'Registrar la orientación',actFn:()=>gdCase('Canalizado','Orientación brindada y caso canalizado para evaluación (demostración)')},
+ {n:9,k:'Resolver · COMUNIA Impact',t:'El caso queda con seguimiento',x:'La familia sabe qué sigue y quién la acompaña. El caso queda con folio, historial y responsable ficticio. El equipo ve qué se resolvió y qué sigue abierto.',img:'seguimiento',chip:'Folio, historial y responsable ficticio',
+  fn:()=>{show('panel')}},
  {k:'El mensaje',t:'Esta vez, alguien la escuchó.',x:'Una necesidad que antes estaba dispersa ahora puede formar parte de una conversación institucional informada. La IA prepara; las personas deciden.',img:'escuchar',c:1,end:1}];
 let gdAuto=false;
 const gdSleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1580,20 +1586,21 @@ async function gdAutoStep(g,i){if(!gdAuto)return;const mine=gdI;let dwell=g.end?
  try{if(g.n&&GDAUTO[g.n])dwell=Math.max(dwell,await GDAUTO[g.n]()||0)}catch(e){}
  if(!gdAuto||gdI!==mine)return;await gdSleep(dwell);if(!gdAuto||gdI!==mine)return;
  if(g.end){gdAuto=false;return}gdShow(i+1)}
+function gdCase(est,txt){try{const k=S.cases.find(x=>x.id===S.sel)||S.cases[0];if(!k)return;k.estado=est;(k.hist=k.hist||[]).push({t:now(),x:txt});renderPanel()}catch(e){}}
 const gdEl=h('div',{id:'gdx',hidden:true});document.body.append(gdEl);let gdI=-1,gdT=null;
 function gdClose(){gdAuto=false;gdEl.hidden=true;gdI=-1;clearTimeout(gdT);gdEl.replaceChildren()}
-function gdPhoto(g){const f=h('figure',{class:'gd-ph'},h('img',{src:(window.IMGSRC||{})[g.img]||'',alt:'',style:'object-position:'+(g.img==='portada'?'72% 40%':'50% 40%')}),h('span',{class:'gd-cr'},'Imagen ilustrativa generada con IA · personajes ficticios'));if(g.n)f.append(h('span',{class:'gd-n'},String(g.n).padStart(2,'0'),h('small',null,'/06')));return f}
+function gdPhoto(g){const f=h('figure',{class:'gd-ph'},h('img',{src:(window.IMGSRC||{})[g.img]||'',alt:'',style:'object-position:'+(g.img==='portada'?'72% 40%':'50% 40%')}),h('span',{class:'gd-cr'},'Imagen ilustrativa generada con IA · personajes ficticios'));if(g.n)f.append(h('span',{class:'gd-n'},String(g.n).padStart(2,'0'),h('small',null,'/09')));return f}
 function gdShow(i){if(i<0)i=0;if(i>=GDX.length){gdClose();return}
  const g=GDX[i],old=gdEl.querySelector('.gd-win'),was=gdEl.hidden;gdEl.hidden=false;gdI=i;clearTimeout(gdT);
  gdEl.querySelectorAll('.gd-chip').forEach(c=>c.remove());if(old)old.classList.add('out');
  try{g.fn&&g.fn()}catch(e){}
  const left=!g.c&&i%2===1,go=(d)=>()=>{gdAuto=false;gdShow(i+d)};
  const draw=()=>{gdEl.classList.toggle('center',!!g.c);
-  const dots=g.n?h('div',{class:'gd-dots','aria-hidden':'true'},[1,2,3,4,5,6].map(k=>h('i',{class:k<=g.n?'on':''}))):null;
+  const dots=g.n?h('div',{class:'gd-dots','aria-hidden':'true'},[1,2,3,4,5,6,7,8,9].map(k=>h('i',{class:k<=g.n?'on':''}))):null;
   const act=g.act?h('button',{type:'button',class:'gd-b mint',id:'gd-act',onclick:e=>{const b=e.currentTarget;try{g.actFn()}catch(x){}b.textContent='✔ Hecho';b.disabled=true;if(g.n===3||g.n===2)gdEl.append(h('div',{class:'gd-chip res '+(left?'r':'l')},g.n===2?'✔ Ficha armada con lo que contó':'✔ Reporte enviado y clasificado'));setTimeout(()=>{const r=gdEl.querySelector('.gd-chip.res');r&&r.remove()},4200)}},g.act):null;
   const nav=h('div',{class:'gd-nav'},
    g.end?[h('button',{type:'button',class:'gd-b mint',onclick:()=>{gdClose();const d=$('.open-deck');d&&d.click()}},'▶ Ver la presentación'),h('button',{type:'button',class:'gd-b',onclick:()=>gdShow(0)},'Volver a empezar'),h('button',{type:'button',class:'gd-b',onclick:gdClose},'Explorar la plataforma')]
-   :[i>0?h('button',{type:'button',class:'gd-b',onclick:go(-1)},'← Anterior'):null,g.free?h('button',{type:'button',class:'gd-b',onclick:gdClose},'Explorar por mi cuenta'):null,g.free?h('button',{type:'button',class:'gd-b mint',id:'gd-auto',onclick:()=>{gdAuto=true;gdShow(1)}},'▶ Reproducir de principio a fin'):h('button',{type:'button',class:'gd-b',id:'gd-pa',onclick:e=>{if(gdAuto){gdAuto=false;e.currentTarget.textContent='▶ Seguir solo'}else{gdAuto=true;e.currentTarget.textContent='❚❚ Pausar';gdAutoStep(g,i)}}},gdAuto?'❚❚ Pausar':'▶ Seguir solo'),act,h('button',{type:'button',class:'gd-b '+(act?'':'mint'),id:'gd-next',onclick:go(1)},g.cta||(g.n===6?'Cerrar el recorrido →':'Siguiente →'))]);
+   :[i>0?h('button',{type:'button',class:'gd-b',onclick:go(-1)},'← Anterior'):null,g.free?h('button',{type:'button',class:'gd-b',onclick:gdClose},'Explorar por mi cuenta'):null,act,h('button',{type:'button',class:'gd-b '+(act?'':'mint'),id:'gd-next',onclick:go(1)},g.cta||(g.n===9?'Cerrar el recorrido →':'Siguiente →'))]);
   const win=h('section',{class:'gd-win '+(g.c?'c ':left?'l ':'r ')+(g.end?'end':''),role:'dialog','aria-label':g.t},
    gdPhoto(g),h('button',{type:'button',class:'gd-x','aria-label':'Cerrar la demo',onclick:gdClose},'✕'),
    g.n?h('button',{type:'button',class:'gd-m','aria-label':'Minimizar o ampliar la ventana',onclick:()=>{win.classList.toggle('min')}},'—'):null,
