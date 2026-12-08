@@ -9,7 +9,7 @@ module.exports=async(req,res)=>{
   const model=String(q.model||MODEL),voice=String(q.voice||VOICE);
   try{
     const {generateSpeech}=await import('ai');
-    const st=q.style==='0'?undefined:(q.style&&q.style!=='1'?String(q.style).slice(0,300):STYLE);
+    const st=q.style?String(q.style).slice(0,300):undefined; // sin estilo por defecto: Gemini lo leia en voz alta
     const o={model,text:LINES[i],voice};if(st)o.instructions=st;if(q.speed)o.speed=parseFloat(q.speed);
     const r=await generateSpeech(o);
     const buf=Buffer.from(r.audio.uint8Array);
