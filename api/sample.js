@@ -4,7 +4,7 @@ async function call(model,prompt,token,signal){
   const r=await fetch('https://ai-gateway.vercel.sh/v1/chat/completions',{method:'POST',signal,
     headers:{'content-type':'application/json',authorization:'Bearer '+token,'x-vercel-oidc-token':token},
     body:JSON.stringify({model,messages:[{role:'user',content:prompt}],temperature:0.2,max_tokens:900})});
-  if(!r.ok)throw new Error(model+' '+r.status);
+  if(!r.ok){let d='';try{d=(await r.text()).slice(0,200)}catch(e){}throw new Error(model+' '+r.status+' '+d)}
   const j=await r.json();const t=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
   if(!t)throw new Error('vacio');return t;
 }
@@ -16,12 +16,12 @@ module.exports=async(req,res)=>{
     if(!prompt)return res.status(400).json({error:'prompt'})}
   const token=process.env.AI_GATEWAY_API_KEY||req.headers['x-vercel-oidc-token']||process.env.VERCEL_OIDC_TOKEN;
   if(!token)return res.status(503).json({error:'sin credencial'});
-  const t0=Date.now();let err;
+  const t0=Date.now();let err;const fails=[];
   for(const m of MODELS){
     if(bad[m]&&Date.now()-bad[m]<600000)continue; // modelo bloqueado: no gastar tiempo reintentando
     const ac=new AbortController(),to=setTimeout(()=>ac.abort(),m===MODELS[0]?12000:40000);
-    try{const text=await call(m,prompt,token,ac.signal);clearTimeout(to);return res.status(200).json({text,model:m,ms:Date.now()-t0})}
-    catch(e){clearTimeout(to);err=e;if(/ 40[0-3]/.test(String(e.message)))bad[m]=Date.now()}
+    try{const text=await call(m,prompt,token,ac.signal);clearTimeout(to);return res.status(200).json({text,model:m,ms:Date.now()-t0,fails})}
+    catch(e){clearTimeout(to);err=e;fails.push(String(e.message).slice(0,260));if(/ 40[0-3]/.test(String(e.message)))bad[m]=Date.now()}
   }
   res.status(502).json({error:String(err&&err.message||'fallo')});
 };
