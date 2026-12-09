@@ -1110,7 +1110,7 @@ function renderFicha(){const f=S.ficha,c=f.servicio_id?CATBY[f.servicio_id]:null
  const st=$('#fstate');st.textContent=S.confirmed?'Enviada a revisión':S.listo?'Lista para confirmar':'Borrador';st.className='pill '+(S.confirmed?'ok':S.listo?'info':'warn')}
 function renderSummary(){const w=$('#sumwrap');w.replaceChildren();if(S.confirmed||!S.listo)return;const f=S.ficha,c=f.servicio_id?CATBY[f.servicio_id]:null;
  w.append(h('div',{class:'sum'},h('h3',null,'¿Está bien este resumen?'),
-  h('p',{style:'margin:0 0 6px'},`${val(f.necesidad)||'Necesidad por confirmar'}${c?' ('+c.nombre+')':''}. Localidad: ${val(f.localidad)||'por confirmar'}.`),
+  h('p',{style:'margin:0 0 6px'},`${val(f.nombre)?'Nombre: '+f.nombre+'. ':''}${val(f.necesidad)||'Necesidad por confirmar'}${c&&val(f.necesidad)!==c.nombre?' ('+c.nombre+')':''}. Localidad: ${val(f.localidad)||'por confirmar'}.`),
   h('p',{class:'note',style:'margin:0 0 10px'},'Una persona real del DIF revisará, corroborará y decidirá. Esto no aprueba ningún trámite, traslado ni cita.'),
   h('div',{class:'row'},h('button',{type:'button',class:'btn',onclick:confirmCase},'Sí, enviar a revisión'),h('button',{type:'button',class:'btn ghost',onclick:()=>{S.listo=false;botSay('Claro. ¿Qué quiere cambiar?');renderAll()}},'Quiero corregir'))))}
 function botSay(t){S.msgs.push({who:'bot',text:t,t:hm()})}
