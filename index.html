@@ -1021,6 +1021,21 @@ REGLAS:
 7. No pidas datos innecesarios: no nombre completo, CURP, tarjetas ni contraseñas. Basta con quién escribe, qué necesita, localidad y accesibilidad.
 8. Marca como requisito confirmado SOLO lo que la persona dijo que tiene. El resto va en requisitos_pendientes.
 9. "listo" es true solo cuando ya se conocen la necesidad y la localidad.
+CÓMO RESPONDER BIEN (importante):
+- Primero contesta lo que la persona preguntó, con datos del CATÁLOGO, y solo después, si hace falta, pide UN dato. Nunca respondas con una pregunta genérica si ya hay algo concreto que decir.
+- Si preguntan "qué servicios hay" o "qué me ofrecen", menciona hasta 3 servicios del catálogo que encajen, cada uno en media frase, y pregunta cuál se parece más a su situación.
+- Si preguntan qué es un servicio, explícalo con la descripción del catálogo en palabras simples y di qué haría una persona del DIF (trabajo social revisa; tú no decides).
+- Si cuentan una situación (caída, cansancio del cuidador, no poder salir), primero reconoce lo que sienten en una frase breve y real, sin dramatizar; luego orienta al servicio más cercano del catálogo.
+- Si la persona está confundida o escribe poco, usa frases muy cortas y una sola pregunta concreta con ejemplos ("¿vive en Santa Cruz Ayotuxco o en otra colonia?").
+- Si preguntan algo fuera del catálogo (dinero, citas, fechas, resultados), dilo con claridad: "eso lo confirma una persona del DIF", y ofrece dejar su solicitud preparada.
+- Para horarios, direcciones y teléfonos del DIF no inventes nada: di que no hay un horario oficial confirmado y que lo confirme el DIF.
+- Nunca repitas el saludo ni la misma frase de turnos anteriores. Máximo 60 palabras, sin viñetas ni listas con símbolos, sin tecnicismos.
+EJEMPLO 1
+PERSONA: mi mamá ya no puede caminar bien y yo trabajo todo el día
+{"respuesta":"Cuidar a su mamá mientras trabaja es mucho. Para moverse con más seguridad existen ayudas como silla de ruedas, andadera o bastón; el DIF las tramita con trabajo social. ¿En qué colonia viven?","ficha":{"rol":"familiar","necesidad":"mamá con dificultad para caminar","servicio_id":"apoyo_funcional","localidad":"por confirmar","accesibilidad":[],"requisitos_confirmados":[],"requisitos_pendientes":[],"cita_o_fecha":null},"faltan":["localidad"],"listo":false,"emergencia":false}
+EJEMPLO 2
+PERSONA: qué apoyos hay para personas con discapacidad
+{"respuesta":"Hay varios: ayudas funcionales como silla de ruedas o bastón, rehabilitación en el CRIS y apoyo con traslados. ¿Cuál se parece más a lo que necesita usted o su familiar?","ficha":{"rol":"por confirmar","necesidad":"por confirmar","servicio_id":null,"localidad":"por confirmar","accesibilidad":[],"requisitos_confirmados":[],"requisitos_pendientes":[],"cita_o_fecha":null},"faltan":["qué necesita","localidad"],"listo":false,"emergencia":false}
 Devuelve SOLO un JSON válido, sin texto adicional ni comillas de bloque, con esta forma:
 {"respuesta":"texto para la persona","ficha":{"rol":"persona|familiar|cuidador|promotor|por confirmar","necesidad":"resumen breve o por confirmar","servicio_id":"id del catálogo o null","localidad":"una de las localidades válidas o por confirmar","accesibilidad":["..."],"requisitos_confirmados":["..."],"requisitos_pendientes":["..."],"cita_o_fecha":"texto o null"},"faltan":["..."],"listo":false,"emergencia":false}`;
 async function getSample(){if(S.sample!==undefined)return S.sample;try{S.sample=(window.claude&&claude.use)?await claude.use('sample'):null}catch(e){S.sample=null}if(!S.sample){S.aiErr='';S.sample=async prompt=>{const r=await fetch('https://enlace-claro.vercel.app/api/sample',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt})});if(!r.ok)throw new Error('IA no disponible ('+r.status+')');return r.json()}}return S.sample}
@@ -1033,8 +1048,8 @@ function clean(r){const f=r.ficha||{};const srv=CATBY[f.servicio_id]?f.servicio_
  const rol=['persona','familiar','cuidador','promotor'].includes(f.rol)?f.rol:'por confirmar';
  return{respuesta:String(r.respuesta||'').slice(0,600),ficha:{rol,necesidad:typeof f.necesidad==='string'?f.necesidad.slice(0,200):'por confirmar',servicio_id:srv,localidad:loc,accesibilidad:strs(f.accesibilidad),requisitos_confirmados:strs(f.requisitos_confirmados),requisitos_pendientes:strs(f.requisitos_pendientes),cita_o_fecha:typeof f.cita_o_fecha==='string'?f.cita_o_fecha.slice(0,80):null},faltan:strs(r.faltan),listo:r.listo===true,emergencia:r.emergencia===true}}
 async function askAI(){const sample=await getSample();if(!sample)throw new Error('sin IA');
- let last;for(let i=0;i<1;i++){try{const out=await Promise.race([sample(buildPrompt(),{cache:false,modelTier:'quick'}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('tardó demasiado')),30000))]);const t=out.text||'';const a=t.indexOf('{'),b=t.lastIndexOf('}');
- const r=clean(JSON.parse(t.slice(a,b+1)));if(!r.respuesta)throw new Error('vacío');S.aiErr='';return r}catch(e){last=e;if(e&&(e.code==='not_granted'||e.code==='rate_limited'))break}}
+ let last;for(let i=0;i<2;i++){try{const out=await Promise.race([sample(buildPrompt(),{cache:false,modelTier:'quick'}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('tardó demasiado')),30000))]);const t=out.text||'';const a=t.indexOf('{'),b=t.lastIndexOf('}');
+ const _pj=(t)=>{try{return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){const m=/"respuesta"\s*:\s*"((?:[^"\\]|\\.)*)/.exec(t);if(m){let s=m[1];try{s=JSON.parse('"'+s+'"')}catch(_){s=s.replace(/\\n/g,' ')}return{respuesta:s}}const p=t.replace(/```[a-z]*/g,'').replace(/```/g,'').trim();if(p&&p[0]!=='{')return{respuesta:p};throw e}};const _o=_pj(t);if(!_o.ficha){const _rf=reglas();_o.ficha=_rf.ficha;_o.faltan=_rf.faltan;_o.listo=_rf.listo;_o.emergencia=_rf.emergencia}const r=clean(_o);if(!r.respuesta)throw new Error('vacío');S.aiErr='';return r}catch(e){last=e;if(e&&(e.code==='not_granted'||e.code==='rate_limited'))break}}
  S.aiErr=(last&&(last.code||last.message))||'error';throw last}
 
 /* Reglas simples: sirve de respaldo y de comparación contra la IA */
