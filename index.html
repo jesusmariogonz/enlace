@@ -864,23 +864,6 @@ dl.ev{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.82rem;
   </div>
   <div style="display:grid;gap:16px">
    <div class="card ficha" aria-live="polite"><div class="row" style="justify-content:space-between"><h2>Lo que recibe la persona del DIF</h2><span class="pill warn" id="wa-state">Borrador</span></div><dl id="wa-fdl"></dl><p class="note" style="margin:10px 0 0">Mientras la persona platica, la IA arma esta ficha. No promete traslados, citas ni apoyos.</p></div>
-   <div class="card">
-    <h2>Cómo llega un mensaje hasta el panel</h2>
-    <div class="flow"><div><b>1. Persona</b>escribe o manda nota de voz</div><i>→</i><div><b>2. WhatsApp</b>API oficial de Meta</div><i>→</i><div><b>3. Servidor</b>recibe el mensaje (webhook)</div><i>→</i><div><b>4. IA + catálogo</b>solo fuentes verificadas</div><i>→</i><div><b>5. Base de datos</b>ficha y folio</div><i>→</i><div><b>6. Panel DIF</b>una persona revisa y decide</div></div>
-    <p class="note" style="margin:0">El promotor sin señal usa la misma ficha desde el celular y se sincroniza después.</p>
-   </div>
-   <div class="card">
-    <h2>Qué hace falta para llevarlo a WhatsApp real</h2>
-    <ul class="chk">
-     <li><span class="who">DIF</span><span>Cuenta de empresa en Meta y verificación del negocio. Debe hacerla la institución o el municipio, no el equipo.</span></li>
-     <li><span class="who">DIF</span><span>Un número de teléfono dedicado a la API de WhatsApp Business.</span></li>
-     <li><span class="who">Equipo</span><span>Servidor que recibe los mensajes, consulta el catálogo, llama a la IA y guarda la ficha (por ejemplo Vercel y una base de datos).</span></li>
-     <li><span class="who">Equipo</span><span>Para el hackathon: probar con el número de pruebas que Meta ofrece a desarrolladores, sin pedir nada al DIF.</span></li>
-     <li><span class="who">Equipo</span><span>El bot solo hace una tarea acotada (pre-registro con catálogo). Meta restringe los asistentes de IA de uso general en esta API desde enero de 2026; por eso conviene mantener el alcance cerrado.</span></li>
-     <li><span class="who">DIF</span><span>Aviso de privacidad y consentimiento. Los datos de salud y discapacidad son sensibles.</span></li>
-     <li><span class="who">DIF</span><span>Plantillas aprobadas para escribirle primero a una persona, y un horario real de atención humana.</span></li>
-    </ul>
-   </div>
   </div>
  </div>
 </section>
@@ -1417,7 +1400,7 @@ $('#tiles').before(h('div',{id:'live',class:'note',style:'margin:0 0 8px'}));
 setInterval(()=>{if(!$('#v-panel').hidden)pullRemote()},5000);
 (async()=>{try{const r=await fetch('/api/status',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const ph=$('#v-whatsapp .phone');if(!ph)return;
  const card=h('div',{class:'card',style:'grid-column:1/-1;margin-bottom:14px;border:2px solid '+(j.whatsapp?'var(--ok)':'var(--line)')},
-  j.whatsapp?h('div',null,h('h2',{style:'margin:0 0 6px'},'WhatsApp real de prueba ',h('span',{class:'pill ok'},'EN VIVO')),h('p',{style:'margin:0 0 6px'},'Escriba «hola» a este número de prueba'+(j.number?': '+String(j.number):'')+'. Su caso aparece en el Panel DIF.'),h('p',{class:'note',style:'margin:0'},'Número de prueba del Equipo 3. No es del DIF y no hay conexión con sus sistemas. La IA prepara; una persona decide.')):h('p',{class:'note',style:'margin:0'},'WhatsApp real: todavía no está conectado en esta versión; abajo se ve la simulación.'));
+  j.whatsapp?h('div',null,h('h2',{style:'margin:0 0 6px'},'WhatsApp real de prueba ',h('span',{class:'pill ok'},'EN VIVO')),h('p',{style:'margin:0 0 6px'},'Escriba «hola» a este número de prueba'+(j.number?': '+String(j.number):'')+'. Su caso aparece en el Panel DIF.'),h('p',{class:'note',style:'margin:0'},'Número de prueba del Equipo 3. No es del DIF y no hay conexión con sus sistemas. La IA prepara; una persona decide.')):h('span'));
  (ph.closest('.grid2')||ph.parentElement).before(card)}catch(e){}})();
 
 /* ---------- Iteración 3: explicabilidad, comparación y recorrido ---------- */
