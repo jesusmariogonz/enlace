@@ -1042,7 +1042,7 @@ Devuelve SOLO un JSON válido, sin texto adicional ni comillas de bloque, con es
 async function getSample(){if(S.sample!==undefined)return S.sample;try{S.sample=(window.claude&&claude.use)?await claude.use('sample'):null}catch(e){S.sample=null}if(!S.sample){S.aiErr='';S.sample=async prompt=>{const r=await fetch('https://enlace-claro.vercel.app/api/sample',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt})});if(!r.ok)throw new Error('IA no disponible ('+r.status+')');return r.json()}}return S.sample}
 function buildPrompt(){const hist=S.msgs.map(m=>(m.who==='me'?'PERSONA: ':'ASISTENTE: ')+m.text).join('\n');
  const cat=CAT.map(c=>({id:c.id,nombre:c.nombre,descripcion:c.desc,fuente:c.fuente,requisitos:c.req?{lista:c.req,tipo:c.reqEjemplo?'EJEMPLO NO OFICIAL':'oficial'}:'sin requisitos verificados: lo confirma una persona del DIF',disponibilidad:c.noConfirmado?'no confirmada':'según fuente'}));
- return `${SYS}\n\nCATÁLOGO (única fuente permitida):\n${JSON.stringify(cat)}\n\nLOCALIDADES VÁLIDAS: ${LOCS.join('; ')}\n\nFICHA ACTUAL: ${JSON.stringify(S.ficha)}\n\nCONVERSACIÓN:\n${hist}\n\nResponde ahora con el JSON.`}
+ return `${SYS}\n\nCATÁLOGO (única fuente permitida):\n${JSON.stringify(cat)}\n\nLOCALIDADES VÁLIDAS: ${LOCS.join('; ')}\n\nFICHA ACTUAL: ${JSON.stringify(S.ficha)}\n\nCONVERSACIÓN:\n${hist}${S.confirmed?'\n\nNOTA: la solicitud YA se envió a revisión con el folio '+S.folio+'. No pidas más datos ni vuelvas a pedir confirmar. Responde con calidez las dudas que tenga (qué sigue, qué servicios hay, contacto del DIF) y, si quiere registrar otra persona o necesidad, dile que toque «Nueva solicitud». Conserva la ficha como está.':''}\n\nResponde ahora con el JSON.`}
 const strs=(a,n=6)=>Array.isArray(a)?a.filter(x=>typeof x==='string').map(x=>x.slice(0,120)).slice(0,n):[];
 function clean(r){const f=r.ficha||{};const srv=CATBY[f.servicio_id]?f.servicio_id:null;
  const loc=LOCS.includes(f.localidad)?f.localidad:'por confirmar';
@@ -1081,7 +1081,7 @@ function reglas(){const txt=S.msgs.filter(m=>m.who==='me').map(m=>m.text).join('
  const falta=[];if(!f.servicio_id)falta.push('qué necesita');if(f.localidad==='por confirmar')falta.push('localidad');if(f.servicio_id&&f.localidad!=='por confirmar'&&f.nombre==='por confirmar')falta.push('nombre');
  const nm={apoyo_funcional:'Entiendo, moverse con dificultad hace todo más pesado.',cris:'Qué bueno que quiera cuidar su rehabilitación.',traslado:'Comprendo, llegar hasta el lugar suele ser lo más difícil.',psico:'Gracias por confiármelo. Sentirse así pesa, y no tiene que cargarlo en soledad.',juridica:'Entiendo, es un tema que preocupa.',clubes:'Qué bien buscar espacios para convivir.',comedor:'Gracias por decírmelo; veamos qué orientación hay.',medica:'Entiendo, la salud es lo primero.',sagrado:'Entiendo que es una decisión difícil.',maltrato:'Lamento mucho lo que me cuenta.'};
  const lastMe=(S.msgs.filter(m=>m.who==='me').slice(-1)[0]||{text:''}).text.toLowerCase().trim(),turns=S.msgs.filter(m=>m.who==='me').length;
- let r;const askLoc=/horario|a qu[eé] hora|direcci[oó]n|ubicaci[oó]n|oficinas?|contacto|tel[eé]fono|domicilio|c[oó]mo llego|d[oó]nde (est[aá]|queda|ubic|puedo ir|acudo|acudir)/.test(lastMe);if(!emerg&&askLoc)r=DIFINFO;else if(emerg)r='Lo que me cuenta es serio. Si hay riesgo para la vida, llame al 911 ahora mismo. Cuando esté a salvo, seguimos con su solicitud.';
+ let r;const askLoc=/horario|a qu[eé] hora|direcci[oó]n|ubicaci[oó]n|oficinas?|contacto|tel[eé]fono|domicilio|c[oó]mo llego|d[oó]nde (est[aá]|queda|ubic|puedo ir|acudo|acudir)/.test(lastMe);if(!emerg&&askLoc)r=DIFINFO;else if(S.confirmed&&!emerg)r='Su solicitud ya quedó enviada con el folio '+S.folio+'. Una persona del DIF la revisará; esto no promete traslado ni cita. Puede preguntarme lo que necesite, o tocar «Nueva solicitud» para registrar otra.';else if(emerg)r='Lo que me cuenta es serio. Si hay riesgo para la vida, llame al 911 ahora mismo. Cuando esté a salvo, seguimos con su solicitud.';
  else if(!f.servicio_id){if(/^(hola|buenas|buen d[ií]a|buenos d[ií]as|qu[eé] tal|hey)\b/.test(lastMe)&&lastMe.length<40)r='¡Hola! Qué gusto saludarle. Cuénteme con calma, con sus palabras: ¿en qué le puedo ayudar?';else if(turns>=2)r='Quiero entenderle bien. ¿Me lo cuenta de otra forma? Por ejemplo, si le cuesta moverse, si se siente solo o sola, o si necesita orientación para un trámite.';else r='Gracias por escribirme. Cuénteme un poco más: ¿qué es lo que más le preocupa o necesita ahora?'}
  else if(f.localidad==='por confirmar')r=(nm[f.servicio_id]||'Gracias por contármelo.')+' ¿En qué localidad o colonia vive? Así le oriento mejor.';
  else if(f.nombre==='por confirmar')r=(nm[f.servicio_id]||'Gracias por contármelo.')+' ¿Cómo se llama usted? Así dejo su solicitud a su nombre.';
@@ -1115,7 +1115,7 @@ function renderSummary(){const w=$('#sumwrap');w.replaceChildren();if(S.confirme
   h('div',{class:'row'},h('button',{type:'button',class:'btn',onclick:confirmCase},'Sí, enviar a revisión'),h('button',{type:'button',class:'btn ghost',onclick:()=>{S.listo=false;botSay('Claro. ¿Qué quiere cambiar?');renderAll()}},'Quiero corregir'))))}
 function botSay(t){S.msgs.push({who:'bot',text:t,t:hm()})}
 function renderAll(){renderChat();renderFicha();renderSummary();renderWA()}
-async function send(text){text=text.trim();if(!text||S.busy||S.confirmed)return;S.msgs.push({who:'me',text,t:hm(),voz:!!S.pendingVoz});S.pendingVoz=false;$('#msg').value='';S.busy=true;S.ack=ackFor(text);renderChat();
+async function send(text){text=text.trim();if(!text||S.busy)return;S.msgs.push({who:'me',text,t:hm(),voz:!!S.pendingVoz});S.pendingVoz=false;$('#msg').value='';S.busy=true;S.ack=ackFor(text);renderChat();
  let r;try{const _l=(S.msgs.filter(m=>m.who==='me').slice(-1)[0]||{text:''}).text.toLowerCase();if(/horario|a qu[eé] hora|direcci[oó]n|ubicaci[oó]n|oficinas?|contacto|tel[eé]fono|domicilio|c[oó]mo llego|d[oó]nde (est[aá]|queda|ubic|puedo ir|acudo|acudir)/.test(_l)){S.aiErr='';throw new Error('info fija')}r=await askAI();S.mode='ia'}catch(e){r=reglas();S.mode='reglas'}
  S.ficha=r.ficha;S.faltan=r.faltan;S.listo=r.listo;S.emerg=S.emerg||r.emergencia;S.busy=false;botSay(r.respuesta);await getTts();renderAll()}
 function ackFor(t){
@@ -1551,6 +1551,7 @@ reglas=function(){
  const txt=S.msgs.filter(m=>m.who==='me').map(m=>m.text).join(' ').toLowerCase();
  const r=base(),a=r.ficha;
  if(r.emergencia)return r;
+ if(S.confirmed||r.respuesta===DIFINFO)return r;
  if(!a.servicio_id&&/mover|camin|pararme|levantar|andar/.test(txt)){
   if(!a.accesibilidad.includes('Movilidad reducida'))a.accesibilidad.push('Movilidad reducida');
   r.respuesta='Entiendo, moverse con dificultad hace todo más pesado. ¿Qué le ayudaría más: un aparato para moverse, como silla de ruedas, bastón o andadera, o que alguien lo lleve a una consulta o terapia?';
