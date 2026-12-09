@@ -359,6 +359,45 @@ select,input,textarea{max-width:100%}
 .gd-pil strong{display:block;font-size:.95rem;color:#fff}
 .gd-pil span{display:block;font-size:.78rem;line-height:1.3;color:rgba(255,255,255,.78);margin-top:2px}
 
+/* Formato en papel (registro de promotor) */
+.card.paper{--ink:#1f2a44;--pen:#1b3a8a;--hand:"Segoe Print","Bradley Hand","Chalkboard SE","Marker Felt","Comic Sans MS",cursive;
+ position:relative;background:#fdf8ec;color:var(--ink);border:1px solid #d6cbad;padding:24px 22px 22px 70px !important;overflow:hidden;border-radius:4px !important;
+ box-shadow:0 1px 0 #fff inset,0 2px 0 #e8ddc0,0 18px 34px -16px rgba(0,0,0,.5)}
+.paper::before{content:"";z-index:0;position:absolute;left:54px;top:0;bottom:0;width:2px;background:rgba(200,60,60,.5);pointer-events:none}
+.paper::after{content:"";position:absolute;left:14px;top:0;bottom:0;width:26px;pointer-events:none;z-index:0;
+ background:radial-gradient(circle at 50% 50%,#c9bfa3 0 7px,#a89e84 8px,#eadfc3 9px,transparent 10px) 0 40px/26px 150px repeat-y}
+.paper .paper-head{border-bottom:2px solid var(--ink);margin-bottom:14px;padding-bottom:8px}
+.paper .paper-t{font:700 .7rem Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#5a6378}
+.paper h2{font:700 1.45rem Georgia,"Times New Roman",serif;color:var(--ink);margin:2px 0 6px;letter-spacing:.01em}
+.paper .paper-meta{display:flex;gap:18px;flex-wrap:wrap;font:.82rem Georgia,serif;color:#44506a}
+.paper .paper-meta b,.paper .paper-meta i{font-family:var(--hand);font-style:normal;font-weight:400;color:var(--pen);border-bottom:1px solid var(--ink);padding:0 6px}
+.paper .paper-stamp{position:absolute;right:14px;top:14px;transform:rotate(8deg);border:3px double #b91c1c;color:#b91c1c;font:700 .8rem Georgia,serif;letter-spacing:.18em;text-transform:uppercase;padding:3px 9px;border-radius:4px;opacity:.75}
+.paper>.note,.paper .note{font:italic .8rem Georgia,serif;color:#5a6378}
+.paper form{counter-reset:q;background:repeating-linear-gradient(transparent 0 33px,rgba(70,110,170,.2) 33px 34px)}
+.paper .f{counter-increment:q;margin-bottom:16px}
+.paper .f>label:first-child{font:700 .76rem Georgia,serif;letter-spacing:.06em;text-transform:uppercase;color:#44506a}
+.paper .f>label:first-child::before{content:counter(q) ". ";color:#b91c1c}
+.paper input[type=text],.paper select,.paper textarea{font-family:var(--hand);font-size:1.15rem;color:var(--pen);background:transparent;border:0 !important;border-bottom:1.5px solid var(--ink) !important;border-radius:0 !important;padding:5px 2px !important;box-shadow:none !important;width:100%;outline:none;background-color:transparent !important;min-height:0 !important}
+.paper input[type=text]:focus,.paper select:focus,.paper textarea:focus{background-color:rgba(255,236,150,.3) !important}
+.paper input::placeholder,.paper textarea::placeholder{color:rgba(27,58,138,.4);font-family:var(--hand)}
+.paper textarea{border-bottom:0 !important;line-height:28px;min-height:90px;background:repeating-linear-gradient(transparent 0 27px,rgba(31,42,68,.5) 27px 28px)}
+.paper .checks{gap:2px 14px}
+.paper .checks label{border:0 !important;background:transparent !important;border-radius:0 !important;padding:3px 0 !important;min-height:34px;font:1.05rem var(--hand);color:var(--pen)}
+.paper .checks input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;border:2px solid var(--ink);border-radius:3px;background:#fffdf6;position:relative;margin:0}
+.paper .checks input:checked::after{content:"✗";position:absolute;inset:-4px 0 0 0;text-align:center;font:700 26px/26px var(--hand);color:var(--pen)}
+.paper .checks input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.paper .sign{margin:20px 0 4px;padding-top:30px;border-bottom:1.5px solid var(--ink);position:relative}
+.paper .sign span{position:absolute;left:0;top:calc(100% + 3px);font:italic .72rem Georgia,serif;color:#5a6378;white-space:nowrap}
+.paper .sw{margin-top:22px;border:2px solid var(--ink) !important;border-radius:2px !important;background:rgba(255,255,255,.35) !important;font:.88rem Georgia,serif;color:var(--ink)}
+.paper .sw input{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;border:2px solid var(--ink);border-radius:3px;background:#fffdf6;position:relative}
+.paper .sw input:checked::after{content:"✗";position:absolute;inset:-4px 0 0 0;text-align:center;font:700 26px/26px var(--hand);color:var(--pen)}
+.paper .btn{background:transparent;color:#b91c1c;border:3px double #b91c1c;border-radius:4px;font:700 .95rem Georgia,serif;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-1.5deg);box-shadow:none}
+.paper .btn:hover{background:rgba(185,28,28,.08)}
+.paper details.prv summary{font:italic .8rem Georgia,serif}
+.paper #p-msg{font:1rem var(--hand);color:var(--pen)}
+@media(max-width:640px){.card.paper{padding:22px 14px 20px 52px !important}.paper::before{left:40px}.paper::after{left:6px}.paper .paper-stamp{position:static;display:inline-block;margin-bottom:6px}}
+@media(prefers-contrast:more),.hc .paper{--pen:#0a1f66}
+
 </style>
 <script>(function(){['append','prepend','replaceChildren'].forEach(function(k){var o=Element.prototype[k];Element.prototype[k]=function(){return o.apply(this,Array.prototype.slice.call(arguments).filter(function(a){return a!=null&&a!==false}))}})})();</script>
 <script>window.IMGSRC={"portada": "img/portada.jpg", "distancia": "img/distancia.jpg", "desconexion": "img/desconexion.jpg", "escuchar": "img/escuchar.jpg", "traslado": "img/traslado.jpg", "jornada": "img/jornada.jpg", "visita": "img/visita.jpg", "orientacion": "img/orientacion.jpg", "seguimiento": "img/seguimiento.jpg"};</script>
@@ -652,8 +691,7 @@ select,input,textarea{max-width:100%}
 </style>
 <section id="v-promotor" hidden>
   <div class="grid2">
-    <div class="card">
-      <h2>Registrar una visita</h2>
+    <div class="card paper"><span class="paper-stamp">Simulado</span><div class="paper-head"><div class="paper-t">Formato de registro comunitario</div><h2>Registrar una visita</h2><div class="paper-meta"><span>Fecha: <b id="paper-date"></b></span><span>Folio: <i>se asigna al guardar</i></span></div></div><script>try{document.getElementById("paper-date").textContent=new Date().toLocaleDateString("es-MX",{day:"2-digit",month:"long",year:"numeric"})}catch(e){}</script>
       <p class="note" style="margin-top:0">Para promotores y brigadistas. Funciona aunque no haya señal: la solicitud se guarda en este dispositivo (en el navegador) y se envía sola cuando regresa la conexión.</p>
       <details class="prv"><summary class="note">Qué datos se guardan, dónde y cuándo se envían</summary><ul class="note" style="margin:6px 0 0;padding-left:18px"><li><b>Qué:</b> tipo de servicio, localidad, una nota breve, accesibilidad y documentos marcados. Sin nombres completos ni domicilios.</li><li><b>Dónde:</b> en el almacenamiento local del navegador de este dispositivo. Si el servidor de la demostración está activo, también se envía una copia a él.</li><li><b>Cuándo se envía:</b> al recuperar la conexión o al pulsar «Sincronizar ahora».</li><li><b>Duplicados:</b> cada registro lleva un identificador único; un reenvío no crea otro.</li><li><b>Si falla:</b> el registro sigue en la cola y se reintenta; no se pierde.</li></ul></details>
       <form class="form" id="pform">
@@ -663,6 +701,7 @@ select,input,textarea{max-width:100%}
         <div class="f"><label>Accesibilidad</label><div class="checks" id="p-acc"></div></div>
         <div class="f" id="p-docs-w"><label>Documentos que ya tiene</label><div class="checks" id="p-docs"></div><div class="note" id="p-docs-note"></div></div>
         <div class="f"><label for="p-obs">Observaciones</label><textarea id="p-obs" rows="2" maxlength="300" placeholder="Ej. Vive sola, la calle no tiene pavimento"></textarea></div>
+        <div class="sign"><span>Firma o huella de la persona (ficticia)</span></div>
         <label class="sw"><input type="checkbox" id="p-ok"><span>La persona aceptó que se registre su solicitud. <span class="note">(Aviso de privacidad, finalidad y consentimiento: los define el DIF. Esta demostración usa solo datos ficticios y no debe usarse con personas reales.)</span></span></label>
         <div class="row"><button type="submit" class="btn">Guardar solicitud</button><span class="note" id="p-msg" role="status"></span></div>
       </form>
