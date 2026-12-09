@@ -1014,7 +1014,7 @@ const DIFINFO='Sobre horarios y ubicaciones del DIF Huixquilucan: busqué, pero 
 REGLAS:
 1. Español sencillo, frases cortas, trato respetuoso de usted. Respuesta de máximo 60 palabras. Habla como una persona cálida y cercana, no como un formulario: antes de preguntar, reconoce en una frase lo que la persona cuenta o siente; evita listas rígidas de opciones y varía tus frases.
 2. Máximo 2 preguntas por turno. Si el mensaje es ambiguo, haz UNA pregunta simple.
-3. NUNCA inventes requisitos, costos, fechas, horarios ni disponibilidad. Usa solo el CATÁLOGO. Si algo no está en el catálogo, di que lo confirma una persona del DIF. EXCEPCIÓN: si preguntan por horarios, dirección u oficinas, responde con este texto tal cual: ${DIFINFO}
+3. NUNCA inventes requisitos, costos, fechas, horarios ni disponibilidad. Usa solo el CATÁLOGO. Si algo no está en el catálogo, di que lo confirma una persona del DIF.
 4. Si el catálogo marca requisitos como ejemplo, di claramente que son "de ejemplo y no oficiales".
 5. No diagnostiques ni recomiendes medicamentos. Si hay urgencia médica, violencia o riesgo de vida, indica llamar al 911 y pon emergencia=true.
 6. No apruebas ni prometes nada. Solo preparas una solicitud para revisión humana.
@@ -1060,7 +1060,7 @@ function reglas(){const txt=S.msgs.filter(m=>m.who==='me').map(m=>m.text).join('
  const falta=[];if(!f.servicio_id)falta.push('qué necesita');if(f.localidad==='por confirmar')falta.push('localidad');
  const nm={apoyo_funcional:'Entiendo, moverse con dificultad hace todo más pesado.',cris:'Qué bueno que quiera cuidar su rehabilitación.',traslado:'Comprendo, llegar hasta el lugar suele ser lo más difícil.',psico:'Gracias por confiármelo. Sentirse así pesa, y no tiene que cargarlo en soledad.',juridica:'Entiendo, es un tema que preocupa.',clubes:'Qué bien buscar espacios para convivir.',comedor:'Gracias por decírmelo; veamos qué orientación hay.',medica:'Entiendo, la salud es lo primero.',sagrado:'Entiendo que es una decisión difícil.',maltrato:'Lamento mucho lo que me cuenta.'};
  const lastMe=(S.msgs.filter(m=>m.who==='me').slice(-1)[0]||{text:''}).text.toLowerCase().trim(),turns=S.msgs.filter(m=>m.who==='me').length;
- let r;const askLoc=/horario|a qu[eé] hora|direcci[oó]n|ubicaci[oó]n|oficinas?|d[oó]nde (est[aá]|queda|ubic|puedo ir|acudo|acudir)/.test(lastMe);if(!emerg&&askLoc)r=DIFINFO;else if(emerg)r='Lo que me cuenta es serio. Si hay riesgo para la vida, llame al 911 ahora mismo. Cuando esté a salvo, seguimos con su solicitud.';
+ let r;const askLoc=/horario|a qu[eé] hora|direcci[oó]n|ubicaci[oó]n|oficinas?|contacto|tel[eé]fono|domicilio|c[oó]mo llego|d[oó]nde (est[aá]|queda|ubic|puedo ir|acudo|acudir)/.test(lastMe);if(!emerg&&askLoc)r=DIFINFO;else if(emerg)r='Lo que me cuenta es serio. Si hay riesgo para la vida, llame al 911 ahora mismo. Cuando esté a salvo, seguimos con su solicitud.';
  else if(!f.servicio_id){if(/^(hola|buenas|buen d[ií]a|buenos d[ií]as|qu[eé] tal|hey)\b/.test(lastMe)&&lastMe.length<40)r='¡Hola! Qué gusto saludarle. Cuénteme con calma, con sus palabras: ¿en qué le puedo ayudar?';else if(turns>=2)r='Quiero entenderle bien. ¿Me lo cuenta de otra forma? Por ejemplo, si le cuesta moverse, si se siente solo o sola, o si necesita orientación para un trámite.';else r='Gracias por escribirme. Cuénteme un poco más: ¿qué es lo que más le preocupa o necesita ahora?'}
  else if(f.localidad==='por confirmar')r=(nm[f.servicio_id]||'Gracias por contármelo.')+' ¿En qué localidad o colonia vive? Así le oriento mejor.';
  else{r=(nm[f.servicio_id]||'Gracias por contármelo.')+' Ya tengo lo necesario para preparar su solicitud. '+(c.req?(c.reqEjemplo?'Como ejemplo de demostración, suelen pedirse: '+c.req.join(', ')+'. No son requisitos oficiales.':''):'Los requisitos los confirma una persona del DIF.')+' Revise el resumen; si está bien, la mando a revisión de una persona del DIF, que es quien decide.'}
@@ -1094,7 +1094,7 @@ function renderSummary(){const w=$('#sumwrap');w.replaceChildren();if(S.confirme
 function botSay(t){S.msgs.push({who:'bot',text:t,t:hm()})}
 function renderAll(){renderChat();renderFicha();renderSummary();renderWA()}
 async function send(text){text=text.trim();if(!text||S.busy||S.confirmed)return;S.msgs.push({who:'me',text,t:hm(),voz:!!S.pendingVoz});S.pendingVoz=false;$('#msg').value='';S.busy=true;S.ack=ackFor(text);renderChat();
- let r;try{r=await askAI();S.mode='ia'}catch(e){r=reglas();S.mode='reglas'}
+ let r;try{const _l=(S.msgs.filter(m=>m.who==='me').slice(-1)[0]||{text:''}).text.toLowerCase();if(/horario|a qu[eé] hora|direcci[oó]n|ubicaci[oó]n|oficinas?|contacto|tel[eé]fono|domicilio|c[oó]mo llego|d[oó]nde (est[aá]|queda|ubic|puedo ir|acudo|acudir)/.test(_l)){S.aiErr='';throw new Error('info fija')}r=await askAI();S.mode='ia'}catch(e){r=reglas();S.mode='reglas'}
  S.ficha=r.ficha;S.faltan=r.faltan;S.listo=r.listo;S.emerg=S.emerg||r.emergencia;S.busy=false;botSay(r.respuesta);await getTts();renderAll()}
 function ackFor(t){
  if(/(911|emergencia|sangr|no respira|inconsciente|me quiero morir|suicid|golpe|viol)/i.test(t))return 'Estoy aquí contigo. Si hay peligro ahora mismo, llama al 911. Ya te leo…';
