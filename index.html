@@ -992,7 +992,7 @@ const S={msgs:[],ficha:blank(),faltan:[],listo:false,emerg:false,confirmed:false
   {id:'seed3',folio:'CM-DEMO-0003',canal:'Digital',srv:'traslado',loc:'San Francisco Ayotuxco',rol:'cuidador',nec:'Necesita llegar a sus terapias de rehabilitación.',acc:['Silla de ruedas','Necesita acompañante'],ok:[],pend:[],estado:'Falta información',prio:'Sin definir',creado:'04/12/2026, 18:30',orig:['Cuido a una señora en silla de ruedas y no tiene cómo llegar a sus terapias.'],hist:[{t:'05/12/2026, 8:05',x:'Se pidió confirmar días y horario de terapias (ejemplo)'}],ficticio:true}
  ],
  seq:4,sel:'seed1',online:true,queue:[],synced:new Set(),last:null};
-function blank(){return{rol:'por confirmar',necesidad:'por confirmar',servicio_id:null,localidad:'por confirmar',accesibilidad:[],requisitos_confirmados:[],requisitos_pendientes:[],cita_o_fecha:null}}
+function blank(){return{nombre:'por confirmar',rol:'por confirmar',necesidad:'por confirmar',servicio_id:null,localidad:'por confirmar',accesibilidad:[],requisitos_confirmados:[],requisitos_pendientes:[],cita_o_fecha:null}}
 
 /* ---------- Accesibilidad ---------- */
 const root=document.documentElement;let fs=18;
@@ -1018,9 +1018,9 @@ REGLAS:
 4. Si el catálogo marca requisitos como ejemplo, di claramente que son "de ejemplo y no oficiales".
 5. No diagnostiques ni recomiendes medicamentos. Si hay urgencia médica, violencia o riesgo de vida, indica llamar al 911 y pon emergencia=true.
 6. No apruebas ni prometes nada. Solo preparas una solicitud para revisión humana.
-7. No pidas datos innecesarios: no nombre completo, CURP, tarjetas ni contraseñas. Basta con quién escribe, qué necesita, localidad y accesibilidad.
+7. No pidas datos innecesarios: nunca CURP, tarjetas ni contraseñas. Basta con quién escribe, su nombre (nombre y un apellido), qué necesita, localidad y accesibilidad.
 8. Marca como requisito confirmado SOLO lo que la persona dijo que tiene. El resto va en requisitos_pendientes.
-9. "listo" es true solo cuando ya se conocen la necesidad y la localidad.
+9. "listo" es true solo cuando ya se conocen la necesidad, la localidad y el nombre.
 CÓMO RESPONDER BIEN (importante):
 - Primero contesta lo que la persona preguntó, con datos del CATÁLOGO, y solo después, si hace falta, pide UN dato. Nunca respondas con una pregunta genérica si ya hay algo concreto que decir.
 - Si preguntan "qué servicios hay" o "qué me ofrecen", menciona hasta 3 servicios del catálogo que encajen, cada uno en media frase, y pregunta cuál se parece más a su situación.
@@ -1032,12 +1032,13 @@ CÓMO RESPONDER BIEN (importante):
 - Nunca repitas el saludo ni la misma frase de turnos anteriores. Máximo 60 palabras, sin viñetas ni listas con símbolos, sin tecnicismos.
 EJEMPLO 1
 PERSONA: mi mamá ya no puede caminar bien y yo trabajo todo el día
-{"respuesta":"Cuidar a su mamá mientras trabaja es mucho. Para moverse con más seguridad existen ayudas como silla de ruedas, andadera o bastón; el DIF las tramita con trabajo social. ¿En qué colonia viven?","ficha":{"rol":"familiar","necesidad":"mamá con dificultad para caminar","servicio_id":"apoyo_funcional","localidad":"por confirmar","accesibilidad":[],"requisitos_confirmados":[],"requisitos_pendientes":[],"cita_o_fecha":null},"faltan":["localidad"],"listo":false,"emergencia":false}
+{"respuesta":"Cuidar a su mamá mientras trabaja es mucho. Para moverse con más seguridad existen ayudas como silla de ruedas, andadera o bastón; el DIF las tramita con trabajo social. ¿En qué colonia viven?","ficha":{"nombre":"por confirmar","rol":"familiar","necesidad":"mamá con dificultad para caminar","servicio_id":"apoyo_funcional","localidad":"por confirmar","accesibilidad":[],"requisitos_confirmados":[],"requisitos_pendientes":[],"cita_o_fecha":null},"faltan":["localidad","nombre"],"listo":false,"emergencia":false}
 EJEMPLO 2
 PERSONA: qué apoyos hay para personas con discapacidad
-{"respuesta":"Hay varios: ayudas funcionales como silla de ruedas o bastón, rehabilitación en el CRIS y apoyo con traslados. ¿Cuál se parece más a lo que necesita usted o su familiar?","ficha":{"rol":"por confirmar","necesidad":"por confirmar","servicio_id":null,"localidad":"por confirmar","accesibilidad":[],"requisitos_confirmados":[],"requisitos_pendientes":[],"cita_o_fecha":null},"faltan":["qué necesita","localidad"],"listo":false,"emergencia":false}
+{"respuesta":"Hay varios: ayudas funcionales como silla de ruedas o bastón, rehabilitación en el CRIS y apoyo con traslados. ¿Cuál se parece más a lo que necesita usted o su familiar?","ficha":{"nombre":"por confirmar","rol":"por confirmar","necesidad":"por confirmar","servicio_id":null,"localidad":"por confirmar","accesibilidad":[],"requisitos_confirmados":[],"requisitos_pendientes":[],"cita_o_fecha":null},"faltan":["qué necesita","localidad"],"listo":false,"emergencia":false}
+- Cuando ya sepas qué necesita y su localidad, pregunta su nombre con calidez ("¿Cómo se llama usted? Así dejo su solicitud a su nombre."). Basta nombre y un apellido. Guarda lo que diga en ficha.nombre y consérvalo en los turnos siguientes; si no lo ha dicho, pon "por confirmar". Úsalo de vez en cuando para dirigirte a la persona, sin exagerar.
 Devuelve SOLO un JSON válido, sin texto adicional ni comillas de bloque, con esta forma:
-{"respuesta":"texto para la persona","ficha":{"rol":"persona|familiar|cuidador|promotor|por confirmar","necesidad":"resumen breve o por confirmar","servicio_id":"id del catálogo o null","localidad":"una de las localidades válidas o por confirmar","accesibilidad":["..."],"requisitos_confirmados":["..."],"requisitos_pendientes":["..."],"cita_o_fecha":"texto o null"},"faltan":["..."],"listo":false,"emergencia":false}`;
+{"respuesta":"texto para la persona","ficha":{"nombre":"nombre que dijo la persona o por confirmar","rol":"persona|familiar|cuidador|promotor|por confirmar","necesidad":"resumen breve o por confirmar","servicio_id":"id del catálogo o null","localidad":"una de las localidades válidas o por confirmar","accesibilidad":["..."],"requisitos_confirmados":["..."],"requisitos_pendientes":["..."],"cita_o_fecha":"texto o null"},"faltan":["..."],"listo":false,"emergencia":false}`;
 async function getSample(){if(S.sample!==undefined)return S.sample;try{S.sample=(window.claude&&claude.use)?await claude.use('sample'):null}catch(e){S.sample=null}if(!S.sample){S.aiErr='';S.sample=async prompt=>{const r=await fetch('https://enlace-claro.vercel.app/api/sample',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt})});if(!r.ok)throw new Error('IA no disponible ('+r.status+')');return r.json()}}return S.sample}
 function buildPrompt(){const hist=S.msgs.map(m=>(m.who==='me'?'PERSONA: ':'ASISTENTE: ')+m.text).join('\n');
  const cat=CAT.map(c=>({id:c.id,nombre:c.nombre,descripcion:c.desc,fuente:c.fuente,requisitos:c.req?{lista:c.req,tipo:c.reqEjemplo?'EJEMPLO NO OFICIAL':'oficial'}:'sin requisitos verificados: lo confirma una persona del DIF',disponibilidad:c.noConfirmado?'no confirmada':'según fuente'}));
@@ -1046,7 +1047,7 @@ const strs=(a,n=6)=>Array.isArray(a)?a.filter(x=>typeof x==='string').map(x=>x.s
 function clean(r){const f=r.ficha||{};const srv=CATBY[f.servicio_id]?f.servicio_id:null;
  const loc=LOCS.includes(f.localidad)?f.localidad:'por confirmar';
  const rol=['persona','familiar','cuidador','promotor'].includes(f.rol)?f.rol:'por confirmar';
- return{respuesta:String(r.respuesta||'').slice(0,600),ficha:{rol,necesidad:typeof f.necesidad==='string'?f.necesidad.slice(0,200):'por confirmar',servicio_id:srv,localidad:loc,accesibilidad:strs(f.accesibilidad),requisitos_confirmados:strs(f.requisitos_confirmados),requisitos_pendientes:strs(f.requisitos_pendientes),cita_o_fecha:typeof f.cita_o_fecha==='string'?f.cita_o_fecha.slice(0,80):null},faltan:strs(r.faltan),listo:r.listo===true,emergencia:r.emergencia===true}}
+ return{respuesta:String(r.respuesta||'').slice(0,600),ficha:{rol,nombre:(typeof f.nombre==='string'&&f.nombre.trim()&&f.nombre!=='por confirmar')?f.nombre.trim().slice(0,60):((S.ficha&&S.ficha.nombre)||'por confirmar'),necesidad:typeof f.necesidad==='string'?f.necesidad.slice(0,200):'por confirmar',servicio_id:srv,localidad:loc,accesibilidad:strs(f.accesibilidad),requisitos_confirmados:strs(f.requisitos_confirmados),requisitos_pendientes:strs(f.requisitos_pendientes),cita_o_fecha:typeof f.cita_o_fecha==='string'?f.cita_o_fecha.slice(0,80):null},faltan:strs(r.faltan),listo:r.listo===true,emergencia:r.emergencia===true}}
 async function askAI(){const sample=await getSample();if(!sample)throw new Error('sin IA');
  let last;for(let i=0;i<2;i++){try{const out=await Promise.race([sample(buildPrompt(),{cache:false,modelTier:'quick'}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('tardó demasiado')),30000))]);const t=out.text||'';const a=t.indexOf('{'),b=t.lastIndexOf('}');
  const _pj=(t)=>{try{return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){const m=/"respuesta"\s*:\s*"((?:[^"\\]|\\.)*)/.exec(t);if(m){let s=m[1];try{s=JSON.parse('"'+s+'"')}catch(_){s=s.replace(/\\n/g,' ')}return{respuesta:s}}const p=t.replace(/```[a-z]*/g,'').replace(/```/g,'').trim();if(p&&p[0]!=='{')return{respuesta:p};throw e}};const _o=_pj(t);if(!_o.ficha){const _rf=reglas();_o.ficha=_rf.ficha;_o.faltan=_rf.faltan;_o.listo=_rf.listo;_o.emergencia=_rf.emergencia}const r=clean(_o);if(!r.respuesta)throw new Error('vacío');S.aiErr='';return r}catch(e){last=e;if(e&&(e.code==='not_granted'||e.code==='rate_limited'))break}}
@@ -1054,13 +1055,18 @@ async function askAI(){const sample=await getSample();if(!sample)throw new Error
 
 /* Reglas simples: sirve de respaldo y de comparación contra la IA */
 function reglas(){const txt=S.msgs.filter(m=>m.who==='me').map(m=>m.text).join(' ').toLowerCase();const f=Object.assign(blank(),S.ficha);
+ {const ms=S.msgs;const STOP=/^(promotor|brigadista|una|un|el|la|mam[aá]|pap[aá]|hija|hijo|nieto|nieta|vecin|persona|adult|mayor|de|del|hola|buenas|si|sí|no|yo)$/i;
+  for(let i=0;i<ms.length;i++){if(ms[i].who!=='me')continue;const t=ms[i].text.trim();
+   let m=/(?:me llamo|mi nombre es|mi nombre completo es|soy)\s+([A-Za-zÁÉÍÓÚÑáéíóúñ]+(?:\s+(?:de\s+|del\s+|de la\s+)?[A-Za-zÁÉÍÓÚÑáéíóúñ]+){0,2})/i.exec(t);
+   if(m&&!STOP.test(m[1].split(/\s+/)[0])){f.nombre=m[1].split(/\s+/).map(w=>/^(de|del|la)$/i.test(w)?w.toLowerCase():w[0].toUpperCase()+w.slice(1)).join(' ');continue}
+   const prev=ms[i-1];if(prev&&prev.who!=='me'&&/c[oó]mo se llama usted/i.test(prev.text)&&!/\d/.test(t)&&t.split(/\s+/).length<=4&&t.length>1&&!/[?¿]/.test(t)&&!STOP.test(t.split(/\s+/)[0])){f.nombre=t.replace(/^(es|soy|me llamo)\s+/i,'').split(/\s+/).map(w=>/^(de|del|la)$/i.test(w)?w.toLowerCase():w[0].toUpperCase()+w.slice(1)).join(' ')}}}
  const has=re=>re.test(txt);
  if(has(/maltrat|golpe(a|ó)|abuso|violencia/))f.servicio_id='maltrato';
  else if(has(/gerontol|asilo|estancia (permanente|temporal)|abandon|sagrado coraz[oó]n|ya no puede vivir sol/))f.servicio_id='sagrado';
  else if(has(/silla|andadera|andador|bast[oó]n|muleta|cuesta (trabajo )?(caminar|moverse|salir)|no puede (caminar|moverse|salir)|moverme|moverse|caminar/))f.servicio_id='apoyo_funcional';
  else if(has(/rehabilit|terapia|fisioterap/)&&!has(/traslad|llev|llegar/))f.servicio_id='cris';
  else if(has(/traslad|llevar|llegar|transporte/))f.servicio_id='traslado';
- else if(has(/triste|ansied|psic[oó]log|deprim/))f.servicio_id='psico';
+ else if(has(/triste|ansied|psic[oó]l[oó]g|psic[oó]log|deprim|emocional|estr[eé]s|sol[oa] y|desanim|llorar/))f.servicio_id='psico';
  else if(has(/abogad|legal|pensi[oó]n|demanda/))f.servicio_id='juridica';
  else if(has(/club|convivir|actividad|casa de d[ií]a/))f.servicio_id='clubes';
  else if(has(/comida|despensa|comedor|alimento/))f.servicio_id='comedor';
@@ -1072,13 +1078,14 @@ function reglas(){const txt=S.msgs.filter(m=>m.who==='me').map(m=>m.text).join('
  const c=f.servicio_id?CATBY[f.servicio_id]:null;f.requisitos_confirmados=[];f.requisitos_pendientes=[];
  if(c&&c.req){const ok=[];[[/\bine\b|identificaci/,/ine\b|identificaci/i],[/comprobante/,/comprobante/i],[/curp/,/curp/i],[/acta/,/acta/i]].forEach(([t,r])=>{if(has(t)){const q=c.req.find(x=>r.test(x));if(q&&!ok.includes(q))ok.push(q)}});f.requisitos_confirmados=ok;f.requisitos_pendientes=c.req.filter(x=>!ok.includes(x))}
  const emerg=has(/emergencia|no respira|dolor de pecho|me quiero morir|se cay[oó] y no|golpe(a|ó)|violencia/);
- const falta=[];if(!f.servicio_id)falta.push('qué necesita');if(f.localidad==='por confirmar')falta.push('localidad');
+ const falta=[];if(!f.servicio_id)falta.push('qué necesita');if(f.localidad==='por confirmar')falta.push('localidad');if(f.servicio_id&&f.localidad!=='por confirmar'&&f.nombre==='por confirmar')falta.push('nombre');
  const nm={apoyo_funcional:'Entiendo, moverse con dificultad hace todo más pesado.',cris:'Qué bueno que quiera cuidar su rehabilitación.',traslado:'Comprendo, llegar hasta el lugar suele ser lo más difícil.',psico:'Gracias por confiármelo. Sentirse así pesa, y no tiene que cargarlo en soledad.',juridica:'Entiendo, es un tema que preocupa.',clubes:'Qué bien buscar espacios para convivir.',comedor:'Gracias por decírmelo; veamos qué orientación hay.',medica:'Entiendo, la salud es lo primero.',sagrado:'Entiendo que es una decisión difícil.',maltrato:'Lamento mucho lo que me cuenta.'};
  const lastMe=(S.msgs.filter(m=>m.who==='me').slice(-1)[0]||{text:''}).text.toLowerCase().trim(),turns=S.msgs.filter(m=>m.who==='me').length;
  let r;const askLoc=/horario|a qu[eé] hora|direcci[oó]n|ubicaci[oó]n|oficinas?|contacto|tel[eé]fono|domicilio|c[oó]mo llego|d[oó]nde (est[aá]|queda|ubic|puedo ir|acudo|acudir)/.test(lastMe);if(!emerg&&askLoc)r=DIFINFO;else if(emerg)r='Lo que me cuenta es serio. Si hay riesgo para la vida, llame al 911 ahora mismo. Cuando esté a salvo, seguimos con su solicitud.';
  else if(!f.servicio_id){if(/^(hola|buenas|buen d[ií]a|buenos d[ií]as|qu[eé] tal|hey)\b/.test(lastMe)&&lastMe.length<40)r='¡Hola! Qué gusto saludarle. Cuénteme con calma, con sus palabras: ¿en qué le puedo ayudar?';else if(turns>=2)r='Quiero entenderle bien. ¿Me lo cuenta de otra forma? Por ejemplo, si le cuesta moverse, si se siente solo o sola, o si necesita orientación para un trámite.';else r='Gracias por escribirme. Cuénteme un poco más: ¿qué es lo que más le preocupa o necesita ahora?'}
  else if(f.localidad==='por confirmar')r=(nm[f.servicio_id]||'Gracias por contármelo.')+' ¿En qué localidad o colonia vive? Así le oriento mejor.';
- else{r=(nm[f.servicio_id]||'Gracias por contármelo.')+' Ya tengo lo necesario para preparar su solicitud. '+(c.req?(c.reqEjemplo?'Como ejemplo de demostración, suelen pedirse: '+c.req.join(', ')+'. No son requisitos oficiales.':''):'Los requisitos los confirma una persona del DIF.')+' Revise el resumen; si está bien, la mando a revisión de una persona del DIF, que es quien decide.'}
+ else if(f.nombre==='por confirmar')r=(nm[f.servicio_id]||'Gracias por contármelo.')+' ¿Cómo se llama usted? Así dejo su solicitud a su nombre.';
+ else{r=(nm[f.servicio_id]||'Gracias por contármelo.')+(f.nombre!=='por confirmar'?' Gracias, '+f.nombre.split(' ')[0]+'.':'')+' Ya tengo lo necesario para preparar su solicitud. '+(c.req?(c.reqEjemplo?'Como ejemplo de demostración, suelen pedirse: '+c.req.join(', ')+'. No son requisitos oficiales.':''):'Los requisitos los confirma una persona del DIF.')+' Revise el resumen; si está bien, la mando a revisión de una persona del DIF, que es quien decide.'}
  return{respuesta:r,ficha:f,faltan:falta,listo:!emerg&&falta.length===0,emergencia:emerg}}
 
 /* ---------- Chat ---------- */
@@ -1091,7 +1098,7 @@ function renderChat(){const c=$('#chat');c.replaceChildren(...S.msgs.map(m=>{con
  const wm=$('#wa-mode');if(wm)wm.textContent=S.msgs.length<=1?'la IA responde al escribir':(S.mode==='ia'?'IA conectada':'respaldo por reglas'+(S.aiErr?' ['+String(S.aiErr).slice(0,40)+']':''));const m=$('#mode');m.textContent=S.mode==='ia'?'IA conectada':'Reglas simples (sin IA)'+(S.aiErr?' · '+S.aiErr:'');m.className='pill '+(S.mode==='ia'?'info':'warn')}
 function val(v){return v&&v!=='por confirmar'?v:null}
 function renderFicha(){const f=S.ficha,c=f.servicio_id?CATBY[f.servicio_id]:null;const tbc=h('span',{class:'tbc'},'Por confirmar');
- const rows=[['Quién escribe',val(f.rol)?({persona:'La propia persona',familiar:'Un familiar',cuidador:'Su cuidador o cuidadora',promotor:'Promotor comunitario'})[f.rol]:null],
+ const rows=[['Nombre',val(f.nombre)],['Quién escribe',val(f.rol)?({persona:'La propia persona',familiar:'Un familiar',cuidador:'Su cuidador o cuidadora',promotor:'Promotor comunitario'})[f.rol]:null],
   ['Qué necesita',val(f.necesidad)],['Servicio',c?c.nombre:null],['Localidad',val(f.localidad)],
   ['Accesibilidad',f.accesibilidad.length?f.accesibilidad.join(', '):null]];
  const dl=$('#fdl');dl.replaceChildren();
@@ -1116,7 +1123,7 @@ function ackFor(t){
  const a=['Te leo, dame un momento…','Gracias por contármelo. Lo estoy revisando…','Ya te leo, un momento por favor…','Entiendo. Déjame ver cómo ayudarte…'];
  return a[(t.length+(S.msgs.length||0))%a.length]}
 function confirmCase(){const f=S.ficha;const folio='CM-DEMO-'+String(S.seq++).padStart(4,'0');
- const k={id:'c'+Date.now(),folio,canal:'Digital',srv:f.servicio_id,loc:val(f.localidad)||'por confirmar',rol:f.rol,nec:val(f.necesidad)||'por confirmar',acc:f.accesibilidad,ok:f.requisitos_confirmados,pend:f.requisitos_pendientes,estado:'Pendiente de revisión',prio:'Sin definir',creado:now(),orig:S.msgs.filter(m=>m.who==='me').map(m=>m.text),hist:[],via:S.mode};
+ const k={id:'c'+Date.now(),folio,canal:'Digital',srv:f.servicio_id,nombre:val(f.nombre)||'por confirmar',loc:val(f.localidad)||'por confirmar',rol:f.rol,nec:val(f.necesidad)||'por confirmar',acc:f.accesibilidad,ok:f.requisitos_confirmados,pend:f.requisitos_pendientes,estado:'Pendiente de revisión',prio:'Sin definir',creado:now(),orig:S.msgs.filter(m=>m.who==='me').map(m=>m.text),hist:[],via:S.mode};
  S.cases.unshift(k);S.sel=k.id;S.confirmed=true;S.folio=folio;remotePost(k);renderAll();
  const w=$('#sumwrap');w.replaceChildren(h('div',{class:'sum done'},h('div',{class:'note'},'Su número de folio (demostración)'),h('div',{class:'folio'},folio),h('p',null,'Esto es un pre-registro de demostración. No es una solicitud formal ni aprueba ningún apoyo.'),h('ol',{style:'text-align:left;margin:8px auto;max-width:460px;padding-left:20px'},h('li',null,'Guarde este folio.'),h('li',null,'Una persona del DIF revisa lo que usted contó.'),h('li',null,'Si falta algo, el DIF decide cómo pedírselo.'),h('li',null,'También puede acudir en persona o con una promotora o promotor comunitario.')),h('p',{class:'note'},'En esta demostración no se contactará a nadie.'),
   h('div',{class:'row',style:'justify-content:center'},h('button',{type:'button',class:'btn',onclick:()=>show('panel')},'Verla en el Panel DIF'),h('button',{type:'button',class:'btn ghost',onclick:reset},'Nueva solicitud'))))}
@@ -1166,7 +1173,7 @@ function renderDetail(){const d=$('#detail');const k=S.cases.find(x=>x.id===S.se
  d.append(h('div',{class:'row',style:'justify-content:space-between'},h('h2',{style:'margin:0'},k.folio),h('span',{class:'pill '+pillFor(k.estado)},k.estado)),
   h('p',{class:'note',style:'margin:4px 0 12px'},`${k.canal} · recibida ${k.creado}${k.via?' · armada con '+(k.via==='ia'?'IA':k.via):''}`),
   h('dl',{style:'display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0'},
-   h('dt',{class:'note'},'Necesidad'),h('dd',{style:'margin:0'},k.nec),h('dt',{class:'note'},'Servicio'),h('dd',{style:'margin:0'},c?c.nombre:'Por definir'),
+   h('dt',{class:'note'},'Nombre'),h('dd',{style:'margin:0'},k.nombre||'Por confirmar'),h('dt',{class:'note'},'Necesidad'),h('dd',{style:'margin:0'},k.nec),h('dt',{class:'note'},'Servicio'),h('dd',{style:'margin:0'},c?c.nombre:'Por definir'),
    h('dt',{class:'note'},'Localidad'),h('dd',{style:'margin:0'},k.loc),h('dt',{class:'note'},'Accesibilidad'),h('dd',{style:'margin:0'},k.acc.length?k.acc.join(', '):'Sin indicar'),
    h('dt',{class:'note'},'Documentos'),h('dd',{style:'margin:0'},c&&c.req?[h('div',{class:'note'},c.reqEjemplo?'Requisitos de ejemplo, no oficiales':''),h('ul',{style:'margin:0;padding-left:18px'},[...k.ok.map(x=>h('li',null,'✓ '+x)),...k.pend.map(x=>h('li',null,'Falta: '+x))])]:'Los confirma el personal del DIF'),
    h('dt',{class:'note'},'Fuente'),h('dd',{class:'note',style:'margin:0'},c?c.fuente:'—')),
