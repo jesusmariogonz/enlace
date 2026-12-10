@@ -14,7 +14,7 @@ module.exports=async(req,res)=>{
     const r=await generateSpeech(o);
     const buf=Buffer.from(r.audio.uint8Array);
     res.setHeader('content-type',r.audio.mediaType||'audio/mpeg');
-    res.setHeader('cache-control','public, max-age=86400, s-maxage=31536000, immutable');
+    res.setHeader('cache-control','public, max-age=3600, s-maxage=86400');
     res.status(200).send(buf);
   }catch(e){res.setHeader('cache-control','no-store');res.status(502).json({error:String(e&&e.message||e).slice(0,400),model,voice})}
 };
