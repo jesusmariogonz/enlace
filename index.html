@@ -493,7 +493,7 @@ body:has(#gdx:not([hidden])) #rb-b,body:has(#gdx:not([hidden])) #rb-p{display:no
 .hm-c p{margin:6px 0 8px;font-size:.93rem}.hm-c em{font-style:normal;font-weight:700;color:#3B2F8F;font-size:.9rem}
 .sub2{display:grid;gap:2px;margin:0 0 6px 14px;padding-left:10px;border-left:2px solid rgba(34,214,208,.5)}.sub2 a{font-size:.9rem;padding:3px 6px;border-radius:6px}
 @media(max-width:820px){.hm{grid-template-columns:1fr;min-height:0}.hm-ph img{max-height:30vh}.sub2{display:none}.hm-b{padding:12px 14px}.hm-t h1{font-size:1.6rem}}
-</style>
+#prio>section:nth-of-type(n+2),#prio2,.prio-ev{display:none!important}</style>
 <script>window.ROSAQ="audio/rosa-quick.mp3";</script>
 <style>#dk{--ink:#12285C;--navy:#1D3A7A;--blue:#3B2F8F;--amber:#22D6D0;--paper:#EAF0FB;--card:#FFFFFF;--soft:#4A5A7E;--softd:#C5D3EE;--line:#CBD6EA}
 #dk .sl{position:relative;width:1920px;height:1080px;overflow:hidden;padding:112px 128px 150px;box-sizing:border-box;font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.4;color:var(--ink);background:var(--paper);display:flex;flex-direction:column;gap:36px}
@@ -599,7 +599,7 @@ body:has(#gdx:not([hidden])) #rb-b,body:has(#gdx:not([hidden])) #rb-p{display:no
  <a class="nl" href="#canales" data-v="canales">Cómo llega la voz</a>
  <div class="sub2"><a href="#promotor" data-v="promotor">Promotor · sin internet</a><a href="#whatsapp" data-v="whatsapp">WhatsApp</a><a href="#persona" data-v="persona">Chat web</a></div>
  <a class="nl" href="#priorizar" data-v="priorizar">Inteligencia</a>
- <div class="sub2"><a href="#priorizar" data-v="priorizar">Patrones y hallazgos</a><a href="#descubrir" data-v="descubrir">Mapa del territorio</a></div>
+ <div class="sub2"><a href="#priorizar" data-v="priorizar">Patrones, hallazgos y mapa</a></div>
  <a class="nl" href="#mas" data-v="mas">Más información</a>
  </nav>
  <button type="button" class="btn go" id="demo-go">▶ Demo guiada</button>
@@ -1820,8 +1820,8 @@ reglas=function(){
  const mk=id=>h('section',{id:'v-'+id,hidden:true});
  const d=mk('descubrir'),pr=mk('priorizar'),it=mk('intervenciones');
  const banner=K[0],gcPR=K[5],pat=gcPR.children[0],rec=gcPR.children[1];
- d.append(banner,K[1],K[2],K[3],K[4],K[6]);
- pat.hidden=true;const ev=h('details',{class:'prio-ev'},h('summary',null,'Medición de la IA: ¿qué tan bien entiende los mensajes? ',h('span',{class:'note'},'para el equipo y el jurado')));K[7].style.cssText='border:0;padding:12px 0 0;margin:0';ev.append(K[7]);pr.append(banner.cloneNode(true),h('div',{id:'prio'}),pat,ev);
+ d.append(banner.cloneNode(true));
+ pat.hidden=true;const ev=h('details',{class:'prio-ev'},h('summary',null,'Medición de la IA: ¿qué tan bien entiende los mensajes? ',h('span',{class:'note'},'para el equipo y el jurado')));K[7].style.cssText='border:0;padding:12px 0 0;margin:0';ev.append(K[7]);pr.append(banner.cloneNode(true),h('div',{id:'prio'}),K[1],K[2],K[3],K[4],K[6],pat,ev);
  rec.style.marginBottom='16px';it.append(banner.cloneNode(true),rec,K[8]);
  vc.replaceChildren(d,pr,it);
 })();
@@ -1831,12 +1831,12 @@ const PAGES={
  persona:['COMUNIA Connect','Chat web','El mismo proceso en una página, con letra grande, voz y lectura en voz alta.'],
  promotor:['COMUNIA Connect','Promotor comunitario','Aunque no haya internet, el sitio sigue funcionando: el promotor registra durante la visita, todo se guarda en el dispositivo y la solicitud se envía sola al recuperar la señal.'],
  descubrir:['COMUNIA Territory','Qué está pasando en Huixquilucan','Los reportes de las localidades se agrupan por significado para ver dónde crece cada necesidad.'],
- priorizar:['COMUNIA Intelligence','Patrones y hallazgos','Qué está creciendo, dónde y con qué evidencia. No hay puntaje de urgencia: son señales para que una persona del DIF decida qué atender primero.'],
+ priorizar:['COMUNIA Intelligence','Inteligencia: patrones, hallazgos y mapa','Qué está creciendo, dónde y con qué evidencia. No hay puntaje de urgencia: son señales para que una persona del DIF decida qué atender primero.'],
  panel:['COMUNIA Impact · Panel DIF','Solicitudes y revisión humana','Cada solicitud llega armada y con su fuente. Una persona del DIF revisa, pide información o canaliza.'],
  intervenciones:['COMUNIA Impact · Panel DIF','Recomendaciones y seguimiento','Aquí una persona acepta o descarta cada recomendación, asigna responsable y registra el resultado. Nada se ejecuta solo.']
 };
-const SEGS=[[['promotor','Promotor (sin internet)'],['whatsapp','WhatsApp'],['persona','Chat web']],[['priorizar','Patrones y hallazgos'],['descubrir','Mapa del territorio']]];
-const NEXT={promotor:['whatsapp','WhatsApp'],whatsapp:['persona','Chat web'],persona:['priorizar','Inteligencia'],priorizar:['descubrir','Mapa del territorio'],descubrir:['inicio','Volver al inicio'],panel:['inicio','Volver al inicio'],intervenciones:['inicio','Volver al inicio']};
+const SEGS=[[['promotor','Promotor (sin internet)'],['whatsapp','WhatsApp'],['persona','Chat web']],];
+const NEXT={promotor:['whatsapp','WhatsApp'],whatsapp:['persona','Chat web'],persona:['priorizar','Inteligencia'],priorizar:['inicio','Volver al inicio'],descubrir:['inicio','Volver al inicio'],panel:['inicio','Volver al inicio'],intervenciones:['inicio','Volver al inicio']};
 Object.entries(PAGES).forEach(([v,[k,t,l]])=>{const sec=$('#v-'+v),sg=SEGS.find(g=>g.some(x=>x[0]===v));
  sec.prepend(h('header',{class:'ph'},h('p',{class:'kick'},k),h('h1',null,t),h('p',{class:'lead'},l),h('figure',{class:'ph-fig'},h('img',{src:IMGSRC[PAGEIMG[v]],alt:'',loading:'lazy',width:900,height:600}),h('figcaption',null,'Imagen ilustrativa generada con IA')),sg?h('nav',{class:'seg','aria-label':'Secciones'},...sg.map(([id,lb])=>h('a',{href:'#'+id,'data-v':id},lb))):null));
  const n=NEXT[v];sec.append(h('div',{class:'pager'},h('a',{href:'#'+n[0]},(n[0]==='inicio'?'':'Siguiente: ')+n[1]+' →')))});
@@ -1852,7 +1852,7 @@ const HOWTO={
  intervenciones:['Cada recomendación nace de los patrones detectados.','Acéptela o descártela y asigne a un responsable.','Todo queda registrado en la bitácora.']};
 Object.entries(HOWTO).forEach(([v,a])=>{const hd=document.querySelector('#v-'+v+' .ph');if(!hd)return;const ol=h('ol',{class:'howto','aria-label':'Qué hacer en esta pantalla'},...a.map(t=>h('li',null,t)));hd.after(ol);
  if(v==='promotor')ol.before(h('div',{class:'offban',role:'note'},h('span',{class:'oi','aria-hidden':'true'},'📶'),h('div',null,h('b',null,'Sin internet, el sitio sigue funcionando.'),h('p',null,'Una vez abierto, aunque se pierda la señal: el registro se guarda en este dispositivo, el chat responde con reglas y todo se envía al reconectar.'))))});
-const VIEWS2=['inicio','canales','mas','mas2','docs','como','inclusion','tecnico','whatsapp','persona','promotor','descubrir','priorizar','panel','intervenciones'],ALIAS={'inicio-largo':'mas2',documentos:'docs',comunidad:'descubrir',home:'inicio',actuar:'panel'};
+const VIEWS2=['inicio','canales','mas','mas2','docs','como','inclusion','tecnico','whatsapp','persona','promotor','descubrir','priorizar','panel','intervenciones'],ALIAS={'inicio-largo':'mas2',documentos:'docs',comunidad:'priorizar',descubrir:'priorizar',home:'inicio',actuar:'panel'};
 show=function(v){v=ALIAS[v]||v;if(!VIEWS2.includes(v))v='inicio';
  VIEWS2.forEach(a=>{$('#v-'+a).hidden=a!==v});
  document.querySelectorAll('[data-v]').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -1877,7 +1877,7 @@ const GDX=[{k:'Recorrido · 2 minutos',t:'Una necesidad. Tres canales. Una IA qu
  {n:4,k:'Resolver · Inteligencia',t:'La IA ordena todo en patrones y hallazgos',x:'Junta lo que llega por los tres canales, lo agrupa por lo que significa y muestra cada hallazgo con su evidencia. Sin puntaje automático de urgencia.',img:'desconexion',chip:'La IA prepara, una persona decide',
   fn:()=>show('priorizar')},
  {n:5,k:'Resolver · Mapa',t:'Y muestra dónde crece la necesidad',x:'El mapa señala las localidades con más casos de movilidad. Son datos de ejemplo, no miden prevalencia real.',img:'distancia',chip:'Mapa con datos de ejemplo',
-  fn:()=>{C.need='movilidad';C.loc=null;show('descubrir');go('#c-geo')}},
+  fn:()=>{C.need='movilidad';C.loc=null;show('priorizar');go('#c-geo')}},
  {n:6,k:'Resolver · Tiempo del equipo',t:'El DIF dedica su tiempo a actuar, no a ordenar papeles',x:'La IA clasifica, junta y resume. El equipo se enfoca en organizar brigadas, programar visitas y dar seguimiento a cada caso. Decide una persona.',img:'jornada',chip:'Menos captura, más atención',
   fn:()=>show('priorizar')},
  {k:'El mensaje',t:'Esta vez, alguien la escuchó.',x:'La IA ayuda a administrar, analizar y gestionar la información y los canales. Las personas deciden.',img:'escuchar',c:1,end:1}];
