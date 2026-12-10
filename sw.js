@@ -1,5 +1,5 @@
 /* COMUNIA · service worker: deja el sitio disponible sin internet (una vez visitado). */
-const V='comunia-v14';
+const V='comunia-v15';
 const PRE=["./", "index.html", "img/desconexion.jpg", "img/distancia.jpg", "img/escuchar.jpg", "img/jornada.jpg", "img/orientacion.jpg", "img/portada.jpg", "img/seguimiento.jpg", "img/shot-accion.webp", "img/shot-ficha.webp", "img/shot-mapa.webp", "img/shot-sim.webp", "img/shot-wa.webp", "img/traslado.jpg", "img/visita.jpg"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.allSettled(PRE.map(u=>c.add(u)))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

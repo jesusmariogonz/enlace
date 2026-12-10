@@ -1345,15 +1345,12 @@ function renderChat(){const c=$('#chat');c.replaceChildren(...S.msgs.map(m=>{con
  const wm=$('#wa-mode');if(wm)wm.textContent=S.msgs.length<=1?'la IA responde al escribir':(S.mode==='ia'?'IA conectada':'respaldo por reglas'+(S.aiErr?' ['+String(S.aiErr).slice(0,40)+']':''));const m=$('#mode');m.textContent=S.mode==='ia'?'IA conectada':'Reglas simples (sin IA)'+(S.aiErr?' · '+S.aiErr:'');m.className='pill '+(S.mode==='ia'?'info':'warn')}
 function val(v){return v&&v!=='por confirmar'?v:null}
 function renderFicha(){const f=S.ficha,c=f.servicio_id?CATBY[f.servicio_id]:null;const tbc=h('span',{class:'tbc'},'Por confirmar');
- const rows=[['Nombre',val(f.nombre)],['Quién escribe',val(f.rol)?({persona:'La propia persona',familiar:'Un familiar',cuidador:'Su cuidador o cuidadora',promotor:'Promotor comunitario'})[f.rol]:null],
-  ['Qué necesita',val(f.necesidad)],['Servicio',c?c.nombre:null],['Localidad',val(f.localidad)],
-  ['Accesibilidad',f.accesibilidad.length?f.accesibilidad.join(', '):null]];
+ const rows=[['Nombre',val(f.nombre)],['Qué necesita',val(f.necesidad)],['Servicio',c?c.nombre:null],['Localidad',val(f.localidad)]];
  const dl=$('#fdl');dl.replaceChildren();
  for(const[k,v]of rows){dl.append(h('dt',null,k),h('dd',null,v||tbc.cloneNode(true)))}
- let docs=null;if(c&&c.req){docs=h('div',null,c.reqEjemplo?h('div',{class:'note'},'Requisitos de ejemplo, no oficiales'):null,h('ul',null,[...f.requisitos_confirmados.map(x=>h('li',null,'✓ '+x)),...f.requisitos_pendientes.map(x=>h('li',null,'Falta: '+x))]))}
+ let docs=null;if(0){docs=h('div',null,c.reqEjemplo?h('div',{class:'note'},'Requisitos de ejemplo, no oficiales'):null,h('ul',null,[...f.requisitos_confirmados.map(x=>h('li',null,'✓ '+x)),...f.requisitos_pendientes.map(x=>h('li',null,'Falta: '+x))]))}
  else if(c)docs=h('span',{class:'tbc'},'Los confirma una persona del DIF');
- dl.append(h('dt',null,'Documentos'),h('dd',null,docs||tbc.cloneNode(true)));
- if(c)dl.append(h('dt',null,'Fuente'),h('dd',{class:'note'},c.fuente));
+ 
  const st=$('#fstate');st.textContent=S.confirmed?'Enviada a revisión':S.listo?'Lista para confirmar':'Borrador';st.className='pill '+(S.confirmed?'ok':S.listo?'info':'warn')}
 function renderSummary(){const w=$('#sumwrap');w.replaceChildren();if(S.confirmed||!S.listo)return;const f=S.ficha,c=f.servicio_id?CATBY[f.servicio_id]:null;
  w.append(h('div',{class:'sum'},h('h3',null,'¿Está bien este resumen?'),
