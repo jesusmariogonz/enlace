@@ -478,8 +478,8 @@ body:has(#gdx:not([hidden])) #rb-b,body:has(#gdx:not([hidden])) #rb-p{display:no
 .hm-ph img{display:block;width:100%;height:100%;max-height:78vh;object-fit:cover;object-position:80% 40%}
 .hm-ph figcaption{position:absolute;left:10px;bottom:10px;right:10px;font-size:.78rem;color:#fff;background:rgba(18,40,92,.72);padding:5px 10px;border-radius:8px;width:fit-content}
 .hm-t h1{font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.1;margin:6px 0 12px}
-.hm-sub{font-size:1.08rem;line-height:1.5;margin:0 0 20px;max-width:34em}
-.hm-btns{display:grid;gap:12px}
+.hm-sub{font-size:1.08rem;line-height:1.5;margin:0 0 14px;max-width:34em}
+.hm-diff{margin:0 0 16px;padding:10px 14px;border-left:4px solid #22D6D0;background:rgba(34,214,208,.12);border-radius:0 10px 10px 0;font-size:.97rem;line-height:1.45;max-width:36em}.hm-btns{display:grid;gap:12px}
 .hm-b{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;text-decoration:none;color:#fff;background:#12285C;border:2px solid #12285C;border-radius:16px;padding:14px 18px;cursor:pointer;font:inherit;transition:transform .15s,box-shadow .15s}
 .hm-b span{grid-row:1/3;width:44px;height:44px;border-radius:50%;background:#22D6D0;color:#12285C;display:grid;place-items:center;font-weight:800;font-size:1.15rem}
 .hm-b b{font-size:1.18rem}.hm-b small{opacity:.85;font-size:.9rem}
@@ -643,7 +643,8 @@ body:has(#gdx:not([hidden])) #rb-b,body:has(#gdx:not([hidden])) #rb-p{display:no
  <div class="hm-t">
   <p class="cm-kick">COMUNIA · Reto DIF Huixquilucan</p>
   <h1>Hay necesidades que nunca llegan a una oficina.</h1>
-  <p class="hm-sub"><b>COMUNIA acerca al DIF a las personas.</b> La inteligencia artificial le ayuda a organizar la información que la comunidad cuenta por WhatsApp, chat web o con una promotora sin internet, para llegar antes y con mejor información.</p>
+  <p class="hm-sub"><b>COMUNIA acerca al DIF a las personas.</b> La inteligencia artificial le ayuda a organizar lo que la comunidad cuenta.</p>
+  <p class="hm-diff"><b>No es un sitio nuevo:</b> está pensado para el sitio del DIF Huixquilucan, cada WhatsApp y las tablets de las promotoras. <b>Nuestro diferenciador: juntar toda la información en un solo lugar.</b></p>
   <div class="hm-btns">
    <a class="hm-b" href="#canales" data-v="canales"><span>1</span><b>Cómo llega la voz</b><small>WhatsApp · Chat web · Promotor sin internet</small></a>
    <a class="hm-b" href="#priorizar" data-v="priorizar"><span>2</span><b>Inteligencia</b><small>Mapas, patrones y hallazgos</small></a>
@@ -1881,7 +1882,7 @@ const GDX=[{k:'Recorrido · 2 minutos',t:'Una necesidad. Tres canales. Una IA qu
   fn:()=>{C.need='movilidad';C.loc=null;show('priorizar');go('#c-geo')}},
  {n:6,k:'Resolver · Tiempo del equipo',t:'El DIF dedica su tiempo a actuar, no a ordenar papeles',x:'La IA clasifica, junta y resume. El equipo se enfoca en organizar brigadas, programar visitas y dar seguimiento a cada caso. Decide una persona.',img:'jornada',chip:'Menos captura, más atención',
   fn:()=>show('priorizar')},
- {k:'El mensaje',t:'Esta vez, alguien la escuchó.',x:'La IA ayuda a administrar, analizar y gestionar la información y los canales. Las personas deciden.',img:'escuchar',c:1,end:1}];
+ {k:'El mensaje',t:'Esta vez, alguien la escuchó.',x:'No es un sitio nuevo: se integra al sitio del DIF, al WhatsApp y a las tablets de las promotoras. Lo valioso es juntar toda la información en un solo lugar; la IA la ordena y las personas deciden.',img:'escuchar',c:1,end:1}];
 function gdForm(){try{const set=(i,v)=>{const e=$(i);if(e){e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}};set('#p-ref','Doña R.');const sv=$('#p-srv');if(sv){const o=[...sv.options].find(x=>/medic|salud|receta|tratam/i.test(x.text))||[...sv.options].find(x=>/movil|traslad/i.test(x.text));if(o)set('#p-srv',o.value)}const lc=$('#p-loc');if(lc){const o=[...lc.options].find(x=>/Texcalucan/i.test(x.text));if(o)set('#p-loc',o.value)}set('#p-obs','Diabetes tipo 2, le amputaron un pie. Vive sola, necesita surtir su receta sin viajar al centro.');const ok=$('#p-ok');if(ok&&!ok.checked)ok.click();setTimeout(()=>{try{$('#pform').requestSubmit()}catch(e){}},300)}catch(e){}}
 let gdSnd=null;function gdSay(on){try{if(gdSnd){gdSnd.pause();gdSnd=null}if(on&&window.ROSAQ){gdSnd=new Audio(window.ROSAQ);gdSnd.play().catch(()=>{})}}catch(e){}}
 let gdAuto=false;
