@@ -523,7 +523,7 @@ body:has(#gdx:not([hidden])) #rb-b,body:has(#gdx:not([hidden])) #rb-p{display:no
 figure figcaption,.rosa-chip,.gd-cr{display:none!important}
 @media(max-width:900px){#v-priorizar>.gc{grid-template-columns:1fr!important}#c-kpi{grid-template-columns:repeat(2,1fr)!important}}
 </style>
-<script>window.ROSAQ=[null, "audio/rosa-q1.mp3", "audio/rosa-q2.mp3", "audio/rosa-q3.mp3", "audio/rosa-q4.mp3", "audio/rosa-q5.mp3", "audio/rosa-q6.mp3"];</script>
+<script>window.ROSAQ=[null, "audio/rosa-q1.mp3", "audio/rosa-q2.mp3", "audio/rosa-q3.mp3", "audio/rosa-q4.mp3", "audio/rosa-q5.mp3", "audio/rosa-q6.mp3", "audio/rosa-q7.mp3"];</script>
 <style>#dk{--ink:#12285C;--navy:#1D3A7A;--blue:#3B2F8F;--amber:#22D6D0;--paper:#EAF0FB;--card:#FFFFFF;--soft:#4A5A7E;--softd:#C5D3EE;--line:#CBD6EA}
 #dk .sl{position:relative;width:1920px;height:1080px;overflow:hidden;padding:112px 128px 150px;box-sizing:border-box;font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.4;color:var(--ink);background:var(--paper);display:flex;flex-direction:column;gap:36px}
 #dk .sl.dark{color:#EAF0FB;background:radial-gradient(900px 600px at 92% 4%,rgba(34,214,208,.16),transparent 64%),#12285C}
@@ -1901,13 +1901,13 @@ const GDX=[{k:'Recorrido · 2 minutos',t:'Una necesidad. Tres canales. Una IA qu
   fn:()=>{show('promotor')},act:'Llenar el formato de ejemplo',actFn:()=>gdForm()},
  {n:3,k:'Actuar · WhatsApp y chat web',t:'Su vecina también escribe, con sus palabras',x:'Por WhatsApp o chat web cuentan lo que pasa. La IA arma la ficha y pide lo que falta. No promete nada: una persona del DIF revisa.',img:'orientacion',chip:'Mismo caso, otro canal',
   fn:()=>{reset();show('whatsapp')},act:'Enviar el mensaje de ejemplo',actFn:()=>send(GDM)},
- {n:4,k:'Resolver · Inteligencia',t:'La IA junta su caso con otros parecidos',x:'Junta lo que llega por los tres canales, lo agrupa por lo que significa y muestra cada hallazgo con su evidencia. Sin puntaje automático de urgencia.',img:'desconexion',chip:'La IA prepara, una persona decide',
+ {n:4,k:'Un promotor del DIF cuenta · Inteligencia',t:'La IA junta su caso con otros parecidos',x:'Soy promotor del DIF. Al registrar el caso de Doña Rosa, la IA lo junta con otros parecidos de su localidad. Así coordinamos esfuerzos entre promotores y reducimos el tiempo de gestión. Sin puntaje automático de urgencia.',img:'desconexion',chip:'La IA prepara, una persona decide',
   fn:()=>show('priorizar')},
- {n:5,k:'Resolver · Mapa',t:'Y muestra dónde se repite la dificultad para llegar',x:'El mapa señala las localidades con más casos de movilidad, como Texcalucan. Datos de ejemplo, no miden prevalencia real.',img:'distancia',chip:'Mapa con datos de ejemplo',
+ {n:5,k:'Un promotor del DIF cuenta · Mapa',t:'El mapa muestra dónde se repite la dificultad',x:'Veo las localidades donde varios casos tienen dificultad para llegar a un servicio, como Texcalucan, y planeo mejor mis visitas y brigadas. Datos de ejemplo, no miden prevalencia real.',img:'distancia',chip:'Mapa con datos de ejemplo',
   fn:()=>{C.need='movilidad';C.loc=null;show('priorizar');go('#c-geo')}},
- {n:6,k:'Resolver · Tiempo del equipo',t:'Una persona del DIF revisa y decide cómo darle seguimiento',x:'La IA prepara la ficha y la evidencia. El equipo revisa si corresponde una consulta, una visita o una brigada, y registra el seguimiento. Decide una persona; el prototipo no promete fechas ni traslados.',img:'jornada',chip:'Menos captura, más atención',
+ {n:6,k:'Vuelve Doña Rosa · Seguimiento',t:'«Una persona del DIF revisó mi caso»',x:'Una persona decide cómo darme una consulta y su seguimiento. No me prometieron fechas ni traslados, pero mi necesidad ya tiene folio y alguien la está viendo. La IA prepara; las personas deciden.',img:'jornada',chip:'Menos captura, más atención',
   fn:()=>show('priorizar')},
- {k:'El mensaje',t:'Esta vez, alguien la escuchó.',x:'No es un sitio nuevo: se integra al sitio del DIF, al WhatsApp y a las tablets de las promotoras. Lo valioso es juntar toda la información en un solo lugar; la IA la ordena y las personas deciden.',img:'escuchar',c:1,end:1}];
+ {k:'El mensaje',aud:7,t:'«Por fin, alguien me escuchó»',x:'Lo dice Doña Rosa. Escanee el código QR para explorar el sitio por su cuenta: la IA ordena la información y las personas deciden.',img:'escuchar',c:1,end:1}];
 function gdForm(){try{const set=(i,v)=>{const e=$(i);if(e){e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}};set('#p-ref','Doña R.');const sv=$('#p-srv');if(sv){const o=[...sv.options].find(x=>/medic|salud|receta|tratam/i.test(x.text))||[...sv.options].find(x=>/movil|traslad/i.test(x.text));if(o)set('#p-srv',o.value)}const lc=$('#p-loc');if(lc){const o=[...lc.options].find(x=>/Texcalucan/i.test(x.text));if(o)set('#p-loc',o.value)}set('#p-obs','Diabetes tipo 2, le amputaron un pie. Dice sentirse muy mal y necesita que la vea un médico. Requiere consulta y seguimiento; no puede viajar al centro.');const ok=$('#p-ok');if(ok&&!ok.checked)ok.click();setTimeout(()=>{try{$('#pform').requestSubmit()}catch(e){}},300)}catch(e){}}
 let gdSnd=null,gdEnded=true;const gdA=new Audio();gdA.preload='auto';gdA.onended=gdA.onerror=()=>{gdEnded=true};
 function gdUnlock(){try{gdA.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';gdA.play().catch(()=>{})}catch(e){}}
@@ -1936,7 +1936,7 @@ try{gdVH();window.addEventListener('resize',gdVH);window.addEventListener('orien
 function gdShow(i){gdVH();if(i===0)gdUnlock();if(i<0)i=0;if(i>=GDX.length){gdClose();return}
  const g=GDX[i],old=gdEl.querySelector('.gd-win'),was=gdEl.hidden;gdEl.hidden=false;gdI=i;clearTimeout(gdT);
  gdEl.querySelectorAll('.gd-chip').forEach(c=>c.remove());if(old)old.classList.add('out');
- try{g.fn&&g.fn()}catch(e){}gdSay(g.n);
+ try{g.fn&&g.fn()}catch(e){}gdSay(g.aud||g.n);
  const left=!g.c&&i%2===1,go=(d)=>()=>{gdAuto=false;gdShow(i+d)};
  const draw=()=>{gdEl.classList.toggle('center',!!g.c);
   const dots=g.n?h('div',{class:'gd-dots','aria-hidden':'true'},[1,2,3,4,5,6].map(k=>h('i',{class:k<=g.n?'on':''}))):null;
