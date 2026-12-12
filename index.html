@@ -1509,11 +1509,11 @@ const NEEDS=[
  {id:'cuidadores',n:'Apoyo a cuidadores',short:'Cuidadores',tx:['Cuido a mi esposo y estoy agotada, no sé cómo moverlo','Quisiera un curso para aprender a cuidar a mi mamá','Cuidadoras sin descanso y sin orientación'],act:['Evaluar un taller breve para personas cuidadoras','Orientar sobre rehabilitación y atención psicológica','Identificar a cuidadores con sobrecarga para seguimiento']},
  {id:'juridica',n:'Asesoría jurídica',short:'Jurídica',tx:['Necesito orientación para una pensión alimenticia','Un familiar mayor quiere hacer su testamento','Problemas con la escritura de una casa de mi mamá'],act:['Difundir la asesoría jurídica gratuita','Evaluar una jornada de orientación jurídica','Canalizar casos individuales a asesoría']}];
 const NB=Object.fromEntries(NEEDS.map(n=>[n.id,n]));
-const BIAS={'El Hielo':{movilidad:3,accesibilidad:2.5,soledad:2},'Santa Cruz Ayotuxco':{movilidad:3.2,salud:1.5},'San Francisco Dos Ríos':{salud:2.5,alimento:2},'San Francisco Ayotuxco':{movilidad:2,cuidadores:2},'La Magdalena Chichicaspa':{psico:3,juridica:1.5},'San Bartolomé Coatepec':{alimento:3},'Jesús del Monte':{psico:2.2,soledad:1.8},'San Juan Yautepec':{accesibilidad:2.5},'Zacamulpa':{salud:2,movilidad:1.8},'Hacienda de las Palmas':{juridica:2},'Santiago Yancuitlalpan':{cuidadores:2},'San Cristóbal Texcalucan':{alimento:1.5}};
+const BIAS={'El Hielo':{movilidad:3,accesibilidad:2.5,soledad:2},'Santa Cruz Ayotuxco':{movilidad:3.2,salud:1.5},'San Francisco Dos Ríos':{salud:2.5,alimento:2},'San Francisco Ayotuxco':{movilidad:2,cuidadores:2},'La Magdalena Chichicaspa':{psico:3,juridica:1.5},'San Bartolomé Coatepec':{alimento:3},'Jesús del Monte':{psico:2.2,soledad:1.8},'San Juan Yautepec':{accesibilidad:2.5},'Zacamulpa':{salud:2,movilidad:1.8},'Hacienda de las Palmas':{juridica:2},'Santiago Yancuitlalpan':{cuidadores:2},'San Cristóbal Texcalucan':{movilidad:3,salud:2.5,alimento:1.5}};
 const weekw=(id,w)=>id==='movilidad'?.5+.17*w:id==='psico'?.8+.06*w:1;
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function genReports(){const R=[],rnd=mulberry(2026),locs=GRID.flat();
- const lw=locs.map(l=>{const p=INEGI.find(x=>x[0]===l);return p?p[1]+2:6});
+ const lw=locs.map(l=>{if(l==='San Cristóbal Texcalucan')return 26;const p=INEGI.find(x=>x[0]===l);return p?p[1]+2:6});
  const pick=w=>{let r=rnd()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++){r-=w[i];if(r<=0)return i}return w.length-1};
  for(let i=0;i<300;i++){const loc=locs[pick(lw)],w=1+Math.floor(rnd()*12);
   const need=NEEDS[pick(NEEDS.map(n=>((BIAS[loc]||{})[n.id]||1)*weekw(n.id,w)))];
