@@ -2012,7 +2012,7 @@ function lenOpen(){lenClose();const bs=LENG.map(l=>h('button',{type:'button',cla
   h('button',{type:'button',class:'aux-x',onclick:lenClose},'Cerrar')));document.body.append(p);LENP=p;const f=p.querySelector('.len-o');f&&f.focus()}
 function lenSend(l){const folio='CM-'+String(S.seq++).padStart(4,'0');const vis=l.startsWith('Prefiero');
  const k={id:'c'+Date.now(),folio,canal:'WhatsApp',srv:'juridica',nombre:'por confirmar',loc:'por confirmar',rol:'persona que pide atención',nec:'🗣️ Requiere intérprete o promotora que hable su lengua ('+(vis?'prefiere visita de una promotora':l)+'). Aún no se sabe qué necesita. Revisión humana.',acc:[],ok:[],pend:[],estado:'Pendiente de revisión',prio:'Sin definir',creado:now(),orig:['Lengua: '+l],hist:[],via:'Lengua indígena'};
- S.cases.unshift(k);S.msgs.push({who:'me',text:'Hablo una lengua indígena: '+l,t:hm()});botSay('Gracias. No puedo entenderle en su lengua, pero dejé su aviso (folio '+folio+', ejemplo) para que una persona del DIF decida cómo atenderle. Este prototipo no contacta a nadie ni promete intérpretes ni tiempos.');try{remotePost(k)}catch(e){}renderAll();lenClose();
+ S.cases.unshift(k);S.msgs.push({who:'me',text:'Hablo una lengua indígena: '+l,t:hm()});botSay('Gracias por avisarnos. Dejé su aviso para que una persona del DIF lo vea. Si un familiar o una promotora puede ayudarle a escribir en español, cuéntenos qué necesita. (Folio '+folio+', de ejemplo.)');try{remotePost(k)}catch(e){}renderAll();lenClose();
  try{const c=$('#wa-chat');c&&(c.scrollTop=c.scrollHeight)}catch(e){}}
 
 const ROSA=['¡Buenas tardes! Soy doña Rosa. Soy un personaje, pero mi historia le pasa a mucha gente.',
